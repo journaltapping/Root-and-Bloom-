@@ -26,17 +26,17 @@
 <style>
 .page-hero { background:var(--navy-deep); padding:80px 0; text-align:center; }
 .page-hero-title { font-family:"Playfair Display",serif; font-size:clamp(30px,4vw,52px); color:white; margin-bottom:16px; line-height:1.2; }
-.page-hero-sub { font-size:17px; color:rgba(255,255,255,0.5); line-height:1.85; max-width:600px; margin:0 auto; }
+.page-hero-sub { font-size:20px; color:rgba(255,255,255,0.95); line-height:1.85; max-width:600px; margin:0 auto; }
 
 /* Why it works */
 .why-section { padding:88px 0; background:var(--white); }
 .why-inner { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start; }
 .why-quote { font-family:"Playfair Display",serif; font-size:clamp(20px,2.5vw,28px); font-style:italic; color:var(--navy); line-height:1.5; border-left:4px solid var(--gold); padding-left:28px; margin-bottom:28px; }
-.why-body { font-size:15.5px; color:var(--ink-mid); line-height:1.88; margin-bottom:18px; }
+.why-body { font-size:19px; color:var(--ink-mid); line-height:1.88; margin-bottom:18px; }
 .science-cards { display:flex; flex-direction:column; gap:14px; }
 .sci-card { background:var(--navy-deep); border-radius:var(--radius-md); padding:20px 22px; }
-.sci-title { font-family:"Playfair Display",serif; font-size:17px; color:var(--gold); margin-bottom:8px; }
-.sci-body { font-size:13.5px; color:rgba(255,255,255,0.52); line-height:1.75; }
+.sci-title { font-family:"Playfair Display",serif; font-size:20px; color:var(--gold); margin-bottom:8px; }
+.sci-body { font-size:17px; color:rgba(255,255,255,0.95); line-height:1.75; }
 
 /* Before/after strip */
 .brace-section { padding:72px 0; background:var(--paper); }
@@ -44,7 +44,7 @@
 .brace-card { border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--border); }
 .brace-head { padding:18px 24px; }
 .brace-list { padding:0 24px 24px; display:flex; flex-direction:column; gap:10px; }
-.brace-item { display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.65; }
+.brace-item { display:flex; gap:10px; align-items:flex-start; font-size:17.5px; line-height:1.65; }
 .brace-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; margin-top:6px; }
 
 /* Steps */
@@ -52,38 +52,38 @@
 .steps-header { text-align:center; margin-bottom:64px; }
 .step-block { display:grid; grid-template-columns:72px 1fr; gap:28px; margin-bottom:48px; padding-bottom:48px; border-bottom:1px solid var(--border); align-items:start; }
 .step-block:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
-.step-num { width:64px; height:64px; border-radius:50%; background:var(--navy-deep); border:3px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:"Playfair Display",serif; font-size:26px; color:var(--gold); flex-shrink:0; }
+.step-num { width:64px; height:64px; border-radius:50%; background:var(--navy-deep); border:3px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:"Playfair Display",serif; font-size:26.0px; color:var(--gold); flex-shrink:0; }
 .step-title { font-family:"Playfair Display",serif; font-size:clamp(20px,2.5vw,28px); color:var(--navy); margin-bottom:12px; }
-.step-body { font-size:15.5px; color:var(--ink-mid); line-height:1.88; margin-bottom:14px; }
-.step-note { background:var(--gold-faint); border-left:3px solid var(--gold); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 18px; font-size:14px; color:var(--ink-mid); line-height:1.75; font-style:italic; margin-top:14px; }
-.step-do { background:var(--sage-pale); border-left:3px solid var(--sage); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 18px; font-size:14px; color:var(--ink-mid); line-height:1.75; margin-top:10px; }
-.step-dont { background:var(--dangerBg,#fdf3f3); border-left:3px solid var(--danger); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 18px; font-size:14px; color:var(--ink-mid); line-height:1.75; margin-top:10px; }
+.step-body { font-size:19px; color:var(--ink-mid); line-height:1.88; margin-bottom:14px; }
+.step-note { background:var(--gold-faint); border-left:3px solid var(--gold); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 18px; font-size:17.5px; color:var(--ink-mid); line-height:1.75; font-style:italic; margin-top:14px; }
+.step-do { background:var(--sage-pale); border-left:3px solid var(--sage); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 18px; font-size:17.5px; color:var(--ink-mid); line-height:1.75; margin-top:10px; }
+.step-dont { background:var(--dangerBg,#fdf3f3); border-left:3px solid var(--danger); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 18px; font-size:17.5px; color:var(--ink-mid); line-height:1.75; margin-top:10px; }
 .step-list { display:flex; flex-direction:column; gap:7px; margin-top:12px; }
-.step-list-item { display:flex; gap:10px; align-items:flex-start; font-size:14.5px; color:var(--ink-mid); line-height:1.7; }
+.step-list-item { display:flex; gap:10px; align-items:flex-start; font-size:18px; color:var(--ink-mid); line-height:1.7; }
 .step-list-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; margin-top:8px; }
 
 /* Why it's powerful */
 .powerful-section { padding:88px 0; background:var(--navy-deep); text-align:center; }
 .powerful-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:48px; text-align:left; }
 .powerful-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius-md); padding:22px; }
-.powerful-icon { font-size:24px; margin-bottom:12px; }
-.powerful-title { font-family:"Playfair Display",serif; font-size:16px; color:white; margin-bottom:8px; line-height:1.3; }
-.powerful-body { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.7; }
+.powerful-icon { font-size:24.0px; margin-bottom:12px; }
+.powerful-title { font-family:"Playfair Display",serif; font-size:19.5px; color:white; margin-bottom:8px; line-height:1.3; }
+.powerful-body { font-size:17px; color:rgba(255,255,255,0.95); line-height:1.7; }
 
 /* Nova guide teaser */
 .nova-teaser { padding:80px 0; background:var(--paper); }
 .nova-teaser-inner { background:var(--navy-deep); border-radius:var(--radius-xl); padding:56px 48px; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; border:1px solid rgba(189,160,112,0.15); }
 .nova-teaser-title { font-family:"Playfair Display",serif; font-size:clamp(24px,3vw,36px); color:white; margin-bottom:14px; line-height:1.25; }
-.nova-teaser-body { font-size:15.5px; color:rgba(255,255,255,0.5); line-height:1.85; margin-bottom:24px; }
+.nova-teaser-body { font-size:19px; color:rgba(255,255,255,0.95); line-height:1.85; margin-bottom:24px; }
 .nova-steps { display:flex; flex-direction:column; gap:10px; }
 .nova-step { display:flex; gap:12px; padding:12px 16px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); border-radius:var(--radius-md); }
-.nova-step-num { width:24px; height:24px; border-radius:50%; background:var(--gold); color:var(--navy-deep); font-weight:700; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.nova-step-text { font-size:13.5px; color:rgba(255,255,255,0.6); line-height:1.6; }
+.nova-step-num { width:24px; height:24px; border-radius:50%; background:var(--gold); color:var(--navy-deep); font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.nova-step-text { font-size:17px; color:rgba(255,255,255,0.95); line-height:1.6; }
 
 @media(max-width:860px) {
   .why-inner,.brace-grid,.nova-teaser-inner { grid-template-columns:1fr; }
   .step-block { grid-template-columns:1fr; }
-  .step-num { width:52px; height:52px; font-size:22px; }
+  .step-num { width:52px; height:52px; font-size:22.0px; }
   .powerful-grid { grid-template-columns:1fr 1fr; }
   .nova-teaser { padding:48px 0; }
   .nova-teaser-inner { padding:32px 24px; }
@@ -200,22 +200,22 @@
     <div class="brace-grid">
       <div class="brace-card">
         <div class="brace-head" style="background:var(--navy-deep);">
-          <div style="font-family:'Playfair Display',serif;font-size:18px;color:white;">Before tapping</div>
-          <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:3px;">When stress or anxiety is present</div>
+          <div style="font-family:'Playfair Display',serif;font-size:18.0px;color:white;">Before tapping</div>
+          <div style="font-size:16px;color:rgba(255,255,255,0.95);margin-top:3px;">When stress or anxiety is present</div>
         </div>
         <div class="brace-list">
           <div style="height:12px;"></div>
-          <div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:14px;color:var(--ink-mid);">The amygdala becomes very active</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:14px;color:var(--ink-mid);">Stress hormones flood the body</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:14px;color:var(--ink-mid);">Racing heart, tight stomach, fast breathing</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:14px;color:var(--ink-mid);">Thinking brain becomes less active</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:14px;color:var(--ink-mid);">Hard to stay calm or solve problems</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:14px;color:var(--ink-mid);">Feelings and memories feel overwhelming</span></div>
+          <div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:17.5px;color:var(--ink-mid);">The amygdala becomes very active</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:17.5px;color:var(--ink-mid);">Stress hormones flood the body</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:17.5px;color:var(--ink-mid);">Racing heart, tight stomach, fast breathing</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:17.5px;color:var(--ink-mid);">Thinking brain becomes less active</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:17.5px;color:var(--ink-mid);">Hard to stay calm or solve problems</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--danger);"></div><span style="font-size:17.5px;color:var(--ink-mid);">Feelings and memories feel overwhelming</span></div>
         </div>
       </div>
       <div class="brace-card">
         <div class="brace-head" style="background:var(--sage);">
-          <div style="font-family:'Playfair Display',serif;font-size:18px;color:white;">After tapping</div>
-          <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:3px;">What the nervous system experiences</div>
+          <div style="font-family:'Playfair Display',serif;font-size:18.0px;color:white;">After tapping</div>
+          <div style="font-size:16px;color:rgba(255,255,255,0.95);margin-top:3px;">What the nervous system experiences</div>
         </div>
         <div class="brace-list">
           <div style="height:12px;"></div>
-          <div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:14px;color:var(--ink-mid);">Calming signals reach the amygdala</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:14px;color:var(--ink-mid);">Stress hormones begin to lower</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:14px;color:var(--ink-mid);">The nervous system settles</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:14px;color:var(--ink-mid);">Thinking brain becomes active again</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:14px;color:var(--ink-mid);">Emotions can be processed safely</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:14px;color:var(--ink-mid);">Emotional memories lose their intensity</span></div>
+          <div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:17.5px;color:var(--ink-mid);">Calming signals reach the amygdala</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:17.5px;color:var(--ink-mid);">Stress hormones begin to lower</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:17.5px;color:var(--ink-mid);">The nervous system settles</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:17.5px;color:var(--ink-mid);">Thinking brain becomes active again</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:17.5px;color:var(--ink-mid);">Emotions can be processed safely</span></div><div class="brace-item"><div class="brace-dot" style="background:var(--sage);"></div><span style="font-size:17.5px;color:var(--ink-mid);">Emotional memories lose their intensity</span></div>
         </div>
       </div>
     </div>
@@ -228,7 +228,7 @@
     <div class="steps-header">
       <div class="eyebrow">The method — step by step</div>
       <h2 style="font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,40px);color:var(--navy);margin-bottom:14px;">8 steps to emotional release</h2>
-      <p style="font-size:16px;color:var(--ink-soft);line-height:1.8;max-width:540px;margin:0 auto;">This process is simple enough to use every day and can be adapted for different ages and situations.</p>
+      <p style="font-size:19.5px;color:var(--ink-soft);line-height:1.8;max-width:540px;margin:0 auto;">This process is simple enough to use every day and can be adapted for different ages and situations.</p>
     </div>
 
     <!-- Step 1 -->
@@ -285,7 +285,7 @@
         <p class="step-body">Tap through the EFT tapping points slowly and rhythmically, reading your journal entry as you go. Tap through all 9 points continuously for 2 rounds. Take your time. Really feel into the memory and your words.</p>
 <div style="text-align:center;margin:32px 0;">
   <img src="images/tapping-points.png" alt="The 9 journal tapping points" style="max-width:420px;width:100%;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.12);"/>
-  <p style="font-size:13px;color:var(--ink-ghost);margin-top:10px;">The 9 EFT tapping points used in every session</p>
+  <p style="font-size:17px;color:var(--ink-ghost);margin-top:10px;">The 9 EFT tapping points used in every session</p>
 </div>
         <div class="step-note">
           During these two rounds you might notice emotions rising before settling, sighs, yawns, tears, tiredness, irritation, or absolutely nothing. All responses are normal. The reason you tap two full rounds before stopping is to give the nervous system enough time to begin regulating before you assess anything.
@@ -352,7 +352,7 @@
   <div class="container">
     <div class="eyebrow">Why this method works</div>
     <h2 style="font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,40px);color:white;margin-bottom:14px;">This is more than a technique. It's a skill for life.</h2>
-    <p style="font-size:16px;color:rgba(255,255,255,0.5);line-height:1.8;max-width:600px;margin:0 auto;">The Journal Tapping Method empowers both parent and child. Instead of feeling helpless, you learn how to work with the nervous system in a gentle, practical way.</p>
+    <p style="font-size:19.5px;color:rgba(255,255,255,0.95);line-height:1.8;max-width:600px;margin:0 auto;">The Journal Tapping Method empowers both parent and child. Instead of feeling helpless, you learn how to work with the nervous system in a gentle, practical way.</p>
     <div class="powerful-grid">
       <div class="powerful-card">
         <div class="powerful-icon">✎</div>
@@ -431,9 +431,9 @@
   <div class="container-sm">
     <div class="eyebrow">Ready to try it?</div>
     <h2 style="font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,40px);color:var(--navy);margin-bottom:16px;line-height:1.2;">Join the families already using The Journal Tapping Method</h2>
-    <p style="font-size:16px;color:var(--ink-soft);line-height:1.8;margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto;">One subscription. Two tracks. Unlimited sessions. £12.99/month — cancel anytime.</p>
+    <p style="font-size:19.5px;color:var(--ink-soft);line-height:1.8;margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto;">One subscription. Two tracks. Unlimited sessions. £12.99/month — cancel anytime.</p>
     <a href="subscribe.html" class="btn btn-gold btn-lg">Start your membership today</a>
-    <p style="font-size:13px;color:var(--ink-ghost);margin-top:14px;">🔒 Secured by Stripe · Cancel anytime</p>
+    <p style="font-size:17px;color:var(--ink-ghost);margin-top:14px;">🔒 Secured by Stripe · Cancel anytime</p>
   </div>
 </section>
 
@@ -441,7 +441,7 @@
   <div class="container">
     <div class="footer-crisis">
       Root &amp; Bloom is a self-help journal tapping guide. It is not therapy and does not replace medical or professional eating disorder support.
-      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.6);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.6);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.6);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.6);">Emergency 999</strong>
+      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.95);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.95);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.95);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.95);">Emergency 999</strong>
     </div>
     <div class="footer-grid">
       <div>
@@ -478,7 +478,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-copy">&copy; 2026 The Journal Tapping Method &middot; <a href="https://rootandbloom.thejournaltappingmethod.co.uk" style="color:rgba(255,255,255,0.25);text-decoration:none;">thejournaltappingmethod.com</a></div>
+      <div class="footer-copy">&copy; 2026 The Journal Tapping Method &middot; <a href="https://rootandbloom.thejournaltappingmethod.co.uk" style="color:rgba(255,255,255,0.95);text-decoration:none;">thejournaltappingmethod.com</a></div>
       <div class="footer-legal">
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>

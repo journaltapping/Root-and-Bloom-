@@ -11,16 +11,16 @@
 .contact-grid { display:grid; grid-template-columns:1fr 480px; gap:64px; padding:88px 0; align-items:start; }
 .contact-form-card { background:var(--white); border-radius:var(--radius-xl); border:1px solid var(--border); padding:40px; box-shadow:var(--shadow-md); }
 .form-group { margin-bottom:20px; }
-.form-label { font-size:11px; font-weight:700; color:var(--ink-soft); letter-spacing:.5px; text-transform:uppercase; margin-bottom:7px; display:block; }
-.form-input { width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:Nunito,sans-serif; font-size:15px; color:var(--ink); background:var(--paper); outline:none; transition:border-color .15s; }
+.form-label { font-size:15px; font-weight:700; color:var(--ink-soft); letter-spacing:.5px; text-transform:uppercase; margin-bottom:7px; display:block; }
+.form-input { width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:Nunito,sans-serif; font-size:18.5px; color:var(--ink); background:var(--paper); outline:none; transition:border-color .15s; }
 .form-input:focus { border-color:var(--gold); }
-.form-textarea { width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:'Playfair Display',serif; font-size:15px; color:var(--ink); background:var(--paper); outline:none; resize:vertical; min-height:140px; line-height:1.65; transition:border-color .15s; }
+.form-textarea { width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:'Playfair Display',serif; font-size:18.5px; color:var(--ink); background:var(--paper); outline:none; resize:vertical; min-height:140px; line-height:1.65; transition:border-color .15s; }
 .form-textarea:focus { border-color:var(--gold); }
 .contact-info { display:flex; flex-direction:column; gap:24px; }
 .info-item { display:flex; gap:16px; align-items:flex-start; }
-.info-icon { width:44px; height:44px; border-radius:12px; background:var(--navy-deep); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
-.info-title { font-weight:700; font-size:14.5px; color:var(--navy); margin-bottom:4px; }
-.info-body { font-size:14px; color:var(--ink-soft); line-height:1.65; }
+.info-icon { width:44px; height:44px; border-radius:12px; background:var(--navy-deep); display:flex; align-items:center; justify-content:center; font-size:18.0px; flex-shrink:0; }
+.info-title { font-weight:700; font-size:18px; color:var(--navy); margin-bottom:4px; }
+.info-body { font-size:17.5px; color:var(--ink-soft); line-height:1.65; }
 @media(max-width:860px) { .contact-grid { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -92,7 +92,7 @@
 <section class="contact-hero">
   <div class="eyebrow">Get in touch</div>
   <h1 style="font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,48px);color:white;margin-bottom:14px;">We'd love to hear from you</h1>
-  <p style="font-size:16px;color:rgba(255,255,255,0.48);max-width:480px;margin:0 auto;line-height:1.8;">Questions about membership, the method, or how to get started? Drop us a message and we'll reply within one working day.</p>
+  <p style="font-size:19.5px;color:rgba(255,255,255,0.95);max-width:480px;margin:0 auto;line-height:1.8;">Questions about membership, the method, or how to get started? Drop us a message and we'll reply within one working day.</p>
 </section>
 
 <section style="background:var(--paper);">
@@ -100,7 +100,7 @@
     <div class="contact-grid">
       <div>
         <div class="eyebrow">Send a message</div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);margin-bottom:32px;">How can we help?</h2>
+        <h2 style="font-family:'Playfair Display',serif;font-size:28.0px;color:var(--navy);margin-bottom:32px;">How can we help?</h2>
         <div class="contact-info">
           <div class="info-item"><div class="info-icon">✉</div><div><div class="info-title">Email</div><div class="info-body">michelle@journaltapping.co.uk<br/>We reply within one working day.</div></div></div>
           <div class="info-item"><div class="info-icon">📱</div><div><div class="info-title">App support</div><div class="info-body">Having trouble with the app or your subscription? Email us with your account email and we'll sort it straight away.</div></div></div>
@@ -135,7 +135,7 @@
             <textarea class="form-textarea" id="cf-msg" placeholder="Tell us how we can help..." required></textarea>
           </div>
           <button type="submit" class="btn btn-gold" id="cf-submit" style="width:100%;justify-content:center;">Send message →</button>
-          <div id="cf-success" style="display:none;margin-top:16px;background:var(--sage-pale);border:1px solid rgba(74,124,99,0.3);border-radius:var(--radius-sm);padding:14px;font-size:14px;color:var(--sage);text-align:center;">✓ Message sent! We'll reply within one working day.</div>
+          <div id="cf-success" style="display:none;margin-top:16px;background:var(--sage-pale);border:1px solid rgba(74,124,99,0.3);border-radius:var(--radius-sm);padding:14px;font-size:17.5px;color:var(--sage);text-align:center;">✓ Message sent! We'll reply within one working day.</div>
         </form>
       </div>
     </div>
@@ -146,7 +146,7 @@
   <div class="container">
     <div class="footer-crisis">
       Root &amp; Bloom is a self-help journal tapping guide. It is not therapy and does not replace medical or professional eating disorder support.
-      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.6);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.6);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.6);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.6);">Emergency 999</strong>
+      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.95);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.95);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.95);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.95);">Emergency 999</strong>
     </div>
     <div class="footer-grid">
       <div>

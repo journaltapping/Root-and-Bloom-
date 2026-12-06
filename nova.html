@@ -25,62 +25,62 @@ body { background:var(--navy-deep); }
 .session-wrap { max-width:680px; margin:0 auto; padding:24px 16px 32px; min-height:calc(100vh - 120px); display:flex; flex-direction:column; }
 .login-box { background:white; border-radius:var(--radius-xl); padding:32px; box-shadow:0 24px 64px rgba(0,0,0,0.4); margin-bottom:20px; }
 .login-field { margin-bottom:16px; }
-.login-label { font-size:11px; font-weight:700; color:#5e6e82; letter-spacing:.5px; text-transform:uppercase; margin-bottom:7px; display:block; }
-.login-input { width:100%; padding:13px 15px; border:1.5px solid rgba(25,46,75,0.1); border-radius:10px; font-family:Nunito,sans-serif; font-size:15px; color:#1a2535; outline:none; box-sizing:border-box; }
+.login-label { font-size:15px; font-weight:700; color:#5e6e82; letter-spacing:.5px; text-transform:uppercase; margin-bottom:7px; display:block; }
+.login-input { width:100%; padding:13px 15px; border:1.5px solid rgba(25,46,75,0.1); border-radius:10px; font-family:Nunito,sans-serif; font-size:18.5px; color:#1a2535; outline:none; box-sizing:border-box; }
 .login-input:focus { border-color:#bda070; }
-.login-btn { width:100%; background:#bda070; color:white; border:none; border-radius:100px; padding:14px; font-family:Nunito,sans-serif; font-size:15px; font-weight:700; cursor:pointer; margin-top:4px; }
-.login-err { background:#fdf3f3; border:1px solid rgba(185,64,64,0.25); border-radius:8px; padding:12px 14px; font-size:13.5px; color:#b94040; margin-bottom:16px; display:none; }
+.login-btn { width:100%; background:#bda070; color:white; border:none; border-radius:100px; padding:14px; font-family:Nunito,sans-serif; font-size:18.5px; font-weight:700; cursor:pointer; margin-top:4px; }
+.login-err { background:#fdf3f3; border:1px solid rgba(185,64,64,0.25); border-radius:8px; padding:12px 14px; font-size:17px; color:#b94040; margin-bottom:16px; display:none; }
 .track-select { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; max-width:560px; margin-left:auto; margin-right:auto; }
 .track-btn { background:rgba(255,255,255,0.05); border:1.5px solid rgba(255,255,255,0.12); border-radius:var(--radius-lg); padding:20px; cursor:pointer; text-align:left; transition:all .15s; }
 .track-btn:hover { background:rgba(255,255,255,0.08); border-color:var(--gold); }
-.track-icon { font-size:28px; margin-bottom:10px; }
-.track-title { font-family:"Playfair Display",serif; font-size:18px; color:white; margin-bottom:4px; }
-.track-sub { font-size:12px; color:rgba(255,255,255,0.45); line-height:1.5; }
+.track-icon { font-size:28.0px; margin-bottom:10px; }
+.track-title { font-family:"Playfair Display",serif; font-size:18.0px; color:white; margin-bottom:4px; }
+.track-sub { font-size:16px; color:rgba(255,255,255,0.95); line-height:1.5; }
 .chat-messages { flex:1; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; padding-bottom:16px; min-height:0; }
 .msg { display:flex; gap:10px; align-items:flex-end; animation:fadeUp .25s ease; }
 .msg-nova { flex-direction:row; }
 .msg-user { flex-direction:row-reverse; }
 @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-.nova-avatar { width:28px; height:28px; border-radius:50%; background:var(--navy); border:1.5px solid rgba(189,160,112,0.4); display:flex; align-items:center; justify-content:center; font-family:"Playfair Display",serif; font-size:12px; color:var(--gold); flex-shrink:0; }
-.bubble { padding:13px 16px; border-radius:16px; max-width:88%; font-size:14.5px; line-height:1.72; }
+.nova-avatar { width:28px; height:28px; border-radius:50%; background:var(--navy); border:1.5px solid rgba(189,160,112,0.4); display:flex; align-items:center; justify-content:center; font-family:"Playfair Display",serif; font-size:16px; color:var(--gold); flex-shrink:0; }
+.bubble { padding:13px 16px; border-radius:16px; max-width:88%; font-size:18px; line-height:1.72; }
 .bubble-nova { background:white; color:var(--ink); border-top-left-radius:3px; box-shadow:0 2px 8px rgba(0,0,0,0.15); }
-.bubble-user { background:var(--navy); color:rgba(255,255,255,0.88); border-top-right-radius:3px; }
-.bubble-crisis { background:#2d1515; border:1px solid rgba(248,120,120,0.3); color:rgba(255,255,255,0.88); }
+.bubble-user { background:var(--navy); color:rgba(255,255,255,0.95); border-top-right-radius:3px; }
+.bubble-crisis { background:#2d1515; border:1px solid rgba(248,120,120,0.3); color:rgba(255,255,255,0.95); }
 .typing { display:flex; gap:5px; align-items:center; padding:14px 16px; }
 .typing-dot { width:7px; height:7px; border-radius:50%; background:var(--gold); opacity:.4; animation:bounce 1.3s ease infinite; }
 .typing-dot:nth-child(2) { animation-delay:.18s; }
 .typing-dot:nth-child(3) { animation-delay:.36s; }
 @keyframes bounce { 0%,100%{opacity:.4;transform:translateY(0)} 50%{opacity:1;transform:translateY(-4px)} }
 .input-area { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius-lg); overflow:hidden; margin-top:12px; }
-.input-area textarea { width:100%; background:transparent; border:none; padding:14px 16px; color:white; font-family:"Playfair Display",serif; font-size:15px; line-height:1.65; resize:none; outline:none; min-height:88px; box-sizing:border-box; }
-.input-area textarea::placeholder { color:rgba(255,255,255,0.25); }
+.input-area textarea { width:100%; background:transparent; border:none; padding:14px 16px; color:white; font-family:"Playfair Display",serif; font-size:18.5px; line-height:1.65; resize:none; outline:none; min-height:88px; box-sizing:border-box; }
+.input-area textarea::placeholder { color:rgba(255,255,255,0.95); }
 .input-footer { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; border-top:1px solid rgba(255,255,255,0.08); }
-.send-btn { background:var(--gold); color:white; border:none; border-radius:100px; padding:9px 22px; font-family:Nunito,sans-serif; font-size:13px; font-weight:700; cursor:pointer; }
+.send-btn { background:var(--gold); color:white; border:none; border-radius:100px; padding:9px 22px; font-family:Nunito,sans-serif; font-size:17px; font-weight:700; cursor:pointer; }
 .send-btn:disabled { opacity:.4; cursor:not-allowed; }
 .suds-selector { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius-lg); padding:16px; margin-top:12px; }
 .suds-btns { display:grid; grid-template-columns:repeat(11,1fr); gap:4px; }
-.suds-btn { aspect-ratio:1; border-radius:6px; border:1.5px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.6); font-size:13px; font-weight:700; cursor:pointer; font-family:Nunito,sans-serif; display:flex; align-items:center; justify-content:center; }
+.suds-btn { aspect-ratio:1; border-radius:6px; border:1.5px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.95); font-size:17px; font-weight:700; cursor:pointer; font-family:Nunito,sans-serif; display:flex; align-items:center; justify-content:center; }
 .suds-btn:hover { background:var(--gold); border-color:var(--gold); color:var(--navy-deep); }
 .session-header { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius-md); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
-.session-mode { font-size:12px; color:var(--gold); font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
-.new-session-btn { background:transparent; border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.5); padding:5px 12px; border-radius:100px; font-size:11px; cursor:pointer; font-family:Nunito,sans-serif; font-weight:600; }
+.session-mode { font-size:16px; color:var(--gold); font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+.new-session-btn { background:transparent; border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.95); padding:5px 12px; border-radius:100px; font-size:15px; cursor:pointer; font-family:Nunito,sans-serif; font-weight:600; }
 .screen { display:none; flex-direction:column; flex:1; }
 .screen.active { display:flex; }
 .pin-overlay { position:fixed; inset:0; background:rgba(10,20,40,0.75); display:flex; align-items:center; justify-content:center; z-index:9998; padding:20px; }
 .pin-overlay.hidden { display:none; }
 .pin-modal { background:white; border-radius:18px; padding:28px 26px; max-width:340px; width:100%; box-shadow:0 24px 64px rgba(0,0,0,0.4); text-align:center; }
-.pin-modal-icon { width:48px; height:48px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; color:white; font-size:22px; }
-.pin-modal-title { font-family:'Playfair Display',serif; font-size:20px; color:var(--navy); margin-bottom:6px; }
-.pin-modal-sub { font-size:13.5px; color:var(--ink-soft); line-height:1.6; margin-bottom:18px; }
-.pin-modal-input { width:100%; padding:13px; border:1.5px solid var(--border); border-radius:10px; font-size:20px; text-align:center; letter-spacing:8px; font-family:Nunito,sans-serif; outline:none; box-sizing:border-box; }
+.pin-modal-icon { width:48px; height:48px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; color:white; font-size:22.0px; }
+.pin-modal-title { font-family:'Playfair Display',serif; font-size:20.0px; color:var(--navy); margin-bottom:6px; }
+.pin-modal-sub { font-size:17px; color:var(--ink-soft); line-height:1.6; margin-bottom:18px; }
+.pin-modal-input { width:100%; padding:13px; border:1.5px solid var(--border); border-radius:10px; font-size:20.0px; text-align:center; letter-spacing:8px; font-family:Nunito,sans-serif; outline:none; box-sizing:border-box; }
 .pin-modal-input:focus { border-color:var(--gold); }
-.pin-modal-err { font-size:13px; color:var(--danger); min-height:18px; margin:8px 0; }
+.pin-modal-err { font-size:17px; color:var(--danger); min-height:18px; margin:8px 0; }
 .pin-modal-actions { display:flex; gap:8px; margin-top:6px; }
-.pin-modal-btn { flex:1; padding:11px; border-radius:100px; font-family:Nunito,sans-serif; font-size:13.5px; font-weight:700; cursor:pointer; border:none; }
+.pin-modal-btn { flex:1; padding:11px; border-radius:100px; font-family:Nunito,sans-serif; font-size:17px; font-weight:700; cursor:pointer; border:none; }
 .pin-modal-btn-primary { background:var(--gold); color:white; }
 .pin-modal-btn-cancel { background:transparent; color:var(--ink-soft); border:1.5px solid var(--border); }
 .pin-modal-btn:disabled { opacity:.5; cursor:not-allowed; }
-.pin-modal-link { display:inline-block; margin-top:10px; font-size:13px; color:var(--gold); font-weight:700; text-decoration:none; }
+.pin-modal-link { display:inline-block; margin-top:10px; font-size:17px; color:var(--gold); font-weight:700; text-decoration:none; }
 </style>
 </head>
 <body>
@@ -143,54 +143,54 @@ body { background:var(--navy-deep); }
 
   <div class="screen active" id="screen-login">
     <div style="text-align:center;padding:32px 0 20px;">
-      <div style="font-family:'Playfair Display',serif;font-size:13px;color:var(--gold);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px;">The Journal Tapping Method</div>
+      <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px;">The Journal Tapping Method</div>
       <h1 style="font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,38px);color:white;margin-bottom:10px;line-height:1.2;">Log in to Nova</h1>
-      <p style="font-size:15px;color:rgba(255,255,255,0.45);line-height:1.7;">Enter the email and password from your welcome email.</p>
+      <p style="font-size:18.5px;color:rgba(255,255,255,0.95);line-height:1.7;">Enter the email and password from your welcome email.</p>
     </div>
     <div class="login-box">
       <div class="login-err" id="login-err"></div>
       <div class="login-field"><label class="login-label">Email address</label><input class="login-input" type="email" id="login-email" placeholder="your@email.com" autocomplete="email"/></div>
       <div class="login-field"><label class="login-label">Password</label><input class="login-input" type="password" id="login-password" placeholder="Your password" autocomplete="current-password"/></div>
       <button class="login-btn" id="login-btn">Log in to Nova &rarr;</button>
-      <div style="text-align:center;margin-top:14px;"><a href="mailto:michelle@journaltapping.co.uk?subject=Root%20%26%20Bloom%20password%20reset" style="font-size:13px;color:#bda070;font-weight:600;">Forgot your password? Email us &rarr;</a></div>
+      <div style="text-align:center;margin-top:14px;"><a href="mailto:michelle@journaltapping.co.uk?subject=Root%20%26%20Bloom%20password%20reset" style="font-size:17px;color:#bda070;font-weight:600;">Forgot your password? Email us &rarr;</a></div>
     </div>
-    <div style="text-align:center;margin-top:4px;"><p style="font-size:13px;color:rgba(255,255,255,0.3);line-height:1.7;">Not a member yet? <a href="subscribe.html" style="color:var(--gold);font-weight:700;">Subscribe for &pound;12.99/month &rarr;</a></p></div>
+    <div style="text-align:center;margin-top:4px;"><p style="font-size:17px;color:rgba(255,255,255,0.95);line-height:1.7;">Not a member yet? <a href="subscribe.html" style="color:var(--gold);font-weight:700;">Subscribe for &pound;12.99/month &rarr;</a></p></div>
   </div>
 
   <div class="screen" id="screen-track">
     <div style="text-align:center;padding:48px 0 32px;">
-      <div style="font-family:'Playfair Display',serif;font-size:13px;color:var(--gold);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px;">The Journal Tapping Method</div>
+      <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px;">The Journal Tapping Method</div>
       <h1 style="font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,38px);color:white;margin-bottom:10px;line-height:1.2;">Start your session</h1>
-      <p style="font-size:15px;color:rgba(255,255,255,0.45);line-height:1.7;">Choose your track &mdash; Nova will guide you through the rest.</p>
+      <p style="font-size:18.5px;color:rgba(255,255,255,0.95);line-height:1.7;">Choose your track &mdash; Nova will guide you through the rest.</p>
     </div>
     <div class="track-select">
       <div class="track-btn" id="btn-child"><div class="track-icon">&#9733;</div><div class="track-title">Young person session (14+)</div><div class="track-sub">For you, if food and your body feel like a battle. Work through what&rsquo;s underneath with Nova.</div></div>
       <div class="track-btn" id="btn-parent"><div class="track-icon">&#127807;</div><div class="track-title">Parent session</div><div class="track-sub">For parents and carers. Release your own fear, guilt and exhaustion. When you regulate, your home regulates.</div></div>
     </div>
-    <div style="text-align:center;margin-top:8px;"><button id="logout-btn" style="background:none;border:none;color:rgba(255,255,255,0.3);font-size:13px;cursor:pointer;font-family:Nunito,sans-serif;">Log out</button></div>
+    <div style="text-align:center;margin-top:8px;"><button id="logout-btn" style="background:none;border:none;color:rgba(255,255,255,0.95);font-size:17px;cursor:pointer;font-family:Nunito,sans-serif;">Log out</button></div>
   </div>
 
   <div class="screen" id="screen-session">
   <div style="max-width:700px;margin:0 auto 12px;padding:0 16px;">
     <details style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;">
-      <summary style="padding:12px 16px;cursor:pointer;font-size:13px;color:rgba(255,255,255,0.6);font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;"><span>&#9670; Tapping points reference</span><span style="font-size:11px;color:rgba(255,255,255,0.3);">tap to show</span></summary>
+      <summary style="padding:12px 16px;cursor:pointer;font-size:17px;color:rgba(255,255,255,0.95);font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;"><span>&#9670; Tapping points reference</span><span style="font-size:15px;color:rgba(255,255,255,0.95);">tap to show</span></summary>
       <div style="padding:0 16px 16px;text-align:center;"><img src="images/tapping-points.png" alt="The journal tapping points" style="max-width:320px;width:100%;border-radius:10px;margin-top:8px;"/></div>
     </details>
   </div>
     <div class="session-header">
       <span class="session-mode" id="session-mode-label">Young person session (14+)</span>
-      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:12px;color:rgba(255,255,255,0.4);" id="suds-display"></span><button class="new-session-btn" id="new-session-btn">New session</button></div>
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:16px;color:rgba(255,255,255,0.95);" id="suds-display"></span><button class="new-session-btn" id="new-session-btn">New session</button></div>
     </div>
     <div style="flex:1;display:flex;flex-direction:column;gap:0;">
       <div class="chat-messages" id="chat-messages"></div>
       <div class="suds-selector" id="suds-selector" style="display:none;">
-        <div style="font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:12px;text-align:center;">On a scale of 0&ndash;10, how strong does the feeling feel right now?</div>
+        <div style="font-size:17px;color:rgba(255,255,255,0.95);margin-bottom:12px;text-align:center;">On a scale of 0&ndash;10, how strong does the feeling feel right now?</div>
         <div class="suds-btns" id="suds-btns"></div>
-        <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:rgba(255,255,255,0.3);"><span>0 &mdash; calm</span><span>10 &mdash; intense</span></div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:14px;color:rgba(255,255,255,0.95);"><span>0 &mdash; calm</span><span>10 &mdash; intense</span></div>
       </div>
       <div class="input-area" id="input-area">
         <textarea id="user-input" placeholder="Write your journal entry here &mdash; tell Nova what's going on and how you feel..." rows="4"></textarea>
-        <div class="input-footer"><span style="font-size:12px;color:rgba(255,255,255,0.3);">Click Send when ready</span><button class="send-btn" id="send-btn">Send &rarr;</button></div>
+        <div class="input-footer"><span style="font-size:16px;color:rgba(255,255,255,0.95);">Click Send when ready</span><button class="send-btn" id="send-btn">Send &rarr;</button></div>
       </div>
     </div>
   </div>
@@ -206,7 +206,7 @@ body { background:var(--navy-deep); }
         <button class="pin-modal-btn pin-modal-btn-cancel" onclick="closePinModal()">Cancel</button>
         <button class="pin-modal-btn pin-modal-btn-primary" id="pin-modal-go" onclick="submitSessionPin()">Start session</button>
       </div>
-      <a href="settings.html" style="display:block;margin-top:14px;font-size:12.5px;color:var(--gold);text-decoration:none;font-weight:700;">Forgot your PIN? &rarr;</a>
+      <a href="settings.html" style="display:block;margin-top:14px;font-size:16.5px;color:var(--gold);text-decoration:none;font-weight:700;">Forgot your PIN? &rarr;</a>
     </div>
   </div>
 

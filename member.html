@@ -10,38 +10,38 @@ body { background:var(--navy-deep); min-height:100vh; }
 .login-wrap { max-width:440px; margin:0 auto; padding:48px 20px 64px; }
 .login-brand { text-align:center; padding:32px 0 36px; }
 .login-logo { width:64px; height:64px; border-radius:16px; background:var(--navy); border:2px solid rgba(189,160,112,0.3); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; }
-.login-title { font-family:'Playfair Display',serif; font-size:28px; color:white; margin-bottom:6px; }
-.login-sub { font-size:14px; color:rgba(255,255,255,0.45); line-height:1.65; }
+.login-title { font-family:'Playfair Display',serif; font-size:28.0px; color:white; margin-bottom:6px; }
+.login-sub { font-size:17.5px; color:rgba(255,255,255,0.95); line-height:1.65; }
 .login-card { background:white; border-radius:var(--radius-xl); padding:36px; box-shadow:0 24px 64px rgba(0,0,0,0.4); }
 .form-group { margin-bottom:18px; }
-.form-label { font-size:11px; font-weight:700; color:var(--ink-soft); letter-spacing:.5px; text-transform:uppercase; margin-bottom:7px; display:block; }
-.form-input { width:100%; padding:13px 15px; border:1.5px solid var(--border); border-radius:var(--radius-md); font-family:Nunito,sans-serif; font-size:15px; color:var(--ink); background:var(--paper); outline:none; transition:border-color .15s; box-sizing:border-box; }
+.form-label { font-size:15px; font-weight:700; color:var(--ink-soft); letter-spacing:.5px; text-transform:uppercase; margin-bottom:7px; display:block; }
+.form-input { width:100%; padding:13px 15px; border:1.5px solid var(--border); border-radius:var(--radius-md); font-family:Nunito,sans-serif; font-size:18.5px; color:var(--ink); background:var(--paper); outline:none; transition:border-color .15s; box-sizing:border-box; }
 .form-input:focus { border-color:var(--gold); }
 .pwd-wrap { position:relative; }
-.pwd-toggle { position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:13px; font-family:Nunito,sans-serif; font-weight:600; color:var(--gold); }
-.login-btn { width:100%; background:var(--gold); color:white; border:none; border-radius:100px; padding:14px; font-family:Nunito,sans-serif; font-size:15px; font-weight:700; cursor:pointer; transition:opacity .15s; margin-top:8px; }
+.pwd-toggle { position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:17px; font-family:Nunito,sans-serif; font-weight:600; color:var(--gold); }
+.login-btn { width:100%; background:var(--gold); color:white; border:none; border-radius:100px; padding:14px; font-family:Nunito,sans-serif; font-size:18.5px; font-weight:700; cursor:pointer; transition:opacity .15s; margin-top:8px; }
 .login-btn:hover { opacity:.88; }
 .login-btn:disabled { opacity:.5; cursor:not-allowed; }
-.error-box { background:#fdf3f3; border:1px solid rgba(185,64,64,0.25); border-radius:var(--radius-sm); padding:12px 14px; font-size:13.5px; color:var(--danger); margin-bottom:16px; display:none; }
+.error-box { background:#fdf3f3; border:1px solid rgba(185,64,64,0.25); border-radius:var(--radius-sm); padding:12px 14px; font-size:17px; color:var(--danger); margin-bottom:16px; display:none; }
 .login-footer { text-align:center; margin-top:20px; }
-.login-footer a { font-size:13.5px; color:rgba(255,255,255,0.5); text-decoration:none; }
+.login-footer a { font-size:17px; color:rgba(255,255,255,0.95); text-decoration:none; }
 .login-footer a:hover { color:var(--gold); }
-.divider { text-align:center; margin:16px 0; font-size:12px; color:var(--ink-ghost); }
+.divider { text-align:center; margin:16px 0; font-size:16px; color:var(--ink-ghost); }
 .forgot-link { text-align:center; margin-top:14px; }
-.forgot-link a { font-size:13px; color:var(--gold); text-decoration:none; font-weight:600; }
+.forgot-link a { font-size:17px; color:var(--gold); text-decoration:none; font-weight:600; }
 
 /* PIN setup screen */
 .pin-screen { display:none; }
 .pin-screen.active { display:block; }
 .pin-intro { text-align:center; margin-bottom:24px; }
-.pin-intro-title { font-family:'Playfair Display',serif; font-size:22px; color:var(--ink); margin-bottom:8px; }
-.pin-intro-sub { font-size:14px; color:var(--ink-soft); line-height:1.6; }
+.pin-intro-title { font-family:'Playfair Display',serif; font-size:22.0px; color:var(--ink); margin-bottom:8px; }
+.pin-intro-sub { font-size:17.5px; color:var(--ink-soft); line-height:1.6; }
 .pin-row { margin-bottom:18px; }
-.pin-row-label { font-size:12px; font-weight:700; color:var(--ink-soft); letter-spacing:.5px; text-transform:uppercase; margin-bottom:6px; display:block; }
-.pin-row-hint { font-size:12px; color:var(--ink-ghost); margin-top:6px; line-height:1.5; }
-.pin-input { width:100%; padding:14px 16px; border:1.5px solid var(--border); border-radius:var(--radius-md); font-family:'Nunito',sans-serif; font-size:20px; letter-spacing:8px; text-align:center; color:var(--ink); background:var(--paper); outline:none; box-sizing:border-box; }
+.pin-row-label { font-size:16px; font-weight:700; color:var(--ink-soft); letter-spacing:.5px; text-transform:uppercase; margin-bottom:6px; display:block; }
+.pin-row-hint { font-size:16px; color:var(--ink-ghost); margin-top:6px; line-height:1.5; }
+.pin-input { width:100%; padding:14px 16px; border:1.5px solid var(--border); border-radius:var(--radius-md); font-family:'Nunito',sans-serif; font-size:20.0px; letter-spacing:8px; text-align:center; color:var(--ink); background:var(--paper); outline:none; box-sizing:border-box; }
 .pin-input:focus { border-color:var(--gold); }
-.pin-card-title { font-family:'Playfair Display',serif; font-size:18px; color:var(--ink); margin:0 0 6px; }
+.pin-card-title { font-family:'Playfair Display',serif; font-size:18.0px; color:var(--ink); margin:0 0 6px; }
 .pin-divider { height:1px; background:var(--border); margin:22px 0; }
 </style>
 </head>
@@ -160,7 +160,7 @@ body { background:var(--navy-deep); min-height:100vh; }
 <div id="pin-screen" class="pin-screen">
   <div class="login-brand">
     <div class="login-logo">
-      <span style="font-family:'Playfair Display',serif;color:var(--gold);font-size:30px;">🔒</span>
+      <span style="font-family:'Playfair Display',serif;color:var(--gold);font-size:30.0px;">🔒</span>
     </div>
     <h1 class="login-title">Set up your PINs</h1>
     <p class="login-sub">Two profiles share this account: <strong style="color:white;">Parent</strong> and <strong style="color:white;">Child</strong>. Each has its own private journal and Personal Peace Procedure entries. Choose a 4-digit PIN for each.</p>
@@ -209,7 +209,7 @@ body { background:var(--navy-deep); min-height:100vh; }
   <div class="container">
     <div class="footer-crisis">
       Root &amp; Bloom is a self-help journal tapping guide. It is not therapy and does not replace medical or professional eating disorder support.
-      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.6);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.6);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.6);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.6);">Emergency 999</strong>
+      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.95);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.95);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.95);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.95);">Emergency 999</strong>
     </div>
     <div class="footer-grid">
       <div>
@@ -246,7 +246,7 @@ body { background:var(--navy-deep); min-height:100vh; }
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-copy">&copy; 2026 The Journal Tapping Method &middot; <a href="https://rootandbloom.thejournaltappingmethod.co.uk" style="color:rgba(255,255,255,0.25);text-decoration:none;">thejournaltappingmethod.com</a></div>
+      <div class="footer-copy">&copy; 2026 The Journal Tapping Method &middot; <a href="https://rootandbloom.thejournaltappingmethod.co.uk" style="color:rgba(255,255,255,0.95);text-decoration:none;">thejournaltappingmethod.com</a></div>
       <div class="footer-legal">
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>

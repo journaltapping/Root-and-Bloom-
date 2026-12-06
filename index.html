@@ -24,88 +24,88 @@
 .hero { background:var(--navy-deep); padding:80px 0 0; overflow:hidden; position:relative; }
 .hero-inner { display:grid; grid-template-columns:1fr 480px; gap:60px; align-items:end; }
 .hero-text { padding-bottom:72px; }
-.hero-kicker { display:inline-block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; background:rgba(189,160,112,0.1); border:1px solid rgba(189,160,112,0.25); padding:5px 14px; border-radius:100px; margin-bottom:22px; }
+.hero-kicker { display:inline-block; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; background:rgba(189,160,112,0.1); border:1px solid rgba(189,160,112,0.25); padding:5px 14px; border-radius:100px; margin-bottom:22px; }
 .hero-title { font-family:'Playfair Display',serif; font-size:clamp(34px,4vw,54px); color:var(--white); line-height:1.15; margin-bottom:22px; }
 .hero-title em { font-style:italic; color:var(--gold); }
-.hero-sub { font-size:17px; color:rgba(255,255,255,0.52); line-height:1.82; max-width:480px; margin-bottom:36px; }
+.hero-sub { font-size:20px; color:rgba(255,255,255,0.95); line-height:1.82; max-width:480px; margin-bottom:36px; }
 .hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
-.hero-note { margin-top:16px; font-size:12.5px; color:rgba(255,255,255,0.3); }
+.hero-note { margin-top:16px; font-size:16.5px; color:rgba(255,255,255,0.95); }
 .hero-phone-wrap { position:relative; align-self:flex-end; }
 .hero-phone { width:300px; background:#1a1a2e; border-radius:38px; padding:14px 10px; border:2px solid #333; box-shadow:0 32px 80px rgba(0,0,0,0.6); margin:0 auto; }
-.phone-status { display:flex; justify-content:space-between; padding:8px 14px 6px; font-size:11px; color:white; font-weight:700; font-family:Nunito,sans-serif; }
+.phone-status { display:flex; justify-content:space-between; padding:8px 14px 6px; font-size:15px; color:white; font-weight:700; font-family:Nunito,sans-serif; }
 .phone-screen { background:var(--paper); border-radius:26px; overflow:hidden; min-height:520px; }
 .phone-screen-header { background:var(--navy); padding:16px 16px 20px; text-align:center; }
-.phone-screen-brand { font-family:'Playfair Display',serif; font-size:16px; color:white; margin-bottom:4px; }
-.phone-screen-slogan { font-size:9.5px; color:var(--gold); font-weight:700; letter-spacing:1px; text-transform:uppercase; }
-.phone-msg { margin:12px; background:white; border-radius:12px; border-top-left-radius:3px; padding:11px 13px; font-size:12px; color:var(--ink); line-height:1.65; border:1px solid var(--border); box-shadow:0 2px 6px rgba(25,46,75,.07); }
+.phone-screen-brand { font-family:'Playfair Display',serif; font-size:19.5px; color:white; margin-bottom:4px; }
+.phone-screen-slogan { font-size:13.5px; color:var(--gold); font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+.phone-msg { margin:12px; background:white; border-radius:12px; border-top-left-radius:3px; padding:11px 13px; font-size:16px; color:var(--ink); line-height:1.65; border:1px solid var(--border); box-shadow:0 2px 6px rgba(25,46,75,.07); }
 .phone-tracks { display:flex; flex-direction:column; gap:10px; padding:0 12px 12px; }
 .phone-track { border-radius:11px; overflow:hidden; border:1px solid var(--border); }
 .phone-track-head { padding:11px 13px; display:flex; align-items:center; justify-content:space-between; }
-.phone-track-title { font-family:'Playfair Display',serif; font-size:15px; color:white; }
-.phone-track-sub { font-size:9.5px; color:rgba(255,255,255,.5); line-height:1.4; max-width:140px; }
+.phone-track-title { font-family:'Playfair Display',serif; font-size:18.5px; color:white; }
+.phone-track-sub { font-size:13.5px; color:rgba(255,255,255,0.95); line-height:1.4; max-width:140px; }
 .phone-track-body { background:white; padding:10px 12px; }
-.phone-btn { width:100%; border-radius:100px; padding:9px; font-size:11.5px; font-weight:700; text-align:center; font-family:Nunito,sans-serif; }
+.phone-btn { width:100%; border-radius:100px; padding:9px; font-size:15.5px; font-weight:700; text-align:center; font-family:Nunito,sans-serif; }
 .phone-btn-gold { background:var(--gold); color:white; }
 .phone-btn-sage { background:var(--sage); color:white; }
 .ticker { background:var(--gold); padding:11px 0; overflow:hidden; white-space:nowrap; }
 .ticker-inner { display:inline-flex; animation:ticker 22s linear infinite; gap:0; }
-.ticker-item { font-size:13px; font-weight:700; color:var(--navy-deep); padding:0 32px; letter-spacing:.04em; }
+.ticker-item { font-size:17px; font-weight:700; color:var(--navy-deep); padding:0 32px; letter-spacing:.04em; }
 @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 .how-section { padding:96px 0; background:var(--white); }
 .how-header { text-align:center; margin-bottom:64px; }
 .how-title { font-family:'Playfair Display',serif; font-size:clamp(28px,3.5vw,42px); color:var(--navy); margin-bottom:16px; }
-.how-sub { font-size:16px; color:var(--ink-soft); max-width:520px; margin:0 auto; line-height:1.8; }
+.how-sub { font-size:19.5px; color:var(--ink-soft); max-width:520px; margin:0 auto; line-height:1.8; }
 .how-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
 .how-steps::after { content:''; position:absolute; top:28px; left:12.5%; right:12.5%; height:1px; background:var(--border); z-index:0; }
 .how-step { display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 20px; position:relative; z-index:1; }
-.how-step-num { width:56px; height:56px; border-radius:50%; background:var(--navy-deep); border:3px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:22px; color:var(--gold); margin-bottom:20px; flex-shrink:0; }
-.how-step-title { font-size:17px; font-weight:700; color:var(--navy); margin-bottom:8px; }
-.how-step-desc { font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.how-step-num { width:56px; height:56px; border-radius:50%; background:var(--navy-deep); border:3px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:22.0px; color:var(--gold); margin-bottom:20px; flex-shrink:0; }
+.how-step-title { font-size:20px; font-weight:700; color:var(--navy); margin-bottom:8px; }
+.how-step-desc { font-size:17.5px; color:var(--ink-soft); line-height:1.7; }
 .tracks-section { padding:96px 0; background:var(--paper); }
 .tracks-header { text-align:center; margin-bottom:56px; }
 .tracks-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
 .track-card { border-radius:var(--radius-xl); overflow:hidden; box-shadow:var(--shadow-md); }
 .track-card-head { padding:36px 32px; display:flex; align-items:flex-start; justify-content:space-between; }
-.track-card-eyebrow { font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; margin-bottom:8px; }
+.track-card-eyebrow { font-size:14px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; margin-bottom:8px; }
 .track-card-title { font-family:'Playfair Display',serif; font-size:clamp(22px,2.5vw,30px); color:white; margin-bottom:8px; }
-.track-card-sub { font-size:14px; color:rgba(255,255,255,0.52); line-height:1.65; max-width:280px; }
-.track-card-emoji { font-size:48px; opacity:.85; }
+.track-card-sub { font-size:17.5px; color:rgba(255,255,255,0.95); line-height:1.65; max-width:280px; }
+.track-card-emoji { font-size:48.0px; opacity:.85; }
 .track-card-body { background:white; padding:28px 32px; }
 .track-feature { display:flex; gap:12px; padding:11px 0; border-bottom:1px solid var(--border); align-items:flex-start; }
 .track-feature:last-child { border-bottom:none; }
-.track-feature-tick { color:var(--sage); font-size:15px; flex-shrink:0; margin-top:2px; }
-.track-feature-text { font-size:14px; color:var(--ink-mid); line-height:1.6; }
+.track-feature-tick { color:var(--sage); font-size:18.5px; flex-shrink:0; margin-top:2px; }
+.track-feature-text { font-size:17.5px; color:var(--ink-mid); line-height:1.6; }
 .method-section { padding:96px 0; background:var(--navy-deep); }
 .method-inner { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
-.method-label { font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:14px; }
+.method-label { font-size:15px; letter-spacing:.13em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:14px; }
 .method-title { font-family:'Playfair Display',serif; font-size:clamp(26px,3vw,40px); color:var(--white); margin-bottom:20px; line-height:1.22; }
-.method-body { font-size:15.5px; color:rgba(255,255,255,0.52); line-height:1.85; margin-bottom:28px; }
-.method-quote { background:rgba(189,160,112,0.08); border-left:3px solid var(--gold); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:18px 22px; font-family:'Playfair Display',serif; font-size:16px; font-style:italic; color:rgba(255,255,255,0.72); line-height:1.7; margin-bottom:32px; }
+.method-body { font-size:19px; color:rgba(255,255,255,0.95); line-height:1.85; margin-bottom:28px; }
+.method-quote { background:rgba(189,160,112,0.08); border-left:3px solid var(--gold); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:18px 22px; font-family:'Playfair Display',serif; font-size:19.5px; font-style:italic; color:rgba(255,255,255,0.95); line-height:1.7; margin-bottom:32px; }
 .method-steps { display:flex; flex-direction:column; gap:14px; }
 .method-step { display:flex; gap:14px; align-items:flex-start; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); border-radius:var(--radius-md); padding:14px 18px; }
-.method-step-num { width:28px; height:28px; border-radius:50%; background:var(--gold); color:var(--navy-deep); font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.method-step-title { font-weight:700; font-size:14px; color:var(--white); margin-bottom:3px; }
-.method-step-body { font-size:13px; color:rgba(255,255,255,0.46); line-height:1.6; }
+.method-step-num { width:28px; height:28px; border-radius:50%; background:var(--gold); color:var(--navy-deep); font-weight:700; font-size:17px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.method-step-title { font-weight:700; font-size:17.5px; color:var(--white); margin-bottom:3px; }
+.method-step-body { font-size:17px; color:rgba(255,255,255,0.95); line-height:1.6; }
 .testi-section { padding:96px 0; background:var(--white); }
 .testi-header { text-align:center; margin-bottom:56px; }
 .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
 .testi-card { background:var(--paper); border-radius:var(--radius-lg); border:1px solid var(--border); padding:28px 26px; }
-.testi-stars { color:var(--gold); font-size:14px; letter-spacing:2px; margin-bottom:14px; }
-.testi-text { font-family:'Playfair Display',serif; font-size:15.5px; font-style:italic; color:var(--ink-mid); line-height:1.75; margin-bottom:18px; }
+.testi-stars { color:var(--gold); font-size:17.5px; letter-spacing:2px; margin-bottom:14px; }
+.testi-text { font-family:'Playfair Display',serif; font-size:19px; font-style:italic; color:var(--ink-mid); line-height:1.75; margin-bottom:18px; }
 .testi-author { display:flex; align-items:center; gap:10px; }
-.testi-avatar { width:38px; height:38px; border-radius:50%; background:var(--navy-deep); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:14px; color:var(--gold); flex-shrink:0; }
-.testi-name { font-weight:700; font-size:14px; color:var(--navy); }
-.testi-role { font-size:11.5px; color:var(--ink-ghost); }
+.testi-avatar { width:38px; height:38px; border-radius:50%; background:var(--navy-deep); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:17.5px; color:var(--gold); flex-shrink:0; }
+.testi-name { font-weight:700; font-size:17.5px; color:var(--navy); }
+.testi-role { font-size:15.5px; color:var(--ink-ghost); }
 .price-section { padding:96px 0; background:var(--paper); text-align:center; }
 .price-card { background:var(--navy-deep); border-radius:var(--radius-xl); padding:56px 48px; max-width:640px; margin:0 auto; border:1px solid rgba(189,160,112,0.18); box-shadow:var(--shadow-lg); }
 .price-amount { display:flex; align-items:baseline; justify-content:center; gap:6px; margin:16px 0 6px; }
-.price-big { font-family:'Playfair Display',serif; font-size:64px; color:var(--white); line-height:1; }
-.price-period { font-size:20px; color:rgba(255,255,255,.45); }
-.price-note { font-size:13px; color:rgba(255,255,255,.3); margin-bottom:32px; }
+.price-big { font-family:'Playfair Display',serif; font-size:64.0px; color:var(--white); line-height:1; }
+.price-period { font-size:20.0px; color:rgba(255,255,255,0.95); }
+.price-note { font-size:17px; color:rgba(255,255,255,0.95); margin-bottom:32px; }
 .price-includes { display:flex; flex-direction:column; gap:0; margin:28px 0; border:1px solid rgba(255,255,255,0.07); border-radius:var(--radius-md); overflow:hidden; }
-.price-include { display:flex; align-items:center; gap:10px; padding:12px 18px; border-bottom:1px solid rgba(255,255,255,0.06); font-size:14px; color:rgba(255,255,255,0.65); }
+.price-include { display:flex; align-items:center; gap:10px; padding:12px 18px; border-bottom:1px solid rgba(255,255,255,0.06); font-size:17.5px; color:rgba(255,255,255,0.95); }
 .price-include:last-child { border-bottom:none; }
-.price-tick { color:var(--sage); font-size:14px; flex-shrink:0; }
+.price-tick { color:var(--sage); font-size:17.5px; flex-shrink:0; }
 @media(max-width:960px) {
   .hero-inner { grid-template-columns:1fr; }
   .hero-phone-wrap { display:none; }
@@ -238,7 +238,7 @@
     <div class="hero-inner">
       <div class="hero-text">
         <div style="font-family:'Playfair Display',serif;font-size:clamp(26px,3.6vw,42px);font-weight:700;color:var(--gold);line-height:1.15;margin:0 0 6px;">Root &amp; Bloom</div>
-        <div style="font-family:Nunito,sans-serif;font-size:14px;font-weight:600;color:rgba(255,255,255,0.55);letter-spacing:.02em;margin-bottom:30px;">Journal tapping for eating disorder recovery</div>
+        <div style="font-family:Nunito,sans-serif;font-size:17.5px;font-weight:600;color:rgba(255,255,255,0.95);letter-spacing:.02em;margin-bottom:30px;">Journal tapping for eating disorder recovery</div>
         <h1 class="hero-title">
           Find the roots.<br/>
           <em>Release what’s underneath.</em>
@@ -266,11 +266,11 @@
               <div class="phone-track">
                 <div class="phone-track-head" style="background:var(--navy-deep);">
                   <div>
-                    <div style="font-size:9px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Ages 14+</div>
+                    <div style="font-size:13px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Ages 14+</div>
                     <div class="phone-track-title">My session</div>
                     <div class="phone-track-sub">For you, if food and your body feel like a battle</div>
                   </div>
-                  <span style="font-size:24px;">🌟</span>
+                  <span style="font-size:24.0px;">🌟</span>
                 </div>
                 <div class="phone-track-body">
                   <div class="phone-btn phone-btn-gold">✦  Start my session</div>
@@ -279,11 +279,11 @@
               <div class="phone-track">
                 <div class="phone-track-head" style="background:var(--sage);">
                   <div>
-                    <div style="font-size:9px;color:rgba(255,255,255,0.7);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">For parents</div>
+                    <div style="font-size:13px;color:rgba(255,255,255,0.95);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">For parents</div>
                     <div class="phone-track-title">Parent session</div>
                     <div class="phone-track-sub">Release your own fear, guilt and exhaustion</div>
                   </div>
-                  <span style="font-size:24px;">🌿</span>
+                  <span style="font-size:24.0px;">🌿</span>
                 </div>
                 <div class="phone-track-body">
                   <div class="phone-btn phone-btn-sage">🌿  Start parent session</div>
@@ -388,7 +388,7 @@
       <div class="track-card">
         <div class="track-card-head" style="background:var(--sage);">
           <div>
-            <div class="track-card-eyebrow" style="color:rgba(255,255,255,0.7);">For parents</div>
+            <div class="track-card-eyebrow" style="color:rgba(255,255,255,0.95);">For parents</div>
             <div class="track-card-title">Parent sessions</div>
             <div class="track-card-sub">Watching someone you love struggle with food is frightening and exhausting. Release your own fear, guilt and overwhelm. When you’re calmer, your whole home feels it.</div>
           </div>
@@ -474,8 +474,8 @@
         <div class="price-include"><span class="price-tick">✓</span>Personal Peace Procedure for working through old memories</div>
         <div class="price-include"><span class="price-tick">✓</span>Private PIN for your own journal</div>
       </div>
-      <a href="subscribe.html" class="btn btn-gold btn-lg" style="width:100%;justify-content:center;font-size:16px;">Start your membership today</a>
-      <div style="text-align:center;margin-top:14px;font-size:12.5px;color:rgba(255,255,255,0.3);">🔒 Secured by Stripe · Cancel anytime from your account</div>
+      <a href="subscribe.html" class="btn btn-gold btn-lg" style="width:100%;justify-content:center;font-size:19.5px;">Start your membership today</a>
+      <div style="text-align:center;margin-top:14px;font-size:16.5px;color:rgba(255,255,255,0.95);">🔒 Secured by Stripe · Cancel anytime from your account</div>
     </div>
   </div>
 </section>
@@ -484,7 +484,7 @@
   <div class="container">
     <div class="footer-crisis">
       Root &amp; Bloom is a self-help journal tapping guide. It is not therapy and does not replace medical or professional eating disorder support.
-      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.6);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.6);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.6);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.6);">Emergency 999</strong>
+      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.95);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.95);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.95);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.95);">Emergency 999</strong>
     </div>
     <div class="footer-grid">
       <div>

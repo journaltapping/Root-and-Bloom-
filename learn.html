@@ -13,27 +13,27 @@ body{background:#f5f3ee}
 .ln-hero{background:var(--navy-deep);padding:46px 0 36px}
 .ln-wrap{max-width:none;margin:0;padding:0 40px}
 .ln-hero h1{color:#fff;font-size:clamp(28px,4vw,42px);margin:0 0 10px}
-.ln-hero p{color:#fff;font-size:18px;line-height:1.75;margin:0 0 18px;max-width:900px}
-.ln-prog{display:flex;align-items:center;gap:12px;color:#fff;font-size:15px;font-weight:700}
+.ln-hero p{color:#fff;font-size:18.0px;line-height:1.75;margin:0 0 18px;max-width:900px}
+.ln-prog{display:flex;align-items:center;gap:12px;color:#fff;font-size:18.5px;font-weight:700}
 .ln-bar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
 .ln-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
 .ln-list{padding:32px 40px 60px;list-style:none;margin:0;max-width:none}
 .mod{position:relative;padding-left:58px;margin-bottom:18px}
 .mod:before{content:"";position:absolute;left:21px;top:48px;bottom:-18px;width:2px;background:#e2ddd3}
 .mod:last-child:before{display:none}
-.mod-num{position:absolute;left:0;top:14px;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #e2ddd3;color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:19px;font-weight:700}
+.mod-num{position:absolute;left:0;top:14px;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #e2ddd3;color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:19.0px;font-weight:700}
 .mod.done .mod-num{background:var(--sage);border-color:var(--sage);color:#fff}
 .mod.open .mod-num{border-color:var(--gold);background:var(--gold);color:var(--navy-deep)}
 .mod-card{background:#fff;border:1px solid #d9d2c4;border-radius:16px;overflow:hidden}
 .mod-head{display:block;width:100%;text-align:left;background:none;border:0;padding:22px 26px;cursor:pointer;font:inherit;color:inherit}
 .mod-head:hover{background:#fbf9f5}
-.mod-k{font-size:13.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6d36}
-.mod-t{font-family:"Playfair Display",serif;font-size:25px;color:var(--navy-deep);margin:4px 0 6px;line-height:1.25}
-.mod-s{font-size:17px;color:var(--ink);line-height:1.65;margin:0}
-.mod-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:15px;color:var(--ink-mid);font-weight:700}
-.mod-meta .chev{transition:transform .25s;font-size:18px;color:var(--navy)}
+.mod-k{font-size:17px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6d36}
+.mod-t{font-family:"Playfair Display",serif;font-size:25.0px;color:var(--navy-deep);margin:4px 0 6px;line-height:1.25}
+.mod-s{font-size:20px;color:var(--ink);line-height:1.65;margin:0}
+.mod-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:18.5px;color:var(--ink-mid);font-weight:700}
+.mod-meta .chev{transition:transform .25s;font-size:18.0px;color:var(--navy)}
 .mod.open .mod-meta .chev{transform:rotate(180deg)}
-.les-head .chev{color:var(--navy);font-size:18px;transition:transform .25s}
+.les-head .chev{color:var(--navy);font-size:18.0px;transition:transform .25s}
 .les-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .btn-outline-dark{background:transparent;border:1.5px solid var(--navy);color:var(--navy)}
 .btn-outline-dark:hover{background:var(--navy);color:#fff}
@@ -41,23 +41,53 @@ body{background:#f5f3ee}
 .mod-body{border-top:1px solid #e2ddd3;padding:6px 26px 24px}
 .les{border-bottom:1px solid #f0ebe2}
 .les:last-of-type{border-bottom:0}
-.les-head{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:16px 0;cursor:pointer;font:800 18px Nunito,sans-serif;color:var(--navy-deep);min-height:48px}
-.les-tick{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #d9d2c4;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.les-head{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:16px 0;cursor:pointer;font:800 18.0px Nunito,sans-serif;color:var(--navy-deep);min-height:48px}
+.les-tick{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #d9d2c4;display:flex;align-items:center;justify-content:center;font-size:17.5px;color:#fff}
 .les.done .les-tick{background:var(--sage);border-color:var(--sage)}
 .les-head span.n{flex:1}
-.les-content{padding:0 0 18px 38px;font-size:17.5px;line-height:1.8;color:#111a26;max-width:900px}
+.les-content{padding:0 0 18px 38px;font-size:20px;line-height:1.8;color:#111a26;max-width:900px}
 .les-content p{margin:0 0 14px}
 .les-content ul,.les-content ol{margin:0 0 14px;padding-left:22px}
 .les-content li{margin-bottom:6px}
 .les-content img.pts{display:block;max-width:340px;width:100%;margin:6px auto 18px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.1)}
 .reflect{background:var(--paper);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 16px;margin:6px 0 14px}
-.reflect b{display:block;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:#8a6d36;margin-bottom:4px}
+.reflect b{display:block;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:#8a6d36;margin-bottom:4px}
 .reflect p{margin:0 0 10px!important}
 .les-actions{display:flex;gap:10px;flex-wrap:wrap}
-.les-actions .btn{padding:10px 18px;font-size:14.5px}
+.les-actions .btn{padding:10px 18px;font-size:18px}
 .next-mod{margin-top:16px;text-align:center}
 @media(max-width:700px){.ln-wrap{padding:0 18px}.ln-list{padding:24px 14px 48px}}
 @media(max-width:520px){.mod{padding-left:0}.mod:before,.mod-num{display:none}.les-content{padding-left:0}}
+
+/* Dark theme: big bold white writing */
+body{background:var(--navy-deep)}
+.ln-hero{border-bottom:1px solid rgba(189,160,112,.25)}
+.ln-hero h1{font-size:clamp(34px,4.5vw,52px)}
+.ln-hero p{font-size:21px;font-weight:700}
+.ln-prog{font-size:18px}
+.eyebrow{font-size:15px!important;color:var(--gold)!important}
+.mod:before{background:rgba(189,160,112,.35)}
+.mod-num{background:var(--navy-deep);border-color:var(--gold);color:#fff;width:48px;height:48px;font-size:22px}
+.mod-card{background:var(--navy);border:1.5px solid rgba(189,160,112,.35)}
+.mod-head:hover{background:#244470}
+.mod-k{color:var(--gold);font-size:16px}
+.mod-t{color:#fff;font-size:30px;font-weight:700}
+.mod-s{color:#fff;font-size:20px;font-weight:700}
+.mod-meta{color:#fff!important;font-size:18px!important}
+.mod-meta .chev,.les-head .chev{color:var(--gold)!important;font-size:24px!important}
+.mod-body{border-top:1.5px solid rgba(189,160,112,.3)}
+.les{border-bottom:1.5px solid rgba(255,255,255,.15)}
+.les-head{color:#fff;font-size:22px;font-weight:800}
+.les-tick{border-color:var(--gold);width:30px;height:30px}
+.les-content{color:#fff;font-size:21px;font-weight:600;line-height:1.75;max-width:none}
+.les-content b{color:var(--gold)}
+.reflect{background:rgba(255,255,255,.08);border-left-color:var(--gold)}
+.reflect b{color:var(--gold);font-size:16px}
+.reflect p{color:#fff;font-weight:700}
+.les-actions .btn{font-size:18px;padding:12px 22px}
+.btn-outline-dark{border-color:#fff!important;color:#fff!important}
+.btn-outline-dark:hover{background:#fff!important;color:var(--navy-deep)!important}
+.les-content img.pts{background:#fff;max-width:420px}
 </style>
 </head>
 <body data-page="learn">
@@ -130,7 +160,7 @@ body{background:#f5f3ee}
   <div class="container">
     <div class="footer-crisis">
       Root &amp; Bloom is a self-help journal tapping guide. It is not therapy and does not replace medical or professional eating disorder support.
-      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.6);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.6);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.6);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.6);">Emergency 999</strong>
+      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.95);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.95);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.95);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.95);">Emergency 999</strong>
     </div>
     <div class="footer-grid">
       <div>
