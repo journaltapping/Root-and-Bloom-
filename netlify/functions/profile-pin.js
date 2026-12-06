@@ -1,3 +1,4 @@
+const { getEmailFromToken } = require('./lib/auth');
 // netlify/functions/profile-pin.js
 // Manage adult AND child PINs on the user_profile_settings table.
 // GET  → { adultPinSet, childPinSet, adultUpdatedAt, childUpdatedAt }
@@ -10,26 +11,13 @@ const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY;
+const SUPABASE_KEY = (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY);
 const PIN_SALT     = process.env.PIN_SALT || 'jtm-default-salt-change-me';
 const ADMIN_EMAIL  = process.env.ADMIN_EMAIL || 'michelle@journaltapping.co.uk';
 const ADMIN_PASS   = process.env.ADMIN_PASSWORD;
 
-function getEmailFromToken(token) {
-  try {
-    const decoded = JSON.parse(Buffer.from(token, 'base64').toString());
-    return decoded.email || null;
-  } catch {
-    try {
-      const parts = token.split('.');
-      if (parts.length === 3) {
-        const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString());
-        return payload.email || payload.sub || null;
-      }
-    } catch {}
-    return null;
-  }
-}
+// Signed tokens: see lib/auth.js
+
 
 function hashPin(pin) {
   return crypto.createHash('sha256').update(PIN_SALT + ':' + pin).digest('hex');
@@ -65,7 +53,7 @@ async function verifyAccountPassword(email, password) {
 
   // Member path — look up bcrypt hash
   try {
-    const r = await sb('GET', `members?email=eq.${encodeURIComponent(emailLower)}&select=password_hash`);
+    const r = await sb('GET', `rb_members?email=eq.${encodeURIComponent(emailLower)}&select=password_hash`);
     const row = r.ok && Array.isArray(r.data) && r.data[0];
     if (!row || !row.password_hash) return false;
     return await bcrypt.compare(password, row.password_hash);
@@ -88,7 +76,7 @@ exports.handler = async (event) => {
   if (!email) return { statusCode: 401, headers, body: JSON.stringify({ error: 'Unauthorised' }) };
 
   if (event.httpMethod === 'GET') {
-    const r = await sb('GET', `user_profile_settings?user_email=eq.${encodeURIComponent(email)}&select=adult_pin,child_pin,adult_pin_updated_at,child_pin_updated_at,updated_at`);
+    const r = await sb('GET', `rb_user_profile_settings?user_email=eq.${encodeURIComponent(email)}&select=adult_pin,child_pin,adult_pin_updated_at,child_pin_updated_at,updated_at`);
     const row = r.ok && Array.isArray(r.data) && r.data[0];
     const out = {
       adultPinSet: !!(row && row.adult_pin),
@@ -126,7 +114,7 @@ exports.handler = async (event) => {
       const payload = { user_email: email, updated_at: nowIso };
       payload[col]   = hashPin(pin);
       payload[tsCol] = nowIso;
-      const r = await sb('POST', 'user_profile_settings', payload);
+      const r = await sb('POST', 'rb_user_profile_settings', payload);
       if (!r.ok) return { statusCode: 500, headers, body: JSON.stringify({ error: 'Could not save PIN' }) };
       return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
     }
@@ -135,12 +123,12 @@ exports.handler = async (event) => {
       const patch = { updated_at: nowIso };
       patch[col]   = null;
       patch[tsCol] = nowIso;
-      await sb('PATCH', `user_profile_settings?user_email=eq.${encodeURIComponent(email)}`, patch);
+      await sb('PATCH', `rb_user_profile_settings?user_email=eq.${encodeURIComponent(email)}`, patch);
       return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
     }
 
     if (action === 'check') {
-      const r = await sb('GET', `user_profile_settings?user_email=eq.${encodeURIComponent(email)}&select=${col}`);
+      const r = await sb('GET', `rb_user_profile_settings?user_email=eq.${encodeURIComponent(email)}&select=${col}`);
       const stored = r.ok && Array.isArray(r.data) && r.data[0] && r.data[0][col];
       if (!stored) return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) }; // no PIN = open
       const match = hashPin(pin || '') === stored;

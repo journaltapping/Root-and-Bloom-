@@ -1,3 +1,4 @@
+const { signToken } = require('./lib/auth');
 const bcrypt = require('bcryptjs');
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'michelle@journaltapping.co.uk';
@@ -23,19 +24,19 @@ exports.handler = async (event) => {
 
     // Admin login
     if (emailLower === ADMIN_EMAIL.toLowerCase() && ADMIN_PASS && password === ADMIN_PASS) {
-      const token = Buffer.from(JSON.stringify({
+      const token = signToken({
         email: emailLower, name: 'Michelle Walsh', isAdmin: true, loginTime: Date.now(),
-      })).toString('base64');
+      });
       return { statusCode: 200, headers, body: JSON.stringify({ ok: true, token, name: 'Michelle Walsh', email: emailLower, isAdmin: true }) };
     }
 
     // Look up member in Supabase
     const res = await fetch(
-      `${process.env.SUPABASE_URL}/rest/v1/members?email=eq.${encodeURIComponent(emailLower)}&select=*`,
+      `${process.env.SUPABASE_URL}/rest/v1/rb_members?email=eq.${encodeURIComponent(emailLower)}&select=*`,
       {
         headers: {
-          'apikey': process.env.SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${process.env.SUPABASE_ANON_KEY}`,
+          'apikey': (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY),
+          'Authorization': `Bearer ${(process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY)}`,
         },
       }
     );
@@ -57,9 +58,9 @@ exports.handler = async (event) => {
       return { statusCode: 403, headers, body: JSON.stringify({ error: 'Your subscription is not active.' }) };
     }
 
-    const token = Buffer.from(JSON.stringify({
+    const token = signToken({
       email: userData.email, name: userData.name, isAdmin: false, loginTime: Date.now(),
-    })).toString('base64');
+    });
 
     return { statusCode: 200, headers, body: JSON.stringify({ ok: true, token, name: userData.name, email: userData.email, isAdmin: false, accessOverride: hasOverride }) };
 

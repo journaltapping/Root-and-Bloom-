@@ -37,11 +37,11 @@ async function sendWelcomeEmail(email, name, tempPassword) {
 }
 
 async function supabaseUpsert(data) {
-  const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/members`, {
+  const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/rb_members`, {
     method: 'POST',
     headers: {
-      'apikey': process.env.SUPABASE_ANON_KEY,
-      'Authorization': `Bearer ${process.env.SUPABASE_ANON_KEY}`,
+      'apikey': (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY),
+      'Authorization': `Bearer ${(process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY)}`,
       'Content-Type': 'application/json',
       'Prefer': 'resolution=merge-duplicates',
     },
@@ -51,11 +51,11 @@ async function supabaseUpsert(data) {
 }
 
 async function supabaseUpdate(email, data) {
-  return fetch(`${process.env.SUPABASE_URL}/rest/v1/members?email=eq.${encodeURIComponent(email)}`, {
+  return fetch(`${process.env.SUPABASE_URL}/rest/v1/rb_members?email=eq.${encodeURIComponent(email)}`, {
     method: 'PATCH',
     headers: {
-      'apikey': process.env.SUPABASE_ANON_KEY,
-      'Authorization': `Bearer ${process.env.SUPABASE_ANON_KEY}`,
+      'apikey': (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY),
+      'Authorization': `Bearer ${(process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY)}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(data),
@@ -85,15 +85,17 @@ exports.handler = async (event) => {
 
       // Check if member exists
       const checkRes = await fetch(
-        `${process.env.SUPABASE_URL}/rest/v1/members?email=eq.${encodeURIComponent(email)}&select=email`,
-        { headers: { 'apikey': process.env.SUPABASE_ANON_KEY, 'Authorization': `Bearer ${process.env.SUPABASE_ANON_KEY}` } }
+        `${process.env.SUPABASE_URL}/rest/v1/rb_members?email=eq.${encodeURIComponent(email)}&select=email`,
+        { headers: { 'apikey': (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY), 'Authorization': `Bearer ${(process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY)}` } }
       );
       const existing = await checkRes.json();
 
       if (!existing || existing.length === 0) {
         // New member
-        const words = ['Calm', 'Brave', 'Peace', 'Still', 'Safe'];
-        const tempPwd = words[Math.floor(Math.random() * words.length)] + (Math.floor(Math.random() * 900) + 100);
+        // Hard-to-guess starter password (members can change it in Settings)
+        const words = ['Calm', 'Brave', 'Peace', 'Still', 'Safe', 'Bloom', 'Root', 'Kind'];
+        const rnd = require('crypto').randomBytes(4).readUInt32BE(0);
+        const tempPwd = words[rnd % words.length] + '-' + require('crypto').randomBytes(4).toString('hex') + '-' + (100 + (rnd % 900));
         const hash = await bcrypt.hash(tempPwd, 10);
 
         await supabaseUpsert({

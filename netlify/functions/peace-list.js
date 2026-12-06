@@ -1,18 +1,13 @@
+const { getEmailFromToken } = require('./lib/auth');
 // netlify/functions/peace-list.js
 // Personal Peace Procedure — CRUD for user's memory/event list
 // PATCH now supports full editing: title, description, initial_suds, current_suds
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY;
+const SUPABASE_KEY = (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY);
 
-function getEmailFromToken(token) {
-  try {
-    const decoded = JSON.parse(Buffer.from(token, 'base64').toString());
-    return decoded.email || null;
-  } catch {
-    return null;
-  }
-}
+// Signed tokens: see lib/auth.js
+
 
 async function supabase(method, path, body) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
@@ -56,7 +51,7 @@ exports.handler = async (event) => {
   try {
     // GET — fetch user's peace list
     if (event.httpMethod === 'GET') {
-      const items = await supabase('GET', `peace_list?user_email=eq.${encodeURIComponent(email)}&profile=eq.${safeProfile}&order=created_at.desc`);
+      const items = await supabase('GET', `rb_peace_list?user_email=eq.${encodeURIComponent(email)}&profile=eq.${safeProfile}&order=created_at.desc`);
       return { statusCode: 200, headers, body: JSON.stringify(items) };
     }
 
@@ -65,7 +60,7 @@ exports.handler = async (event) => {
       const { title, description, age_at_event, initial_suds } = JSON.parse(event.body);
       if (!title) return { statusCode: 400, headers, body: JSON.stringify({ error: 'Title is required.' }) };
 
-      const item = await supabase('POST', 'peace_list', {
+      const item = await supabase('POST', 'rb_peace_list', {
         user_email: email,
         profile: safeProfile,
         title,
@@ -93,14 +88,14 @@ exports.handler = async (event) => {
       }
       if (sessions_count !== undefined) updateFields.sessions_count = sessions_count;
 
-      const item = await supabase('PATCH', `peace_list?id=eq.${id}&user_email=eq.${encodeURIComponent(email)}`, updateFields);
+      const item = await supabase('PATCH', `rb_peace_list?id=eq.${id}&user_email=eq.${encodeURIComponent(email)}`, updateFields);
       return { statusCode: 200, headers, body: JSON.stringify(item[0] || { ok: true }) };
     }
 
     // DELETE — remove item
     if (event.httpMethod === 'DELETE') {
       const { id } = JSON.parse(event.body);
-      await supabase('DELETE', `peace_list?id=eq.${id}&user_email=eq.${encodeURIComponent(email)}`);
+      await supabase('DELETE', `rb_peace_list?id=eq.${id}&user_email=eq.${encodeURIComponent(email)}`);
       return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
     }
 

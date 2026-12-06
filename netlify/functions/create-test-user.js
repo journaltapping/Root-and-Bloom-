@@ -18,11 +18,11 @@ exports.handler = async (event) => {
     const password = 'TestMember123';
     const hash = await bcrypt.hash(password, 10);
 
-    const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/members`, {
+    const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/rb_members`, {
       method: 'POST',
       headers: {
-        'apikey': process.env.SUPABASE_ANON_KEY,
-        'Authorization': `Bearer ${process.env.SUPABASE_ANON_KEY}`,
+        'apikey': (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY),
+        'Authorization': `Bearer ${(process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY)}`,
         'Content-Type': 'application/json',
         'Prefer': 'resolution=merge-duplicates',
       },

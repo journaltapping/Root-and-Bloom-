@@ -3,53 +3,92 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Community — The Journal Tapping Method</title>
-<meta name="keywords" content="anxiety, child anxiety, children anxiety, anxiety relief, anxiety help, anxiety relief for children, anxiety relief for kids, kids anxiety, teen anxiety, teenager anxiety, teenage anxiety, anxiety in teenagers, teen anxiety relief, anxiety for teens, stress, child stress, children stress, stress relief, stress relief children, stress relief for kids, teen stress, teenager stress, stress in children, school anxiety, school refusal, school anxiety help, school phobia, back to school anxiety, exam anxiety, exam stress, test anxiety, morning anxiety school, school gate anxiety, emotional regulation, emotional regulation children, emotional wellbeing children, children emotional wellbeing, kids emotional health, children mental health, kids mental health"/>
-<meta name="description" content="The Journal Tapping Method community."/>
+<title>Community · Root &amp; Bloom</title>
+<meta name="keywords" content="eating disorder support community, anorexia recovery support, eating disorder parents support, body dysmorphia support, journal tapping community"/>
+<meta name="description" content="A kind, moderated Root &amp; Bloom community for young people in eating disorder recovery and their parents and carers."/>
 <link rel="stylesheet" href="shared.css"/>
 <style>
+[hidden]{display:none!important}
 body{background:#f5f3ee}
-.comm-hero{background:#0f1e30;padding:48px 0 36px}
-.comm-hero-inner{max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.hero-text h1{font-family:"Playfair Display",serif;font-size:clamp(26px,4vw,40px);color:white;margin-bottom:8px}
-.hero-text p{font-size:15px;color:rgba(255,255,255,0.45);line-height:1.75;max-width:420px;margin:0}
-.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#bda070;font-weight:700;margin-bottom:10px}
-.mw-badge{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0}
-.mw-av{width:42px;height:42px;border-radius:50%;background:#bda070;color:#1e3a5f;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:17px;font-weight:700;flex-shrink:0}
-.tab-bar{background:white;border-bottom:2px solid #e8e4dd;position:sticky;top:0;z-index:50}
-.tab-inner{max-width:900px;margin:0 auto;padding:0 24px;display:flex}
-.tab-btn{padding:16px 24px;font-family:Nunito,sans-serif;font-size:14px;font-weight:700;cursor:pointer;border:none;background:none;border-bottom:3px solid transparent;white-space:nowrap}
-.comm-wrap{max-width:900px;margin:0 auto;padding:24px}
-.parent-layout{display:grid;grid-template-columns:1fr 260px;gap:22px}
-.composer-box{background:white;border-radius:14px;border:1px solid #e8e4dd;padding:16px 18px;margin-bottom:18px;cursor:pointer;display:flex;gap:12px;align-items:center}
-.c-av{width:40px;height:40px;border-radius:50%;background:#1e3a5f;color:#bda070;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:16px;flex-shrink:0}
-.c-trigger{flex:1;padding:10px 16px;border:1.5px solid #e8e4dd;border-radius:100px;font-family:Nunito,sans-serif;font-size:14px;color:#8e9aaa;background:#faf7f2;pointer-events:none}
-.fchip,.kchip,.mchip{padding:6px 14px;border-radius:100px;border:1.5px solid #e8e4dd;background:#faf7f2;font-family:Nunito,sans-serif;font-size:12px;font-weight:700;color:#5e6e82;cursor:pointer}
-.s-card{background:white;border-radius:14px;border:1px solid #e8e4dd;overflow:hidden;margin-bottom:16px}
-.s-head{background:#1e3a5f;padding:13px 16px}
-.s-title{font-family:"Playfair Display",serif;font-size:15px;color:white}
-.s-body{padding:14px 16px}
-.wins-header{background:#0f1e30;border-radius:16px;padding:24px;margin-bottom:20px;text-align:center}
-.wins-header h2{font-family:"Playfair Display",serif;font-size:28px;color:white;margin-bottom:8px}
-.wins-header p{font-size:14px;color:rgba(255,255,255,0.45);line-height:1.75;max-width:400px;margin:0 auto}
-.wins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:24px}
-.lb-layout{display:grid;grid-template-columns:1fr 220px;gap:22px;align-items:start}
-.lb-card{background:white;border-radius:14px;border:1px solid #e8e4dd;overflow:hidden}
-.lb-head{background:#1e3a5f;padding:14px 18px}
-.lb-title{font-family:"Playfair Display",serif;font-size:16px;color:white}
-.lb-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px}
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;align-items:center;justify-content:center;padding:20px}
-.modal-box{background:white;border-radius:20px;width:100%;max-width:500px}
-.modal-head{padding:18px 22px;border-bottom:1px solid #e8e4dd;display:flex;align-items:center;justify-content:space-between}
-.modal-title{font-family:"Playfair Display",serif;font-size:18px;color:#1e3a5f}
-.modal-x{background:none;border:none;font-size:22px;color:#5e6e82;cursor:pointer}
-.modal-body{padding:18px 22px}
-.modal-ta{width:100%;padding:12px 14px;border:1.5px solid #e8e4dd;border-radius:10px;font-family:Nunito,sans-serif;font-size:14px;color:#1a2535;background:#faf7f2;outline:none;resize:vertical;min-height:110px;line-height:1.75;box-sizing:border-box}
-.modal-foot{padding:14px 22px;border-top:1px solid #e8e4dd;display:flex;justify-content:flex-end;gap:10px}
-.btn-c{background:transparent;border:1.5px solid #e8e4dd;color:#5e6e82;border-radius:100px;padding:9px 20px;font-family:Nunito,sans-serif;font-size:13px;font-weight:700;cursor:pointer}
-.btn-p{background:#bda070;color:white;border:none;border-radius:100px;padding:9px 24px;font-family:Nunito,sans-serif;font-size:13px;font-weight:700;cursor:pointer}
-.demo-bar{background:rgba(189,160,112,0.1);border:1.5px solid rgba(189,160,112,0.3);border-radius:12px;padding:12px 18px;font-size:13px;color:#364152;text-align:center;margin-bottom:18px}
-@media(max-width:700px){.parent-layout,.lb-layout{grid-template-columns:1fr}}
+.cm-wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.cm-hero{background:var(--navy-deep);padding:44px 0 34px}
+.cm-hero h1{color:#fff;font-size:clamp(28px,4vw,42px);margin:0 0 10px}
+.cm-hero p{color:rgba(255,255,255,.6);max-width:560px;font-size:16px;line-height:1.75;margin:0}
+.cm-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px;padding-top:24px;padding-bottom:48px}
+@media(max-width:860px){.cm-layout{grid-template-columns:minmax(0,1fr)}aside{order:-1}}
+.cm-card{background:#fff;border:1px solid #e8e4dd;border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.cm-center{text-align:center}
+.cm-promise{background:var(--navy);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:16px}
+.cm-promise h2{color:var(--gold);font-size:22px;margin:0 0 10px}
+.cm-promise ul{margin:0 0 12px;padding-left:20px;line-height:1.7;font-size:15px;color:rgba(255,255,255,.85)}
+.cm-promise strong{color:#fff}
+.cm-warn{background:rgba(189,160,112,.14);border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 8px;font-weight:700;font-size:14.5px}
+.cm-promise .cm-small{color:rgba(255,255,255,.6)}
+.cm-small{font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+.cm-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cm-between{justify-content:space-between}
+.cm-end{justify-content:flex-end;margin-top:14px}
+.cm-av{width:40px;height:40px;flex:none;border-radius:50%;background:var(--navy);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:17px}
+.cm-av.mi{background:var(--gold);color:var(--navy-deep)}
+.cm-card label{display:block;font-weight:700;margin:10px 0 6px;color:var(--navy)}
+.cm-card input[type=text],.cm-card textarea,.cm-card select,.cm-modal textarea,.cm-modal select{width:100%;font:16px Nunito,sans-serif;padding:11px 13px;border:1.5px solid #e2ddd3;border-radius:12px;background:var(--paper);color:var(--ink);box-sizing:border-box}
+.cm-card textarea{min-height:96px;resize:vertical;margin:10px 0}
+.cm-card select,.cm-modal select{width:auto;min-width:170px}
+.cm-check{display:flex!important;gap:10px;align-items:flex-start;font-weight:600!important;font-size:14.5px;line-height:1.55}
+.cm-check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--navy)}
+.cm-err{color:#a32b2b;font-weight:700;font-size:14px}
+.cm-note{background:#fbf5e8;border:1px solid #ecdcb5;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6;margin:10px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cm-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.cm-filters button{border:1.5px solid #e2ddd3;background:#fff;border-radius:999px;padding:8px 14px;font:700 13.5px Nunito,sans-serif;color:var(--ink-mid);cursor:pointer;min-height:40px}
+.cm-filters button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.post{background:#fff;border:1px solid #e8e4dd;border-radius:16px;padding:16px 18px 10px;margin-bottom:14px}
+.post.pinned{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.p-head{display:flex;gap:10px;align-items:center}
+.p-who{flex:1;min-width:0}
+.p-name{font-weight:800;color:var(--navy)}
+.p-meta{font-size:12.5px;color:var(--ink-ghost)}
+.p-badge{display:inline-block;background:var(--gold);color:var(--navy-deep);font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.p-cat{display:inline-block;background:#f1ede4;color:var(--ink-mid);font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.p-body{white-space:pre-wrap;line-height:1.7;margin:12px 0 10px;color:var(--ink);overflow-wrap:anywhere}
+.p-actions{display:flex;gap:4px;border-top:1px solid #eee8de;padding-top:6px}
+.p-actions button{flex:1;background:none;border:0;border-radius:10px;padding:9px 6px;font:700 14px Nunito,sans-serif;color:var(--ink-soft);cursor:pointer;min-height:42px}
+.p-actions button:hover{background:#f6f2ea}
+.p-actions button.on{color:#c0456a}
+.dots{background:none;border:0;font-size:22px;line-height:1;color:var(--ink-ghost);cursor:pointer;border-radius:10px;width:40px;height:40px}
+.dots:hover{background:#f6f2ea}
+.menu{position:relative}
+.menu-list{position:absolute;right:0;top:42px;background:#fff;border:1px solid #e8e4dd;border-radius:12px;box-shadow:0 10px 30px rgba(20,30,50,.15);min-width:210px;z-index:20;padding:6px}
+.menu-list button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:8px;font:600 14.5px Nunito,sans-serif;color:var(--ink);cursor:pointer}
+.menu-list button:hover{background:#f6f2ea}
+.menu-list button.danger{color:#a32b2b}
+.comments{border-top:1px solid #eee8de;margin-top:4px;padding-top:10px}
+.cmt{display:flex;gap:8px;margin-bottom:10px}
+.cmt .cm-av{width:32px;height:32px;font-size:14px}
+.cmt-bubble{background:#f5f2ec;border-radius:14px;padding:8px 12px;flex:1;min-width:0}
+.cmt-bubble .p-body{margin:2px 0 0;font-size:15px}
+.cmt-form{display:flex;gap:8px;align-items:flex-end;margin:6px 0 8px}
+.cmt-form textarea{flex:1;min-height:44px;height:44px;margin:0;font:15px Nunito,sans-serif;padding:10px 12px;border:1.5px solid #e2ddd3;border-radius:14px;background:var(--paper);resize:vertical}
+.cm-side h3{font-size:18px;margin:0 0 6px}
+.cm-side p{font-size:14px;line-height:1.7;margin:0 0 8px}
+.blk{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f0ebe2}
+.blk button{background:none;border:1.5px solid #e2ddd3;border-radius:999px;padding:4px 12px;font:700 13px Nunito,sans-serif;cursor:pointer;color:var(--navy)}
+.cm-modal{position:fixed;inset:0;background:rgba(15,25,40,.55);display:grid;place-items:center;padding:16px;z-index:100}
+.cm-modal[hidden]{display:none}
+.cm-modal-box{background:#fff;border-radius:18px;padding:22px;max-width:480px;width:100%}
+.cm-modal-box h3{margin:0 0 10px}
+.cm-modal-box p{line-height:1.65}
+.cm-modal-box textarea{min-height:90px;margin-top:8px}
+.cm-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy-deep);color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:120;max-width:calc(100vw - 32px);text-align:center}
+.cm-toast.on{opacity:1}
+.cm-modq{position:fixed;inset:0;background:#f5f3ee;z-index:90;overflow:auto;padding:24px 0 60px}
+.cm-modq[hidden]{display:none}
+.mq-item{background:#fff;border:1px solid #e8e4dd;border-radius:14px;padding:14px 16px;margin:10px 0}
+.mq-flag{display:inline-block;background:#fbe9e9;color:#a32b2b;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;margin-right:6px}
+.mq-item .cm-row{margin-top:10px}
+.btn-outline-dark{background:transparent;border:1.5px solid var(--navy);color:var(--navy)}
+.btn-sm{padding:8px 14px;font-size:13.5px}
+
 </style>
 </head>
 <body data-page="community">
@@ -74,6 +113,7 @@ body{background:#f5f3ee}
   </a>
   <div class="nav-links">
     <a href="index.html" class="nav-link" data-page="home">Home</a>
+    <a href="learn.html" class="nav-link" data-page="learn">Learn</a>
     <a href="about.html" class="nav-link" data-page="about">About</a>
     <a href="how-it-works.html" class="nav-link" data-page="how">The Journal Tapping Method</a>
     <a href="using-nova.html" class="nav-link" data-page="using-nova">Using Nova</a>
@@ -95,6 +135,7 @@ body{background:#f5f3ee}
 </nav>
 <div class="mobile-menu" id="mobile-menu">
   <a href="index.html">Home</a>
+  <a href="learn.html">Learn</a>
   <a href="about.html">About</a>
   <a href="how-it-works.html">The Journal Tapping Method</a>
   <a href="blog.html">Blog &amp; Resources</a>
@@ -104,133 +145,110 @@ body{background:#f5f3ee}
   <a href="subscribe.html" class="mobile-cta">Subscribe &mdash; &pound;12.99/month</a>
 </div>
 <div class="page-content">
-<section class="comm-hero">
-  <div class="comm-hero-inner">
-    <div class="hero-text">
-      <div class="eyebrow">Members &middot; Community</div>
-      <h1>Our Community</h1>
-      <p>Parents share wins and support each other. Children and teens celebrate every SUDS that drops.</p>
-    </div>
-    <div class="mw-badge">
-      <div class="mw-av">MW</div>
-      <div>
-        <div style="font-size:13px;font-weight:700;color:white">Michelle Walsh</div>
-        <div style="font-size:11px;color:rgba(255,255,255,0.4)">EFT Practitioner &middot; Host</div>
-        <div style="font-size:11px;color:#4a7c63;margin-top:3px">&#9679; Weekly Q&amp;A every Thursday</div>
-      </div>
-    </div>
+<section class="cm-hero">
+  <div class="cm-wrap">
+    <div class="eyebrow">Root &amp; Bloom community</div>
+    <h1>You are not alone in this</h1>
+    <p>A private, kind space for young people in recovery and the parents and carers beside them. Share a win, a hard day or a question, and lift each other up.</p>
   </div>
 </section>
 
-<div class="tab-bar">
-  <div class="tab-inner">
-    <button class="tab-btn" data-tab="parents" onclick="setTab('parents')" style="color:#1e3a5f;border-bottom:3px solid #bda070">&#128139; Parent Community</button>
-    <button class="tab-btn" data-tab="kids" onclick="setTab('kids')" style="color:#5e6e82;border-bottom:3px solid transparent">&#11088; Kids &amp; Teens Wins Wall</button>
+<div class="cm-wrap cm-layout">
+  <main>
+    <div class="cm-promise" id="promise-card">
+      <h2>Our community promise</h2>
+      <ul>
+        <li><strong>Be supportive and kind.</strong> Everyone here is doing something hard.</li>
+        <li><strong>No numbers.</strong> No weights, sizes, calories, BMI or amounts of food or exercise.</li>
+        <li><strong>No comparing bodies</strong>, no diet talk, and no tips that could harm someone's recovery.</li>
+        <li><strong>Share your experience, not advice</strong> about food or treatment. That belongs with your GP and treatment team.</li>
+      </ul>
+      <p class="cm-warn">Any abuse, unkind or negative comments will be removed, and the person who wrote them may be removed from Root &amp; Bloom.</p>
+      <p class="cm-small">You can block anyone, and report a post, a comment or a person. Michelle reads every report.</p>
+    </div>
+
+    <div id="state-login" class="cm-card cm-center" hidden>
+      <h3>Members only</h3>
+      <p>Please log in to read and join the community.</p>
+      <a href="nova.html" class="btn btn-gold">Log in</a> <a href="subscribe.html" class="btn btn-outline-dark">Subscribe</a>
+    </div>
+
+    <div id="state-removed" class="cm-card cm-center" hidden>
+      <h3>You have been removed from the community</h3>
+      <p>This is because a post or comment broke our community promise. Your journal, Nova sessions and Personal Peace list are not affected. If you think this is a mistake, please <a href="contact.html">contact Michelle</a>.</p>
+    </div>
+
+    <form id="state-join" class="cm-card" hidden>
+      <h3>Join the community</h3>
+      <label for="join-name">The name other members will see</label>
+      <input id="join-name" type="text" maxlength="30" placeholder="A first name or nickname" autocomplete="off"/>
+      <p class="cm-small">Use a first name or a nickname, never your full name. Your email is never shown.</p>
+      <label class="cm-check"><input id="join-agree" type="checkbox"/> I agree to the community promise above. I understand unkind or harmful posts will be removed and I may be removed from Root &amp; Bloom.</label>
+      <p class="cm-err" id="join-err" hidden></p>
+      <button class="btn btn-gold" type="submit">Join the community</button>
+    </form>
+
+    <div id="state-feed" hidden>
+      <form class="cm-card cm-composer" id="composer">
+        <div class="cm-row"><span class="cm-av" id="me-av">?</span><strong id="me-name"></strong></div>
+        <label for="post-text" class="sr">Write a post</label>
+        <textarea id="post-text" maxlength="2000" placeholder="Share a win, a hard day, or ask the community something…"></textarea>
+        <div class="cm-row cm-between">
+          <select id="post-cat" aria-label="Topic">
+            <option value="general">General</option><option value="wins">Wins</option><option value="hard_days">Hard days</option>
+            <option value="questions">Questions</option><option value="parents">Parents &amp; carers</option>
+          </select>
+          <button class="btn btn-gold" type="submit" id="post-btn">Post</button>
+        </div>
+        <p class="cm-note" id="post-note" hidden></p>
+      </form>
+
+      <div class="cm-filters" id="filters">
+        <button class="on" data-cat="">All</button><button data-cat="wins">Wins</button><button data-cat="hard_days">Hard days</button>
+        <button data-cat="questions">Questions</button><button data-cat="parents">Parents &amp; carers</button><button data-cat="general">General</button>
+      </div>
+
+      <div id="feed"></div>
+      <div class="cm-center"><button class="btn btn-outline-dark" id="more-btn" hidden>Show older posts</button></div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="cm-card cm-side">
+      <h3>Need help now?</h3>
+      <p>The community is for support, not emergencies.</p>
+      <p><strong>Beat</strong> 0808 801 0677<br/><strong>Samaritans</strong> 116 123<br/><strong>Shout</strong> text SHOUT to 85258<br/><strong>Emergency</strong> 999</p>
+    </div>
+    <div class="cm-card cm-side" id="blocks-card" hidden>
+      <h3>People you've blocked</h3>
+      <div id="blocks-list" class="cm-small">No one.</div>
+    </div>
+    <div class="cm-card cm-side" id="mod-card" hidden>
+      <h3>Moderation</h3>
+      <p class="cm-small">Posts held by the safety filter or reported by members.</p>
+      <button class="btn btn-gold" id="mod-open">Open moderation queue</button>
+    </div>
+  </aside>
+</div>
+
+<div class="cm-modal" id="modal" hidden>
+  <div class="cm-modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <p class="cm-err" id="modal-err" hidden></p>
+    <div class="cm-row cm-end"><button class="btn btn-outline-dark" id="modal-cancel" type="button">Cancel</button><button class="btn btn-gold" id="modal-ok" type="button">OK</button></div>
+  </div>
+</div>
+<div class="cm-toast" id="toast" role="status"></div>
+
+<div class="cm-modq" id="modq" hidden>
+  <div class="cm-wrap">
+    <div class="cm-row cm-between"><h2>Moderation queue</h2><button class="btn btn-outline-dark" id="modq-close">Close</button></div>
+    <div id="modq-body">Loading…</div>
   </div>
 </div>
 
-<div class="comm-wrap">
 
-  <div id="tab-parents" style="display:block">
-    <div class="parent-layout">
-      <div>
-        <div class="demo-bar" id="demo-bar" style="display:none">
-          <strong>Preview mode</strong> &mdash;
-          <a href="nova.html" style="color:#1e3a5f;font-weight:700">Log in</a> or
-          <a href="subscribe.html" style="color:#1e3a5f;font-weight:700">subscribe</a> to post and reply.
-        </div>
-        <div class="composer-box" onclick="openModal()">
-          <div class="c-av" id="pav">?</div>
-          <div class="c-trigger">Share a win, ask a question, or support another parent...</div>
-        </div>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px">
-          <button class="fchip" data-f="all" onclick="setFilter('all')" style="background:#1e3a5f;border-color:#1e3a5f;color:white">All posts</button>
-          <button class="fchip" data-f="wins" onclick="setFilter('wins')">&#11088; Wins</button>
-          <button class="fchip" data-f="question" onclick="setFilter('question')">&#10068; Questions</button>
-          <button class="fchip" data-f="qa" onclick="setFilter('qa')">&#128172; Q&amp;A with Michelle</button>
-        </div>
-        <div id="pfeed"><p style="text-align:center;padding:30px;color:#888">Loading...</p></div>
-      </div>
-      <div style="position:sticky;top:80px">
-        <div class="s-card">
-          <div class="s-head"><div class="s-title">Community rules</div></div>
-          <div class="s-body" style="display:flex;flex-direction:column;gap:9px">
-            <div style="display:flex;gap:8px;font-size:12.5px;color:#364152;line-height:1.6">&#128155; Be kind &mdash; we are all on this journey</div>
-            <div style="display:flex;gap:8px;font-size:12.5px;color:#364152;line-height:1.6">&#11088; Celebrate every win, big or small</div>
-            <div style="display:flex;gap:8px;font-size:12.5px;color:#364152;line-height:1.6">&#128275; Keep it private</div>
-            <div style="display:flex;gap:8px;font-size:12.5px;color:#364152;line-height:1.6">&#128683; No spam, selling, or unkind posts</div>
-            <div style="display:flex;gap:8px;font-size:12.5px;color:#364152;line-height:1.6">&#10003; Members only &mdash; safe and vetted</div>
-            <div style="display:flex;gap:8px;font-size:12.5px;color:#364152;line-height:1.6">&#127807; Michelle answers Q&amp;A every Thursday</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="tab-kids" style="display:none">
-    <div style="background:#e8f3ee;border:1.5px solid rgba(74,124,99,0.3);border-radius:12px;padding:14px 18px;margin-bottom:20px;display:flex;gap:12px;align-items:flex-start">
-      <div style="font-size:20px;flex-shrink:0">&#128737;</div>
-      <div style="font-size:13px;color:#364152;line-height:1.7"><strong style="color:#4a7c63">Safe &amp; moderated.</strong> Every win is reviewed before it appears. No full names, schools, or personal details.</div>
-    </div>
-    <div class="wins-header">
-      <h2>&#11088; Wins Wall</h2>
-      <p>Every SUDS that dropped. Every morning that got easier. Share it here.</p>
-    </div>
-    <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
-      <button class="kchip" data-f="all" onclick="setWFilter('all')" style="background:#4a7c63;border-color:#4a7c63;color:white">All wins</button>
-      <button class="kchip" data-f="child" onclick="setWFilter('child')">Children (9&ndash;12)</button>
-      <button class="kchip" data-f="teen" onclick="setWFilter('teen')">Teens (13&ndash;18)</button>
-    </div>
-    <div style="background:white;border:1.5px dashed #e8e4dd;border-radius:14px;padding:18px 20px;margin-bottom:20px;text-align:center">
-      <div style="font-size:20px;margin-bottom:8px">&#127807;</div>
-      <div style="font-family:'Playfair Display',serif;font-size:16px;color:#1e3a5f;margin-bottom:6px">Want to share your win?</div>
-      <div style="font-size:13.5px;color:#5e6e82;line-height:1.7;max-width:380px;margin:0 auto">After your Nova session tap Share my win to submit it here. All wins are checked by Michelle before appearing.</div>
-    </div>
-    <div class="wins-grid" id="wgrid"><p style="grid-column:1/-1;text-align:center;padding:30px;color:#888">Loading wins...</p></div>
-    <div class="lb-layout">
-      <div class="lb-card">
-        <div class="lb-head">
-          <div class="lb-title">&#11088; Star leaderboard</div>
-          <div class="lb-sub">Most wins shared this month</div>
-        </div>
-        <div id="klb" style="padding:8px 0"><p style="padding:14px;font-size:13px;color:#888;text-align:center">Loading...</p></div>
-      </div>
-      <div class="s-card">
-        <div class="s-head"><div class="s-title">How to earn stars</div></div>
-        <div class="s-body" style="display:flex;flex-direction:column;gap:8px">
-          <div style="font-size:12.5px;color:#364152">&#11088; Share a win after your Nova session</div>
-          <div style="font-size:12.5px;color:#364152">&#11088;&#11088; Reach SUDS 0 &mdash; bonus star!</div>
-          <div style="font-size:12.5px;color:#364152">&#127881; 5 wins = Gold Star Member badge</div>
-          <div style="font-size:12.5px;color:#364152">&#128737; No full names or school names</div>
-          <div style="font-size:12.5px;color:#364152">&#10003; Every win checked before it appears</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<div class="modal-bg" id="pmodal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <div class="modal-title">Create a post</div>
-      <button class="modal-x" onclick="closeModal()">&#10005;</button>
-    </div>
-    <div class="modal-body">
-      <div style="font-size:11px;font-weight:700;color:#5e6e82;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px">Post type</div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px">
-        <button class="mchip" onclick="selectCat(this,'general')" style="background:#1e3a5f;border-color:#1e3a5f;color:white">General</button>
-        <button class="mchip" onclick="selectCat(this,'wins')">Win &#11088;</button>
-        <button class="mchip" onclick="selectCat(this,'question')">Question</button>
-        <button class="mchip" onclick="selectCat(this,'qa')">Q&amp;A with Michelle</button>
-      </div>
-      <textarea class="modal-ta" id="ptext" placeholder="Share a win, ask a question, or offer support..."></textarea>
-    </div>
-    <div class="modal-foot">
-      <button class="btn-c" onclick="closeModal()">Cancel</button>
-      <button class="btn-p" onclick="closeModal()">Post</button>
-    </div>
-  </div>
 </div>
 
 <footer class="site-footer">
@@ -296,228 +314,212 @@ if (localStorage.getItem('rb_token')) {
 }
 </script>
 <script>
-
-var TOKEN = localStorage.getItem('rb_token');
-var EMAIL = localStorage.getItem('rb_email');
-var IS_DEMO = !TOKEN;
-var FILTER = 'all';
-var WFILTER = 'all';
-var OPEN = {};
-
-var POSTS = [
-  { id:'p1', user:'AnxiousMum_B', cat:'general', mw:false, likes:18, date:'Today',
-    text:'My daughter refused school for 3 weeks. We started evening tapping Monday and she went in today without a single tear. Three sessions. I am in shock.',
-    replies:[
-      {user:'Michelle Walsh', mw:true, text:'This is everything. Three sessions to shift three weeks of refusal. Keep going. You are both doing brilliantly.'},
-      {user:'TappingMum2', mw:false, text:'This gave me so much hope. We are on week 2. Thank you.'}
-    ]
-  },
-  { id:'p2', user:'Michelle Walsh', cat:'qa', mw:true, likes:24, date:'Yesterday',
-    text:"This week Q&A is open! Drop any question below. I answer every single one by Thursday evening.",
-    replies:[
-      {user:'ParentOfThree', mw:false, text:'My 9 year old keeps changing subject mid-session. Follow the new topic or start again?'},
-      {user:'Michelle Walsh', mw:true, text:'Follow it! The nervous system is showing you what it needs next.'}
-    ]
-  },
-  { id:'p3', user:'DadTapping', cat:'wins', mw:false, likes:29, date:'2 days ago',
-    text:"Parent win. First solo parent session last night. SUDS started at 6, ended at 1. Feel like a different person. Dads do not sleep on this.",
-    replies:[]
-  },
-  { id:'p4', user:'TeenMumEast', cat:'question', mw:false, likes:7, date:'3 days ago',
-    text:"Has anyone got a 15 year old to try this? My son says it is stupid and refuses. He is really struggling.",
-    replies:[{user:'Michelle Walsh', mw:true, text:"Do not pitch it directly. Do your own sessions visibly. Curiosity works better than persuasion with teenagers."}]
-  }
-];
-
-var WINS = [
-  { id:'w1', user:'StarTapper22', track:'teen', stars:5, date:'Today',
-    text:'Maths exam today. Was at SUDS 9 the night before. Tapped 20 mins and got to 1. Felt CALM walking in. First time ever!' },
-  { id:'w2', user:'BraveTapper', track:'child', stars:3, date:'Yesterday',
-    text:'Was scared about the school trip. SUDS was 7. After tapping it went to 1 and I had the BEST day ever!!' },
-  { id:'w3', user:'TeenTapper7', track:'teen', stars:6, date:'2 days ago',
-    text:'Tapped on an old memory from year 7. SUDS went from 8 to 0. I feel so much lighter.' },
-  { id:'w4', user:'HappyKid9', track:'child', stars:4, date:'3 days ago',
-    text:'My tummy used to hurt every morning. I tapped with Nova and now my tummy feels ok!' }
-];
-
-function tag(type, label) {
-  var colors = {mw:'background:#bda070;color:white', win:'background:#e8f3ee;color:#4a7c63', qa:'background:rgba(189,160,112,0.15);color:#8a6a30'};
-  return '<span style="display:inline-block;padding:1px 7px;border-radius:100px;font-size:10px;font-weight:700;margin-left:5px;vertical-align:middle;' + (colors[type]||'') + '">' + label + '</span>';
+(function(){
+var API='/.netlify/functions/community';
+var TOKEN=localStorage.getItem('rb_token');
+var ME=null, CAT='', OLDEST=null, OPEN={};
+var CATS={general:'General',wins:'Wins',hard_days:'Hard days',questions:'Questions',parents:'Parents & carers'};
+var REASONS=['Unkind or bullying','Numbers about weight, food or size','Harmful to recovery (diet tips, pro-ED content)','Spam or selling','Someone may be at risk','Something else'];
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function show(id){['state-login','state-removed','state-join','state-feed'].forEach(function(s){$(s).hidden=(s!==id);});}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on');},3200);}
+function ago(iso){var s=(Date.now()-new Date(iso).getTime())/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';if(s<604800)return Math.floor(s/86400)+'d ago';return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
+function initial(n){return (n||'?').trim().charAt(0).toUpperCase()||'?';}
+async function api(method,query,body){
+  var opt={method:method,headers:{'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'}};
+  if(body)opt.body=JSON.stringify(body);
+  var r=await fetch(API+(query||''),opt);var d={};try{d=await r.json();}catch(e){}
+  if(r.status===401){localStorage.removeItem('rb_token');show('state-login');throw new Error('Please log in again.');}
+  if(!r.ok)throw new Error(d.error||'Something went wrong. Please try again.');
+  return d;
 }
 
-function av(initial, isMW, size) {
-  size = size || 40;
-  var bg = isMW ? '#bda070' : '#1e3a5f';
-  var col = isMW ? '#1e3a5f' : '#bda070';
-  return '<div style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:' + bg + ';color:' + col + ';display:flex;align-items:center;justify-content:center;font-family:Playfair Display,serif;font-size:' + Math.round(size*0.4) + 'px;flex-shrink:0;font-weight:700">' + initial + '</div>';
+/* ---------- modal ---------- */
+function modal(title,build,okText,onOk){
+  $('modal-title').textContent=title;var b=$('modal-body');b.innerHTML='';build(b);
+  $('modal-err').hidden=true;$('modal-ok').textContent=okText||'OK';$('modal').hidden=false;
+  $('modal-ok').onclick=async function(){try{$('modal-ok').disabled=true;await onOk(b);$('modal').hidden=true;}catch(e){$('modal-err').textContent=e.message;$('modal-err').hidden=false;}finally{$('modal-ok').disabled=false;}};
 }
+$('modal-cancel').onclick=function(){$('modal').hidden=true;};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('modal').hidden=true;closeMenus();}});
+function reasonPicker(b){var s=el('select');s.id='rep-reason';REASONS.forEach(function(r){var o=el('option',null,r);o.value=r;s.appendChild(o);});var l=el('label',null,'What is wrong?');l.htmlFor='rep-reason';var t=el('textarea');t.id='rep-more';t.maxLength=500;t.placeholder='Anything else Michelle should know (optional)';b.appendChild(l);b.appendChild(s);b.appendChild(t);}
+function reasonText(b){var m=b.querySelector('#rep-more').value.trim();return b.querySelector('#rep-reason').value+(m?': '+m:'');}
 
-function renderPosts() {
-  var list = FILTER === 'all' ? POSTS : POSTS.filter(function(p){ return p.cat === FILTER; });
-  var el = document.getElementById('pfeed');
-  if (!el) return;
-  if (!list.length) { el.innerHTML = '<p style="text-align:center;padding:40px;color:#888">No posts yet</p>'; return; }
-  var h = '';
-  list.forEach(function(p) {
-    var ini = p.mw ? 'MW' : p.user.charAt(0);
-    var border = p.cat === 'qa' ? '2px solid rgba(189,160,112,0.5)' : '1px solid #e8e4dd';
-    var tags = '';
-    if (p.mw) tags += tag('mw','Michelle');
-    if (p.cat === 'wins') tags += tag('win','Win ⭐');
-    if (p.cat === 'qa') tags += tag('qa','Q&A');
-    var rhtml = '';
-    (p.replies||[]).forEach(function(r) {
-      var ri = r.mw ? 'MW' : r.user.charAt(0);
-      rhtml += '<div style="display:flex;gap:9px;margin-bottom:12px">';
-      rhtml += av(ri, r.mw, 30);
-      rhtml += '<div style="flex:1;background:white;border-radius:10px;border-top-left-radius:2px;padding:9px 13px;border:1px solid #e8e4dd">';
-      rhtml += '<div style="font-weight:700;font-size:12px;color:#1e3a5f;margin-bottom:3px">' + r.user + (r.mw ? tag('mw','Michelle') : '') + '</div>';
-      rhtml += '<div style="font-size:13.5px;color:#364152;line-height:1.7">' + r.text + '</div>';
-      rhtml += '</div></div>';
-    });
-    h += '<div id="pc' + p.id + '" style="background:white;border-radius:14px;border:' + border + ';margin-bottom:14px">';
-    h += '<div style="padding:14px 16px 0;display:flex;gap:11px;align-items:flex-start">';
-    h += av(ini, p.mw);
-    h += '<div style="flex:1"><div style="font-weight:700;font-size:14px;color:#1e3a5f">' + p.user + tags + '</div>';
-    h += '<div style="font-size:11px;color:#8e9aaa;margin-top:2px">' + p.date + '</div></div></div>';
-    h += '<div style="padding:10px 16px 14px">';
-    h += '<div style="font-size:14.5px;color:#364152;line-height:1.82;margin-bottom:12px">' + p.text + '</div>';
-    h += '<div style="display:flex;gap:14px">';
-    h += '<button class="abt" style="background:none;border:none;font-family:Nunito,sans-serif;font-size:13px;font-weight:700;color:#8e9aaa;cursor:pointer;padding:4px 8px;border-radius:8px" onclick="doLike(this,' + p.likes + ')">&#9825; ' + p.likes + '</button>';
-    h += '<button class="abt" style="background:none;border:none;font-family:Nunito,sans-serif;font-size:13px;font-weight:700;color:#8e9aaa;cursor:pointer;padding:4px 8px;border-radius:8px" onclick="doReplies(\'' + p.id + '\')">&#128172; ' + (p.replies||[]).length + ' replies</button>';
-    h += '</div></div>';
-    h += '<div id="rw' + p.id + '" style="display:none;border-top:1px solid #e8e4dd;background:#faf7f2;border-radius:0 0 14px 14px;padding:14px 16px">';
-    h += rhtml;
-    h += '<div style="display:flex;gap:8px;align-items:center;margin-top:10px">';
-    h += '<input id="ri' + p.id + '" placeholder="Write a reply..." style="flex:1;padding:8px 14px;border:1.5px solid #e8e4dd;border-radius:100px;font-family:Nunito,sans-serif;font-size:13px;outline:none">';
-    h += '<button style="background:#bda070;color:white;border:none;border-radius:100px;padding:8px 16px;font-family:Nunito,sans-serif;font-size:12px;font-weight:700;cursor:pointer" onclick="doReply(\'' + p.id + '\')">Reply</button>';
-    h += '</div></div></div>';
-  });
-  el.innerHTML = h;
+/* ---------- start ---------- */
+async function start(){
+  if(!TOKEN){show('state-login');return;}
+  try{ME=await api('GET','?me=1');}catch(e){if(TOKEN)toast(e.message);return;}
+  if(ME.removed){show('state-removed');return;}
+  if(ME.isAdmin)$('mod-card').hidden=false;
+  if(!ME.joined&&!ME.isAdmin){show('state-join');return;}
+  enterFeed();
 }
-
-function renderWins() {
-  var list = WFILTER === 'all' ? WINS : WINS.filter(function(w){ return w.track === WFILTER; });
-  var el = document.getElementById('wgrid');
-  if (!el) return;
-  if (!list.length) { el.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#888">No wins yet!</p>'; return; }
-  var h = '';
-  list.forEach(function(w) {
-    var stars = w.stars >= 6 ? '⭐⭐⭐' : w.stars >= 3 ? '⭐⭐' : '⭐';
-    var tl = w.track === 'child' ? 'Child (9-12)' : 'Teen (13-18)';
-    h += '<div style="background:white;border-radius:14px;border:1px solid #e8e4dd;padding:18px">';
-    h += '<div style="font-size:20px;margin-bottom:8px">' + stars + '</div>';
-    h += av(w.user.charAt(0), false, 36);
-    h += '<div style="font-weight:700;font-size:13px;color:#1e3a5f;margin-top:6px">' + w.user + '</div>';
-    h += '<div style="font-size:10.5px;color:#8e9aaa">' + tl + '</div>';
-    h += '<div style="font-size:14px;color:#364152;line-height:1.75;margin:10px 0">' + w.text + '</div>';
-    h += '<div style="font-size:11px;color:#8e9aaa">' + w.date + ' &bull; ' + w.stars + ' stars</div>';
-    h += '</div>';
-  });
-  el.innerHTML = h;
-  renderLB();
+function enterFeed(){
+  show('state-feed');$('blocks-card').hidden=false;
+  $('me-name').textContent=ME.isAdmin?'Michelle':(ME.display_name||'');$('me-av').textContent=initial($('me-name').textContent);
+  if(ME.isAdmin)$('me-av').classList.add('mi');
+  loadFeed(true);loadBlocks();
 }
-
-function renderLB() {
-  var el = document.getElementById('klb');
-  if (!el) return;
-  var sorted = WINS.slice().sort(function(a,b){ return b.stars - a.stars; });
-  var medals = ['🥇','🥈','🥉'];
-  var h = '';
-  sorted.forEach(function(w, i) {
-    h += '<div style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:' + (i < sorted.length-1 ? '1px solid #e8e4dd' : 'none') + '">';
-    h += '<div style="font-size:20px;width:30px;text-align:center">' + (i < 3 ? medals[i] : i+1) + '</div>';
-    h += '<div style="flex:1"><div style="font-weight:700;font-size:13.5px;color:#1e3a5f">' + w.user + '</div>';
-    h += '<div style="font-size:11px;color:#8e9aaa">' + (w.track==='child'?'Child':'Teen') + '</div></div>';
-    h += '<div style="font-size:13px;font-weight:700;color:#bda070">⭐ ' + w.stars + '</div></div>';
-  });
-  el.innerHTML = h;
-}
-
-function doLike(btn, count) {
-  if (IS_DEMO) return;
-  btn.innerHTML = '&#9825; ' + (count + 1);
-  btn.style.color = '#e74c3c';
-}
-
-function doReplies(id) {
-  var el = document.getElementById('rw' + id);
-  if (!el) return;
-  el.style.display = el.style.display === 'none' ? 'block' : 'none';
-}
-
-function doReply(id) {
-  var inp = document.getElementById('ri' + id);
-  if (!inp || !inp.value.trim()) return;
-  if (IS_DEMO) { alert('Log in to reply.'); return; }
-  inp.value = '';
-}
-
-function setTab(tab) {
-  document.getElementById('tab-parents').style.display = tab === 'parents' ? 'block' : 'none';
-  document.getElementById('tab-kids').style.display = tab === 'kids' ? 'block' : 'none';
-  document.querySelectorAll('.tab-btn').forEach(function(b) {
-    var isActive = b.getAttribute('data-tab') === tab;
-    b.style.borderBottom = isActive ? '3px solid #bda070' : '3px solid transparent';
-    b.style.color = isActive ? '#1e3a5f' : '#5e6e82';
-  });
-}
-
-function setFilter(f) {
-  FILTER = f;
-  document.querySelectorAll('.fchip').forEach(function(b) {
-    var isActive = b.getAttribute('data-f') === f;
-    b.style.background = isActive ? '#1e3a5f' : '#faf7f2';
-    b.style.borderColor = isActive ? '#1e3a5f' : '#e8e4dd';
-    b.style.color = isActive ? 'white' : '#5e6e82';
-  });
-  renderPosts();
-}
-
-function setWFilter(f) {
-  WFILTER = f;
-  document.querySelectorAll('.kchip').forEach(function(b) {
-    var isActive = b.getAttribute('data-f') === f;
-    b.style.background = isActive ? '#4a7c63' : 'white';
-    b.style.borderColor = isActive ? '#4a7c63' : '#e8e4dd';
-    b.style.color = isActive ? 'white' : '#5e6e82';
-  });
-  renderWins();
-}
-
-function openModal() {
-  if (IS_DEMO) { alert('Log in or subscribe to post in the community.'); return; }
-  document.getElementById('pmodal').style.display = 'flex';
-}
-
-function closeModal() {
-  document.getElementById('pmodal').style.display = 'none';
-}
-
-function selectCat(btn, cat) {
-  document.querySelectorAll('.mchip').forEach(function(b) {
-    b.style.background = '#faf7f2';
-    b.style.borderColor = '#e8e4dd';
-    b.style.color = '#5e6e82';
-  });
-  btn.style.background = '#1e3a5f';
-  btn.style.borderColor = '#1e3a5f';
-  btn.style.color = 'white';
-}
-
-window.addEventListener('DOMContentLoaded', function() {
-  if (IS_DEMO) {
-    var db = document.getElementById('demo-bar');
-    if (db) db.style.display = 'block';
-    var pav = document.getElementById('pav');
-    if (pav) pav.textContent = '?';
-  } else {
-    var pav = document.getElementById('pav');
-    if (pav) pav.textContent = EMAIL ? EMAIL.charAt(0).toUpperCase() : 'M';
-  }
-  renderPosts();
-  renderWins();
+$('state-join').addEventListener('submit',async function(e){
+  e.preventDefault();var err=$('join-err');err.hidden=true;
+  var name=$('join-name').value.trim();
+  if(name.length<2){err.textContent='Please choose a name with at least 2 letters.';err.hidden=false;return;}
+  if(!$('join-agree').checked){err.textContent='Please tick to agree to the community promise.';err.hidden=false;return;}
+  try{var d=await api('POST','',{action:'join',display_name:name,agree:true});ME.joined=true;ME.display_name=d.display_name||name;enterFeed();toast('Welcome to the community 🌱');}
+  catch(x){err.textContent=x.message;err.hidden=false;}
 });
+
+/* ---------- feed ---------- */
+async function loadFeed(reset){
+  if(reset){OLDEST=null;$('feed').innerHTML='';}
+  var q='?feed=1'+(CAT?'&category='+encodeURIComponent(CAT):'')+(OLDEST?'&before='+encodeURIComponent(OLDEST):'');
+  try{
+    var d=await api('GET',q);var posts=d.posts||[];
+    if(reset&&!posts.length){$('feed').appendChild(el('div','cm-card cm-center cm-small','No posts here yet. Why not be the first to share something kind?'));}
+    posts.forEach(function(p){$('feed').appendChild(postCard(p));if(!p.is_pinned)OLDEST=p.created_at;});
+    $('more-btn').hidden=!d.more;
+  }catch(e){toast(e.message);}
+}
+$('more-btn').onclick=function(){loadFeed(false);};
+$('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});CAT=b.dataset.cat;loadFeed(true);});
+
+function who(p){var w=el('div','p-who');var n=el('div','p-name',p.display_name||'Member');
+  if(p.is_michelle){var bd=el('span','p-badge','Founder');n.appendChild(bd);}
+  w.appendChild(n);return w;}
+function avatar(p){var a=el('span','cm-av'+(p.is_michelle?' mi':''),initial(p.display_name));return a;}
+
+function postCard(p){
+  var c=el('article','post'+(p.is_pinned?' pinned':''));c.dataset.id=p.id;
+  var h=el('div','p-head');h.appendChild(avatar(p));var w=who(p);
+  var meta=el('div','p-meta');meta.appendChild(document.createTextNode((p.is_pinned?'📌 Pinned · ':'')+ago(p.created_at)+' · '));meta.appendChild(el('span','p-cat',CATS[p.category]||'General'));
+  w.appendChild(meta);h.appendChild(w);h.appendChild(menu('post',p));c.appendChild(h);
+  c.appendChild(el('div','p-body',p.body));
+  var acts=el('div','p-actions');
+  var heart=el('button',p.hearted?'on':'',(p.hearted?'♥ ':'♡ ')+'Support'+(p.heart_count?' · '+p.heart_count:''));heart.setAttribute('aria-pressed',p.hearted?'true':'false');
+  heart.onclick=async function(){try{var d=await api('POST','',{action:'heart',post_id:p.id});p.hearted=d.hearted;p.heart_count=d.heart_count;heart.className=d.hearted?'on':'';heart.setAttribute('aria-pressed',d.hearted?'true':'false');heart.textContent=(d.hearted?'♥ ':'♡ ')+'Support'+(d.heart_count?' · '+d.heart_count:'');}catch(e){toast(e.message);}};
+  var cm=el('button',null,'💬 Comment'+(p.comment_count?' · '+p.comment_count:''));
+  var box=el('div','comments');box.hidden=true;
+  cm.onclick=function(){box.hidden=!box.hidden;if(!box.hidden){OPEN[p.id]=true;loadComments(p,box);}};
+  acts.appendChild(heart);acts.appendChild(cm);c.appendChild(acts);c.appendChild(box);
+  return c;
+}
+async function loadComments(p,box){
+  box.innerHTML='';box.appendChild(el('div','cm-small','Loading…'));
+  try{
+    var d=await api('GET','?post_id='+encodeURIComponent(p.id));box.innerHTML='';
+    (d.comments||[]).forEach(function(cmt){box.appendChild(commentRow(cmt,p,box));});
+    var f=el('form','cmt-form');var t=el('textarea');t.maxLength=2000;t.placeholder='Write something kind…';t.setAttribute('aria-label','Write a comment');
+    var b=el('button','btn btn-gold btn-sm','Reply');b.type='submit';f.appendChild(t);f.appendChild(b);
+    var note=el('p','cm-note');note.hidden=true;
+    f.onsubmit=async function(e){e.preventDefault();var body=t.value.trim();if(!body)return;b.disabled=true;note.hidden=true;
+      try{var r=await api('POST','',{action:'comment',post_id:p.id,body:body});t.value='';
+        if(r.status==='held'){showHeld(note,r);}else{p.comment_count=(p.comment_count||0)+1;loadComments(p,box);}
+      }catch(x){note.textContent=x.message;note.hidden=false;}finally{b.disabled=false;}};
+    box.appendChild(f);box.appendChild(note);
+  }catch(e){box.innerHTML='';box.appendChild(el('div','cm-err',e.message));}
+}
+function commentRow(cmt,p,box){
+  var r=el('div','cmt');r.appendChild(avatar(cmt));
+  var b=el('div','cmt-bubble');var top=el('div','p-head');var w=who(cmt);w.appendChild(el('div','p-meta',ago(cmt.created_at)));
+  top.appendChild(w);var m=menu('comment',cmt,function(){loadComments(p,box);});top.appendChild(m);
+  b.appendChild(top);b.appendChild(el('div','p-body',cmt.body));r.appendChild(b);return r;
+}
+
+/* ---------- the … menu ---------- */
+function closeMenus(){document.querySelectorAll('.menu-list').forEach(function(m){m.remove();});}
+document.addEventListener('click',function(e){if(!e.target.closest('.menu'))closeMenus();});
+function menu(kind,item,refresh){
+  var wrap=el('div','menu');var d=el('button','dots','⋯');d.type='button';d.setAttribute('aria-label','More options');
+  d.onclick=function(ev){ev.stopPropagation();var open=wrap.querySelector('.menu-list');closeMenus();if(open)return;
+    var l=el('div','menu-list');var label=kind==='post'?'post':'comment';var key=kind==='post'?'post_id':'comment_id';
+    function add(text,fn,danger){var b=el('button',danger?'danger':'',text);b.type='button';b.onclick=function(){closeMenus();fn();};l.appendChild(b);}
+    if(item.mine||ME.isAdmin){add('Delete '+label,function(){
+      modal('Delete this '+label+'?',function(b){b.appendChild(el('p',null,'This cannot be undone.'));},'Delete',async function(){
+        var body={action:'delete'};body[key]=item.id;await api('POST','',body);toast('Deleted');if(refresh)refresh();else loadFeed(true);});},true);}
+    if(ME.isAdmin&&kind==='post'){add(item.is_pinned?'Unpin post':'Pin to top',async function(){try{await api('POST','',{action:'pin',post_id:item.id,is_pinned:!item.is_pinned});loadFeed(true);}catch(e){toast(e.message);}});}
+    if(!item.mine&&!item.is_michelle){
+      add('Report this '+label,function(){modal('Report this '+label,function(b){b.appendChild(el('p','cm-small','Your report is private. Michelle will look at it. If two people report it, it is hidden straight away until she has checked it.'));reasonPicker(b);},'Send report',async function(b){
+        var body={action:'report',reason:reasonText(b)};body[key]=item.id;await api('POST','',body);toast('Thank you. Your report has been sent.');if(refresh)refresh();});});
+      add('Report '+(item.display_name||'this person'),function(){modal('Report '+(item.display_name||'this person'),function(b){b.appendChild(el('p','cm-small','Report this person if their behaviour worries you, not just this one '+label+'. Michelle will review everything they have posted.'));reasonPicker(b);},'Send report',async function(b){
+        var body={action:'report_member',reason:reasonText(b)};body[key]=item.id;await api('POST','',body);toast('Thank you. Your report has been sent.');});});
+      add('Block '+(item.display_name||'this person'),function(){modal('Block '+(item.display_name||'this person')+'?',function(b){
+        b.appendChild(el('p',null,'You will no longer see their posts or comments, and they will not be able to comment on yours. They will not be told that you blocked them.'));b.appendChild(el('p','cm-small','You can unblock them any time from "People you\'ve blocked".'));},'Block',async function(){
+        var body={action:'block'};body[key]=item.id;await api('POST','',body);toast((item.display_name||'They')+' is blocked');loadFeed(true);loadBlocks();});},true);
+    }
+    if(!l.children.length)add('Nothing to do here',function(){});
+    wrap.appendChild(l);};
+  wrap.appendChild(d);return wrap;
+}
+
+/* ---------- composer ---------- */
+function showHeld(note,r){
+  note.innerHTML='';note.appendChild(el('div',null,r.message||'Your post is waiting for Michelle to check it.'));
+  if(r.reason==='crisis'){var h=el('p',null,'');h.style.margin='8px 0 0';h.innerHTML='<strong>Beat</strong> 0808 801 0677 · <strong>Samaritans</strong> 116 123 · <strong>Shout</strong> text SHOUT to 85258 · <strong>Emergency</strong> 999';note.appendChild(h);}
+  note.hidden=false;
+}
+$('composer').addEventListener('submit',async function(e){
+  e.preventDefault();var t=$('post-text'),note=$('post-note'),btn=$('post-btn');var body=t.value.trim();note.hidden=true;
+  if(!body)return;btn.disabled=true;
+  try{var r=await api('POST','',{action:'post',body:body,category:$('post-cat').value});t.value='';
+    if(r.status==='held')showHeld(note,r);else{toast('Posted 🌱');loadFeed(true);}
+  }catch(x){note.textContent=x.message;note.hidden=false;}finally{btn.disabled=false;}
+});
+
+/* ---------- blocks ---------- */
+async function loadBlocks(){
+  var box=$('blocks-list');
+  try{var d=await api('GET','?blocks=1');box.innerHTML='';var list=d.blocks||[];
+    if(!list.length){box.textContent='No one. If someone upsets you, use the ⋯ menu on their post to block them.';return;}
+    list.forEach(function(b){var r=el('div','blk');r.appendChild(el('span',null,b.blocked_name||'Member'));var u=el('button',null,'Unblock');
+      u.onclick=async function(){try{await api('POST','',{action:'unblock',block_id:b.id});toast('Unblocked');loadBlocks();loadFeed(true);}catch(e){toast(e.message);}};r.appendChild(u);box.appendChild(r);});
+  }catch(e){box.textContent=e.message;}
+}
+
+/* ---------- moderation (Michelle only) ---------- */
+$('mod-open').onclick=function(){$('modq').hidden=false;loadMod();};
+$('modq-close').onclick=function(){$('modq').hidden=true;loadFeed(true);};
+function btn(text,cls,fn){var b=el('button','btn btn-sm '+(cls||'btn-outline-dark'),text);b.type='button';b.onclick=async function(){b.disabled=true;try{await fn();}catch(e){toast(e.message);}finally{b.disabled=false;}};return b;}
+async function loadMod(){
+  var q=$('modq-body');q.textContent='Loading…';
+  try{var d=await api('GET','?mod=1');q.innerHTML='';
+    function section(title,items,render){q.appendChild(el('h3',null,title+' ('+items.length+')'));if(!items.length)q.appendChild(el('p','cm-small','Nothing waiting.'));items.forEach(function(i){q.appendChild(render(i));});}
+    function heldItem(kind){return function(i){var box=el('div','mq-item');var h=el('div');h.appendChild(el('span','mq-flag',i.flag_reason||'reported'));
+      h.appendChild(el('strong',null,i.display_name||'Member'));h.appendChild(el('span','p-meta',' · '+(i.user_email||'')+' · '+ago(i.created_at)));box.appendChild(h);
+      box.appendChild(el('div','p-body',i.body));var row=el('div','cm-row');var key=kind==='post'?'post_id':'comment_id';
+      row.appendChild(btn('Approve','btn-gold',async function(){var b={action:'moderate',decision:'approve'};b[key]=i.id;await api('POST','',b);loadMod();}));
+      row.appendChild(btn('Remove',null,async function(){var b={action:'moderate',decision:'remove'};b[key]=i.id;await api('POST','',b);loadMod();}));
+      row.appendChild(btn('Remove member',null,function(){return removeMember(key,i.id,i.display_name);}));
+      row.appendChild(btn('Their history',null,function(){return history(i.user_email);}));
+      box.appendChild(row);return box;};}
+    section('Held posts',d.posts||[],heldItem('post'));
+    section('Held comments',d.comments||[],heldItem('comment'));
+    section('Reports',d.reports||[],function(r){var box=el('div','mq-item');var h=el('div');h.appendChild(el('span','mq-flag',r.about==='member'?'person':r.post_id?'post':'comment'));
+      h.appendChild(el('strong',null,r.reported_name||'Member'));h.appendChild(el('span','p-meta',' · '+(r.reported_email||'')+' · '+ago(r.created_at)));box.appendChild(h);
+      box.appendChild(el('div','p-body','Reason: '+(r.reason||'')));if(r.content)box.appendChild(el('div','p-body','“'+r.content+'”'));
+      var row=el('div','cm-row');row.appendChild(btn('Dismiss',null,async function(){await api('POST','',{action:'dismiss_report',report_id:r.id});loadMod();}));
+      if(r.reported_email){row.appendChild(btn('Their history',null,function(){return history(r.reported_email);}));
+        row.appendChild(btn('Remove member',null,function(){return removeMember('email',r.reported_email,r.reported_name);}));}
+      box.appendChild(row);return box;});
+    section('Removed members',d.removed||[],function(m){var box=el('div','mq-item');box.appendChild(el('strong',null,m.display_name||'Member'));
+      box.appendChild(el('span','p-meta',' · '+(m.email||'')));if(m.removed_reason)box.appendChild(el('div','p-body','Reason: '+m.removed_reason));
+      var row=el('div','cm-row');row.appendChild(btn('Restore',null,async function(){await api('POST','',{action:'restore_member',email:m.email});loadMod();}));box.appendChild(row);return box;});
+  }catch(e){q.textContent=e.message;}
+}
+function removeMember(key,val,name){
+  modal('Remove '+(name||'this member')+' from the community?',function(b){b.appendChild(el('p',null,'All their posts and comments will be hidden and they will not be able to post again. Their journal and Nova sessions are not affected.'));
+    var t=el('textarea');t.id='rm-reason';t.placeholder='Reason (for your records)';b.appendChild(t);},'Remove member',async function(b){
+    var body={action:'remove_member',reason:b.querySelector('#rm-reason').value.trim()};body[key]=val;await api('POST','',body);toast('Member removed');loadMod();});
+}
+async function history(email){
+  var d=await api('POST','',{action:'member_history',email:email});
+  modal('History: '+email,function(b){var items=(d.posts||[]).concat(d.comments||[]);if(!items.length)b.appendChild(el('p',null,'Nothing found.'));
+    items.slice(0,30).forEach(function(i){var r=el('div','mq-item');r.appendChild(el('div','p-meta',ago(i.created_at)+' · '+(i.status||'')));r.appendChild(el('div','p-body',i.body));b.appendChild(r);});},'Close',async function(){});
+}
+
+start();
+})();
 
 </script>
 </div><!-- end page-content -->

@@ -1,3 +1,4 @@
+const { getEmailFromToken } = require('./lib/auth');
 // netlify/functions/journal.js
 // Journal entries — save, list, delete
 // Supabase table: journal_entries
@@ -9,23 +10,10 @@
 // code that doesn't send the header continues to work unchanged.
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY;
+const SUPABASE_KEY = (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY);
 
-function getEmailFromToken(token) {
-  try {
-    const decoded = JSON.parse(Buffer.from(token, 'base64').toString());
-    return decoded.email || null;
-  } catch {
-    try {
-      const parts = token.split('.');
-      if (parts.length === 3) {
-        const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString());
-        return payload.email || payload.sub || null;
-      }
-    } catch {}
-    return null;
-  }
-}
+// Signed tokens: see lib/auth.js
+
 
 async function supabase(method, path, body) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
@@ -69,7 +57,7 @@ exports.handler = async (event) => {
   if (method === 'GET') {
     const result = await supabase(
       'GET',
-      `journal_entries?user_email=eq.${encodeURIComponent(email)}&profile=eq.${safeProfile}&order=created_at.desc`
+      `rb_journal_entries?user_email=eq.${encodeURIComponent(email)}&profile=eq.${safeProfile}&order=created_at.desc`
     );
     if (!result.ok) return { statusCode: 500, headers, body: JSON.stringify({ error: 'Failed to load entries' }) };
     return { statusCode: 200, headers, body: JSON.stringify(result.data) };
@@ -83,7 +71,7 @@ exports.handler = async (event) => {
     if (!entry_text || entry_text.trim().length < 3) {
       return { statusCode: 400, headers, body: JSON.stringify({ error: 'Entry text is required' }) };
     }
-    const result = await supabase('POST', 'journal_entries', {
+    const result = await supabase('POST', 'rb_journal_entries', {
       user_email: email,
       profile: safeProfile,
       title: title || 'Journal entry',
@@ -104,7 +92,7 @@ exports.handler = async (event) => {
     if (!id) return { statusCode: 400, headers, body: JSON.stringify({ error: 'ID required' }) };
     const result = await supabase(
       'PATCH',
-      `journal_entries?id=eq.${id}&user_email=eq.${encodeURIComponent(email)}&profile=eq.${safeProfile}`,
+      `rb_journal_entries?id=eq.${id}&user_email=eq.${encodeURIComponent(email)}&profile=eq.${safeProfile}`,
       {
         status,
         updated_at: new Date().toISOString(),
@@ -120,7 +108,7 @@ exports.handler = async (event) => {
     if (!id) return { statusCode: 400, headers, body: JSON.stringify({ error: 'ID required' }) };
     const result = await supabase(
       'DELETE',
-      `journal_entries?id=eq.${id}&user_email=eq.${encodeURIComponent(email)}&profile=eq.${safeProfile}`
+      `rb_journal_entries?id=eq.${id}&user_email=eq.${encodeURIComponent(email)}&profile=eq.${safeProfile}`
     );
     if (!result.ok) return { statusCode: 500, headers, body: JSON.stringify({ error: 'Failed to delete' }) };
     return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
