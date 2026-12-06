@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-page="member">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Log in — The Journal Tapping Method</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+body { background:var(--navy-deep); min-height:100vh; }
+.login-wrap { max-width:440px; margin:0 auto; padding:48px 20px 64px; }
+.login-brand { text-align:center; padding:32px 0 36px; }
+.login-logo { width:64px; height:64px; border-radius:16px; background:var(--navy); border:2px solid rgba(189,160,112,0.3); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; }
+.login-title { font-family:'Playfair Display',serif; font-size:28px; color:white; margin-bottom:6px; }
+.login-sub { font-size:14px; color:rgba(255,255,255,0.45); line-height:1.65; }
+.login-card { background:white; border-radius:var(--radius-xl); padding:36px; box-shadow:0 24px 64px rgba(0,0,0,0.4); }
+.form-group { margin-bottom:18px; }
+.form-label { font-size:11px; font-weight:700; color:var(--ink-soft); letter-spacing:.5px; text-transform:uppercase; margin-bottom:7px; display:block; }
+.form-input { width:100%; padding:13px 15px; border:1.5px solid var(--border); border-radius:var(--radius-md); font-family:Nunito,sans-serif; font-size:15px; color:var(--ink); background:var(--paper); outline:none; transition:border-color .15s; box-sizing:border-box; }
+.form-input:focus { border-color:var(--gold); }
+.pwd-wrap { position:relative; }
+.pwd-toggle { position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:13px; font-family:Nunito,sans-serif; font-weight:600; color:var(--gold); }
+.login-btn { width:100%; background:var(--gold); color:white; border:none; border-radius:100px; padding:14px; font-family:Nunito,sans-serif; font-size:15px; font-weight:700; cursor:pointer; transition:opacity .15s; margin-top:8px; }
+.login-btn:hover { opacity:.88; }
+.login-btn:disabled { opacity:.5; cursor:not-allowed; }
+.error-box { background:#fdf3f3; border:1px solid rgba(185,64,64,0.25); border-radius:var(--radius-sm); padding:12px 14px; font-size:13.5px; color:var(--danger); margin-bottom:16px; display:none; }
+.login-footer { text-align:center; margin-top:20px; }
+.login-footer a { font-size:13.5px; color:rgba(255,255,255,0.5); text-decoration:none; }
+.login-footer a:hover { color:var(--gold); }
+.divider { text-align:center; margin:16px 0; font-size:12px; color:var(--ink-ghost); }
+.forgot-link { text-align:center; margin-top:14px; }
+.forgot-link a { font-size:13px; color:var(--gold); text-decoration:none; font-weight:600; }
+
+/* PIN setup screen */
+.pin-screen { display:none; }
+.pin-screen.active { display:block; }
+.pin-intro { text-align:center; margin-bottom:24px; }
+.pin-intro-title { font-family:'Playfair Display',serif; font-size:22px; color:var(--ink); margin-bottom:8px; }
+.pin-intro-sub { font-size:14px; color:var(--ink-soft); line-height:1.6; }
+.pin-row { margin-bottom:18px; }
+.pin-row-label { font-size:12px; font-weight:700; color:var(--ink-soft); letter-spacing:.5px; text-transform:uppercase; margin-bottom:6px; display:block; }
+.pin-row-hint { font-size:12px; color:var(--ink-ghost); margin-top:6px; line-height:1.5; }
+.pin-input { width:100%; padding:14px 16px; border:1.5px solid var(--border); border-radius:var(--radius-md); font-family:'Nunito',sans-serif; font-size:20px; letter-spacing:8px; text-align:center; color:var(--ink); background:var(--paper); outline:none; box-sizing:border-box; }
+.pin-input:focus { border-color:var(--gold); }
+.pin-card-title { font-family:'Playfair Display',serif; font-size:18px; color:var(--ink); margin:0 0 6px; }
+.pin-divider { height:1px; background:var(--border); margin:22px 0; }
+</style>
+</head>
+<body data-page="login">
+<header class="site-banner">
+  <div class="site-banner-brand">
+    <a href="index.html" class="site-banner-name">Root &amp; Bloom</a>
+    <div class="site-banner-sub">The Journal Tapping Method &middot; Write It &middot; Tap It &middot; Release It</div>
+  </div>
+  <div class="site-banner-tagline">Tapping for eating disorder recovery &middot; young people &amp; parents</div>
+  <div class="site-banner-actions">
+    <a href="nova.html" class="site-banner-btn">&#10022; Start session</a>
+    <a href="subscribe.html" class="site-banner-btn-gold">Subscribe &mdash; &pound;12.99/mo</a>
+  </div>
+</header>
+<div class="page-layout">
+<nav class="site-nav" id="site-nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-box">
+      <span class="nav-logo-mark">R&amp;B</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link" data-page="home">Home</a>
+    <a href="about.html" class="nav-link" data-page="about">About</a>
+    <a href="how-it-works.html" class="nav-link" data-page="how">The Journal Tapping Method</a>
+    <a href="using-nova.html" class="nav-link" data-page="using-nova">Using Nova</a>
+    <a href="peace.html" class="nav-link" data-page="peace">Personal Peace Procedure</a>
+    <a href="journal.html" class="nav-link" data-page="journal">My Journal</a>
+    <a href="blog.html" class="nav-link" data-page="blog">Blog</a>
+    <a href="faq.html" class="nav-link" data-page="faq">FAQ</a>
+    <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+    <a href="community.html" class="nav-link" data-page="community">Community</a>
+    <a href="resources.html" class="nav-link" data-page="resources">Resources</a>
+    <a href="/nova.html" class="nav-link" data-page="nova">Log in</a>
+    <a href="login.html?manage=1" class="nav-link" id="nav-settings-link" style="display:none;" data-page="settings">⚙ Settings</a>
+  </div>
+  <div class="nav-cta-wrap">
+    <a href="nova.html" class="nav-session">✦ Start session</a>
+    <a href="subscribe.html" class="nav-cta">Subscribe — £12.99/mo</a>
+  </div>
+  <button class="nav-menu-btn" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="how-it-works.html">The Journal Tapping Method</a>
+  <a href="using-nova.html">Using Nova</a>
+  <a href="nova.html">Start session</a>
+  <a href="login.html">Login</a>
+  <a href="peace.html">Personal Peace Procedure</a>
+  <a href="journal.html">My Journal</a>
+  <a href="blog.html">Blog</a>
+  <a href="community.html">Community</a>
+  <a href="resources.html">Resources</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html?manage=1" id="mobile-settings-link" style="display:none;">⚙ Settings</a>
+  <a href="subscribe.html" class="mobile-cta">Subscribe &mdash; &pound;12.99/month</a>
+</div>
+<div class="page-content">
+
+<div class="login-wrap">
+
+<!-- ─── LOGIN SCREEN ─── -->
+<div id="login-screen">
+  <div class="login-brand">
+    <div class="login-logo">
+      <svg width="36" height="36" viewBox="0 0 100 100">
+        <text x="50" y="38" font-family="Georgia,serif" font-size="20" fill="#bda070" text-anchor="middle">J</text>
+        <path d="M50 52 C43 48 33 46 22 49" fill="none" stroke="#bda070" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 58 C42 53 31 51 19 54" fill="none" stroke="#bda070" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 52 C57 48 67 46 78 49" fill="none" stroke="#bda070" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 58 C58 53 69 51 81 54" fill="none" stroke="#bda070" stroke-width="4" stroke-linecap="round"/>
+        <line x1="50" y1="46" x2="50" y2="60" stroke="#bda070" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="login-title">Log in to Nova</h1>
+    <p class="login-sub">Enter the email and password from your welcome email to access your sessions.</p>
+  </div>
+
+  <div class="login-card">
+    <div class="error-box" id="error-box"></div>
+    <form id="login-form" onsubmit="doLogin(event)">
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email address</label>
+        <input class="form-input" type="email" id="login-email" placeholder="your@email.com" required autocomplete="email"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <div class="pwd-wrap">
+          <input class="form-input" type="password" id="login-password" placeholder="Your password" required autocomplete="current-password" style="padding-right:60px;"/>
+          <button type="button" class="pwd-toggle" onclick="togglePwd()">Show</button>
+        </div>
+      </div>
+      <button type="submit" class="login-btn" id="login-btn">
+        <span id="login-btn-text">Log in →</span>
+        <span id="login-spinner" style="display:none;">Logging in...</span>
+      </button>
+    </form>
+    <div class="forgot-link">
+      <a href="mailto:michelle@journaltapping.co.uk?subject=Root%20%26%20Bloom%20password%20reset request">Forgot your password? Email us →</a>
+    </div>
+  </div>
+
+  <div class="login-footer">
+    <p style="margin-bottom:10px;"><a href="subscribe.html">Not a member yet? Subscribe for £12.99/month →</a></p>
+    <a href="index.html">← Back to home</a>
+  </div>
+</div>
+<!-- /login-screen -->
+
+<!-- ─── PIN SETUP SCREEN (first time only) ─── -->
+<div id="pin-screen" class="pin-screen">
+  <div class="login-brand">
+    <div class="login-logo">
+      <span style="font-family:'Playfair Display',serif;color:var(--gold);font-size:30px;">🔒</span>
+    </div>
+    <h1 class="login-title">Set up your PINs</h1>
+    <p class="login-sub">Two profiles share this account: <strong style="color:white;">Parent</strong> and <strong style="color:white;">Child</strong>. Each has its own private journal and Personal Peace Procedure entries. Choose a 4-digit PIN for each.</p>
+  </div>
+
+  <div class="login-card">
+    <div class="error-box" id="pin-error"></div>
+    <form id="pin-form" onsubmit="savePins(event)">
+      <h3 class="pin-card-title">👤 Parent PIN</h3>
+      <p class="pin-row-hint" style="margin-bottom:14px;">You'll use this to switch back to your own profile after the child has used Nova.</p>
+      <div class="pin-row">
+        <label class="pin-row-label" for="parent-pin">Choose a 4-digit PIN</label>
+        <input class="pin-input" type="password" inputmode="numeric" id="parent-pin" maxlength="4" oninput="onlyDigits(event)" autocomplete="new-password" required/>
+      </div>
+      <div class="pin-row">
+        <label class="pin-row-label" for="parent-pin-confirm">Confirm parent PIN</label>
+        <input class="pin-input" type="password" inputmode="numeric" id="parent-pin-confirm" maxlength="4" oninput="onlyDigits(event)" autocomplete="new-password" required/>
+      </div>
+
+      <div class="pin-divider"></div>
+
+      <h3 class="pin-card-title">🧒 Young person PIN</h3>
+      <p class="pin-row-hint" style="margin-bottom:14px;">Share this with your child so they can open their session. Change it any time from the Profile menu.</p>
+      <div class="pin-row">
+        <label class="pin-row-label" for="child-pin">Choose a 4-digit PIN</label>
+        <input class="pin-input" type="password" inputmode="numeric" id="child-pin" maxlength="4" oninput="onlyDigits(event)" autocomplete="new-password" required/>
+      </div>
+      <div class="pin-row">
+        <label class="pin-row-label" for="child-pin-confirm">Confirm young person PIN</label>
+        <input class="pin-input" type="password" inputmode="numeric" id="child-pin-confirm" maxlength="4" oninput="onlyDigits(event)" autocomplete="new-password" required/>
+      </div>
+
+      <button type="submit" class="login-btn" id="save-pins-btn" style="margin-top:8px;">Save PINs & continue →</button>
+
+      <p class="pin-row-hint" style="text-align:center;margin-top:18px;">
+        Forgot a PIN later? You can email both PINs to yourself from the Profile menu.
+      </p>
+    </form>
+  </div>
+</div>
+<!-- /pin-screen -->
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-crisis">
+      Root &amp; Bloom is a self-help journal tapping guide. It is not therapy and does not replace medical or professional eating disorder support.
+      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.6);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.6);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.6);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.6);">Emergency 999</strong>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Root &amp; Bloom</div>
+        <div class="footer-slogan">Write It. Tap It. Release It.</div>
+        <div class="footer-desc">Journal tapping for eating disorder recovery, for young people and the parents beside them. Nova builds every tapping script from your own words.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <div class="footer-links">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="about.html" class="footer-link">About Michelle &amp; Nova</a>
+          <a href="how-it-works.html" class="footer-link">The Journal Tapping Method</a>
+          <a href="blog.html" class="footer-link">Blog &amp; Resources</a>
+          <a href="faq.html" class="footer-link">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Membership</div>
+        <div class="footer-links">
+          <a href="subscribe.html" class="footer-link">Subscribe &mdash; &pound;12.99/mo</a>
+          <a href="subscribe.html#features" class="footer-link">What&apos;s included</a>
+          <a href="faq.html#billing" class="footer-link">Billing &amp; cancellation</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="contact.html" class="footer-link">Contact us</a>
+          <a href="faq.html" class="footer-link">Help &amp; FAQ</a>
+          <a href="privacy.html" class="footer-link">Privacy policy</a>
+          <a href="terms.html" class="footer-link">Terms of use</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 The Journal Tapping Method &middot; <a href="https://rootandbloom.thejournaltappingmethod.co.uk" style="color:rgba(255,255,255,0.25);text-decoration:none;">thejournaltappingmethod.com</a></div>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleMenu(){
+  var m=document.getElementById('mobile-menu');
+  m.style.display=m.style.display==='block'?'none':'block';
+}
+var page=document.body.dataset.page;
+document.querySelectorAll('.nav-link').forEach(function(l){
+  if(l.dataset.page===page)l.classList.add('active');
+});
+// Show Settings link in nav if logged in
+if (localStorage.getItem('rb_token')) {
+  var _navS = document.getElementById('nav-settings-link');
+  if (_navS) _navS.style.display = 'block';
+  var _mobS = document.getElementById('mobile-settings-link');
+  if (_mobS) _mobS.style.display = 'block';
+}
+</script>
+
+<script>
+function togglePwd() {
+  const inp = document.getElementById('login-password');
+  const btn = document.querySelector('.pwd-toggle');
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = 'Hide'; }
+  else { inp.type = 'password'; btn.textContent = 'Show'; }
+}
+
+async function doLogin(e) {
+  e.preventDefault();
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const err      = document.getElementById('error-box');
+  const btn      = document.getElementById('login-btn');
+  const btnTxt   = document.getElementById('login-btn-text');
+  const spinner  = document.getElementById('login-spinner');
+
+  err.style.display = 'none';
+  btn.disabled = true;
+  btnTxt.style.display = 'none';
+  spinner.style.display = 'inline';
+
+  try {
+    const res = await fetch('/.netlify/functions/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      err.textContent = data.error || 'Login failed. Please try again.';
+      err.style.display = 'block';
+      btn.disabled = false;
+      btnTxt.style.display = 'inline';
+      spinner.style.display = 'none';
+      return;
+    }
+
+    localStorage.setItem('rb_token', data.token);
+    localStorage.setItem('rb_name', data.name);
+    localStorage.setItem('rb_email', data.email);
+    localStorage.setItem('rb_is_admin', data.isAdmin ? 'true' : 'false');
+
+    if (data.isAdmin) {
+      window.location.href = '/admin/';
+      return;
+    }
+
+    // Check whether parent has set up PINs yet
+    try {
+      const statusRes = await fetch('/.netlify/functions/profile-pin', {
+        headers: { 'Authorization': 'Bearer ' + data.token }
+      });
+      const statusData = await statusRes.json();
+      if (statusData && statusData.adultPinSet && statusData.childPinSet) {
+        window.location.href = '/nova.html';
+      } else {
+        showPinSetup(data.email);
+      }
+    } catch (_) {
+      // If PIN check fails, don't block login — go to nova
+      window.location.href = '/nova.html';
+    }
+
+  } catch (er) {
+    err.textContent = 'Something went wrong. Please try again.';
+    err.style.display = 'block';
+    btn.disabled = false;
+    btnTxt.style.display = 'inline';
+    spinner.style.display = 'none';
+  }
+}
+
+// If user already logged in: check if PINs are set, send to nova or show setup
+(async function autoRedirect() {
+  const token = localStorage.getItem('rb_token');
+  if (!token) return;
+  const isAdmin = localStorage.getItem('rb_is_admin') === 'true';
+  if (isAdmin) { window.location.href = '/admin/'; return; }
+  const email = localStorage.getItem('rb_email');
+  if (!email) { window.location.href = '/nova.html'; return; }
+  try {
+    const r = await fetch('/.netlify/functions/profile-pin', {
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    const d = await r.json();
+    if (d && d.adultPinSet && d.childPinSet) {
+      window.location.href = '/nova.html';
+    } else {
+      showPinSetup(email);
+    }
+  } catch (_) {
+    window.location.href = '/nova.html';
+  }
+})();
+
+// ── PIN setup screen ──
+function showPinSetup(email) {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('pin-screen').classList.add('active');
+  document.getElementById('pin-screen').dataset.email = email;
+  setTimeout(function(){ document.getElementById('parent-pin').focus(); }, 100);
+}
+
+function onlyDigits(e) {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0,4);
+}
+
+async function savePins(e) {
+  e.preventDefault();
+  const email      = document.getElementById('pin-screen').dataset.email;
+  const parentPin  = document.getElementById('parent-pin').value;
+  const parentPin2 = document.getElementById('parent-pin-confirm').value;
+  const childPin   = document.getElementById('child-pin').value;
+  const childPin2  = document.getElementById('child-pin-confirm').value;
+  const err        = document.getElementById('pin-error');
+  const btn        = document.getElementById('save-pins-btn');
+
+  err.style.display = 'none';
+
+  if (!/^\d{4}$/.test(parentPin) || !/^\d{4}$/.test(childPin)) {
+    err.textContent = 'Both PINs must be exactly 4 digits.';
+    err.style.display = 'block'; return;
+  }
+  if (parentPin !== parentPin2) {
+    err.textContent = 'Parent PINs do not match.';
+    err.style.display = 'block'; return;
+  }
+  if (childPin !== childPin2) {
+    err.textContent = 'Young person PINs do not match.';
+    err.style.display = 'block'; return;
+  }
+  if (parentPin === childPin) {
+    err.textContent = 'Parent and young person PINs must be different.';
+    err.style.display = 'block'; return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  try {
+    const token = localStorage.getItem('rb_token');
+    if (!token) {
+      err.textContent = 'You need to log in again.';
+      err.style.display = 'block';
+      btn.disabled = false; btn.textContent = 'Save PINs & continue →';
+      return;
+    }
+
+    // Save adult (parent) PIN
+    const r1 = await fetch('/.netlify/functions/profile-pin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify({ profile:'adult', action:'set', pin: parentPin }),
+    });
+    if (!r1.ok) {
+      const d = await r1.json().catch(()=>({}));
+      err.textContent = d.error || 'Could not save parent PIN.';
+      err.style.display = 'block';
+      btn.disabled = false; btn.textContent = 'Save PINs & continue →';
+      return;
+    }
+
+    // Save young person PIN
+    const r2 = await fetch('/.netlify/functions/profile-pin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify({ profile:'child', action:'set', pin: childPin }),
+    });
+    if (!r2.ok) {
+      const d = await r2.json().catch(()=>({}));
+      err.textContent = d.error || 'Could not save young person PIN.';
+      err.style.display = 'block';
+      btn.disabled = false; btn.textContent = 'Save PINs & continue →';
+      return;
+    }
+
+    localStorage.setItem('rb_profile', 'adult');
+    localStorage.setItem('rb_profile_verified_at', String(Date.now()));
+    window.location.href = '/nova.html';
+  } catch (_) {
+    err.textContent = 'Could not save PINs. Please try again.';
+    err.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Save PINs & continue →';
+  }
+}
+</script>
+</div>
+</div>
+</body>
+</html>

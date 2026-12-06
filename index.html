@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" data-page="home">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Root &amp; Bloom: journal tapping for eating disorder recovery. Write about the food fears, body thoughts and painful memories underneath, and Nova builds a personal tapping script from your own words. For young people 14+ and parents."/>
+<meta name="keywords" content="eating disorder support, anorexia support, eating disorder recovery, body image, body dysmorphia, ARFID, disordered eating, parent of child with eating disorder, eating disorder help for parents, tapping, journal tapping, emotional support eating disorder"/>
+<meta name="author" content="Michelle Walsh"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://rootandbloom.thejournaltappingmethod.co.uk/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Root &amp; Bloom | Journal Tapping for Eating Disorder Recovery"/>
+<meta property="og:description" content="Write it. Tap it. Release it. Journal tapping for eating disorder recovery, for young people and parents. Sessions built from your own words."/>
+<meta property="og:url" content="https://rootandbloom.thejournaltappingmethod.co.uk/"/>
+<meta property="og:image" content="https://rootandbloom.thejournaltappingmethod.co.uk/images/og-image.jpg"/>
+<meta property="og:site_name" content="Root &amp; Bloom"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Root &amp; Bloom | Journal Tapping for Eating Disorder Recovery"/>
+<meta name="twitter:description" content="Write it. Tap it. Release it. Journal tapping for eating disorder recovery, for young people and parents. Sessions built from your own words."/>
+<meta name="twitter:image" content="https://rootandbloom.thejournaltappingmethod.co.uk/images/og-image.jpg"/>
+<title>Root &amp; Bloom | Journal Tapping for Eating Disorder Recovery</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.hero { background:var(--navy-deep); padding:80px 0 0; overflow:hidden; position:relative; }
+.hero-inner { display:grid; grid-template-columns:1fr 480px; gap:60px; align-items:end; }
+.hero-text { padding-bottom:72px; }
+.hero-kicker { display:inline-block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; background:rgba(189,160,112,0.1); border:1px solid rgba(189,160,112,0.25); padding:5px 14px; border-radius:100px; margin-bottom:22px; }
+.hero-title { font-family:'Playfair Display',serif; font-size:clamp(34px,4vw,54px); color:var(--white); line-height:1.15; margin-bottom:22px; }
+.hero-title em { font-style:italic; color:var(--gold); }
+.hero-sub { font-size:17px; color:rgba(255,255,255,0.52); line-height:1.82; max-width:480px; margin-bottom:36px; }
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+.hero-note { margin-top:16px; font-size:12.5px; color:rgba(255,255,255,0.3); }
+.hero-phone-wrap { position:relative; align-self:flex-end; }
+.hero-phone { width:300px; background:#1a1a2e; border-radius:38px; padding:14px 10px; border:2px solid #333; box-shadow:0 32px 80px rgba(0,0,0,0.6); margin:0 auto; }
+.phone-status { display:flex; justify-content:space-between; padding:8px 14px 6px; font-size:11px; color:white; font-weight:700; font-family:Nunito,sans-serif; }
+.phone-screen { background:var(--paper); border-radius:26px; overflow:hidden; min-height:520px; }
+.phone-screen-header { background:var(--navy); padding:16px 16px 20px; text-align:center; }
+.phone-screen-brand { font-family:'Playfair Display',serif; font-size:16px; color:white; margin-bottom:4px; }
+.phone-screen-slogan { font-size:9.5px; color:var(--gold); font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+.phone-msg { margin:12px; background:white; border-radius:12px; border-top-left-radius:3px; padding:11px 13px; font-size:12px; color:var(--ink); line-height:1.65; border:1px solid var(--border); box-shadow:0 2px 6px rgba(25,46,75,.07); }
+.phone-tracks { display:flex; flex-direction:column; gap:10px; padding:0 12px 12px; }
+.phone-track { border-radius:11px; overflow:hidden; border:1px solid var(--border); }
+.phone-track-head { padding:11px 13px; display:flex; align-items:center; justify-content:space-between; }
+.phone-track-title { font-family:'Playfair Display',serif; font-size:15px; color:white; }
+.phone-track-sub { font-size:9.5px; color:rgba(255,255,255,.5); line-height:1.4; max-width:140px; }
+.phone-track-body { background:white; padding:10px 12px; }
+.phone-btn { width:100%; border-radius:100px; padding:9px; font-size:11.5px; font-weight:700; text-align:center; font-family:Nunito,sans-serif; }
+.phone-btn-gold { background:var(--gold); color:white; }
+.phone-btn-sage { background:var(--sage); color:white; }
+.ticker { background:var(--gold); padding:11px 0; overflow:hidden; white-space:nowrap; }
+.ticker-inner { display:inline-flex; animation:ticker 22s linear infinite; gap:0; }
+.ticker-item { font-size:13px; font-weight:700; color:var(--navy-deep); padding:0 32px; letter-spacing:.04em; }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.how-section { padding:96px 0; background:var(--white); }
+.how-header { text-align:center; margin-bottom:64px; }
+.how-title { font-family:'Playfair Display',serif; font-size:clamp(28px,3.5vw,42px); color:var(--navy); margin-bottom:16px; }
+.how-sub { font-size:16px; color:var(--ink-soft); max-width:520px; margin:0 auto; line-height:1.8; }
+.how-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+.how-steps::after { content:''; position:absolute; top:28px; left:12.5%; right:12.5%; height:1px; background:var(--border); z-index:0; }
+.how-step { display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 20px; position:relative; z-index:1; }
+.how-step-num { width:56px; height:56px; border-radius:50%; background:var(--navy-deep); border:3px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:22px; color:var(--gold); margin-bottom:20px; flex-shrink:0; }
+.how-step-title { font-size:17px; font-weight:700; color:var(--navy); margin-bottom:8px; }
+.how-step-desc { font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.tracks-section { padding:96px 0; background:var(--paper); }
+.tracks-header { text-align:center; margin-bottom:56px; }
+.tracks-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.track-card { border-radius:var(--radius-xl); overflow:hidden; box-shadow:var(--shadow-md); }
+.track-card-head { padding:36px 32px; display:flex; align-items:flex-start; justify-content:space-between; }
+.track-card-eyebrow { font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; margin-bottom:8px; }
+.track-card-title { font-family:'Playfair Display',serif; font-size:clamp(22px,2.5vw,30px); color:white; margin-bottom:8px; }
+.track-card-sub { font-size:14px; color:rgba(255,255,255,0.52); line-height:1.65; max-width:280px; }
+.track-card-emoji { font-size:48px; opacity:.85; }
+.track-card-body { background:white; padding:28px 32px; }
+.track-feature { display:flex; gap:12px; padding:11px 0; border-bottom:1px solid var(--border); align-items:flex-start; }
+.track-feature:last-child { border-bottom:none; }
+.track-feature-tick { color:var(--sage); font-size:15px; flex-shrink:0; margin-top:2px; }
+.track-feature-text { font-size:14px; color:var(--ink-mid); line-height:1.6; }
+.method-section { padding:96px 0; background:var(--navy-deep); }
+.method-inner { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+.method-label { font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:14px; }
+.method-title { font-family:'Playfair Display',serif; font-size:clamp(26px,3vw,40px); color:var(--white); margin-bottom:20px; line-height:1.22; }
+.method-body { font-size:15.5px; color:rgba(255,255,255,0.52); line-height:1.85; margin-bottom:28px; }
+.method-quote { background:rgba(189,160,112,0.08); border-left:3px solid var(--gold); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:18px 22px; font-family:'Playfair Display',serif; font-size:16px; font-style:italic; color:rgba(255,255,255,0.72); line-height:1.7; margin-bottom:32px; }
+.method-steps { display:flex; flex-direction:column; gap:14px; }
+.method-step { display:flex; gap:14px; align-items:flex-start; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); border-radius:var(--radius-md); padding:14px 18px; }
+.method-step-num { width:28px; height:28px; border-radius:50%; background:var(--gold); color:var(--navy-deep); font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.method-step-title { font-weight:700; font-size:14px; color:var(--white); margin-bottom:3px; }
+.method-step-body { font-size:13px; color:rgba(255,255,255,0.46); line-height:1.6; }
+.testi-section { padding:96px 0; background:var(--white); }
+.testi-header { text-align:center; margin-bottom:56px; }
+.testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.testi-card { background:var(--paper); border-radius:var(--radius-lg); border:1px solid var(--border); padding:28px 26px; }
+.testi-stars { color:var(--gold); font-size:14px; letter-spacing:2px; margin-bottom:14px; }
+.testi-text { font-family:'Playfair Display',serif; font-size:15.5px; font-style:italic; color:var(--ink-mid); line-height:1.75; margin-bottom:18px; }
+.testi-author { display:flex; align-items:center; gap:10px; }
+.testi-avatar { width:38px; height:38px; border-radius:50%; background:var(--navy-deep); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:14px; color:var(--gold); flex-shrink:0; }
+.testi-name { font-weight:700; font-size:14px; color:var(--navy); }
+.testi-role { font-size:11.5px; color:var(--ink-ghost); }
+.price-section { padding:96px 0; background:var(--paper); text-align:center; }
+.price-card { background:var(--navy-deep); border-radius:var(--radius-xl); padding:56px 48px; max-width:640px; margin:0 auto; border:1px solid rgba(189,160,112,0.18); box-shadow:var(--shadow-lg); }
+.price-amount { display:flex; align-items:baseline; justify-content:center; gap:6px; margin:16px 0 6px; }
+.price-big { font-family:'Playfair Display',serif; font-size:64px; color:var(--white); line-height:1; }
+.price-period { font-size:20px; color:rgba(255,255,255,.45); }
+.price-note { font-size:13px; color:rgba(255,255,255,.3); margin-bottom:32px; }
+.price-includes { display:flex; flex-direction:column; gap:0; margin:28px 0; border:1px solid rgba(255,255,255,0.07); border-radius:var(--radius-md); overflow:hidden; }
+.price-include { display:flex; align-items:center; gap:10px; padding:12px 18px; border-bottom:1px solid rgba(255,255,255,0.06); font-size:14px; color:rgba(255,255,255,0.65); }
+.price-include:last-child { border-bottom:none; }
+.price-tick { color:var(--sage); font-size:14px; flex-shrink:0; }
+@media(max-width:960px) {
+  .hero-inner { grid-template-columns:1fr; }
+  .hero-phone-wrap { display:none; }
+  .how-steps { grid-template-columns:1fr 1fr; gap:32px; }
+  .how-steps::after { display:none; }
+  .tracks-grid { grid-template-columns:1fr; }
+  .method-inner { grid-template-columns:1fr; }
+  .testi-grid { grid-template-columns:1fr; }
+  .price-card { padding:36px 24px; }
+}
+@media(max-width:640px) {
+  .hero { padding:48px 0 0; }
+  .hero-text { padding-bottom:48px; }
+  .how-steps { grid-template-columns:1fr; }
+  .testi-grid { grid-template-columns:1fr; }
+  .track-card-head { padding:24px 22px; }
+  .track-card-body { padding:22px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Root & Bloom",
+  "url": "https://rootandbloom.thejournaltappingmethod.co.uk",
+  "logo": "https://rootandbloom.thejournaltappingmethod.co.uk/images/logo.jpg",
+  "description": "Journal tapping for eating disorder recovery, for young people and their parents. Write it. Tap it. Release it.",
+  "founder": {
+    "@type": "Person",
+    "name": "Michelle Walsh",
+    "jobTitle": "EFT Practitioner and Nervous System Regulation Coach",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Eastbourne",
+      "addressRegion": "East Sussex",
+      "addressCountry": "GB"
+    }
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "12.99",
+    "priceCurrency": "GBP",
+    "priceSpecification": {
+      "@type": "RecurringInterval",
+      "repeatFrequency": "P1M"
+    }
+  },
+  "sameAs": [
+    "https://rootandbloom.thejournaltappingmethod.co.uk"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Root & Bloom",
+  "url": "https://rootandbloom.thejournaltappingmethod.co.uk",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://rootandbloom.thejournaltappingmethod.co.uk/blog.html?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</head>
+<body data-page="home">
+<header class="site-banner">
+  <div class="site-banner-brand">
+    <a href="index.html" class="site-banner-name">Root &amp; Bloom</a>
+    <div class="site-banner-sub">The Journal Tapping Method &middot; Write It &middot; Tap It &middot; Release It</div>
+  </div>
+  <div class="site-banner-tagline">Tapping for eating disorder recovery &middot; young people &amp; parents</div>
+  <div class="site-banner-actions">
+    <a href="nova.html" class="site-banner-btn">&#10022; Start session</a>
+    <a href="subscribe.html" class="site-banner-btn-gold">Subscribe &mdash; &pound;12.99/mo</a>
+  </div>
+</header>
+<div class="page-layout">
+<nav class="site-nav" id="site-nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-box">
+      <span class="nav-logo-mark">R&amp;B</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link" data-page="home">Home</a>
+    <a href="about.html" class="nav-link" data-page="about">About</a>
+    <a href="how-it-works.html" class="nav-link" data-page="how">The Journal Tapping Method</a>
+    <a href="using-nova.html" class="nav-link" data-page="using-nova">Using Nova</a>
+    <a href="peace.html" class="nav-link" data-page="peace">Personal Peace Procedure</a>
+    <a href="journal.html" class="nav-link" data-page="journal">My Journal</a>
+    <a href="blog.html" class="nav-link" data-page="blog">Blog</a>
+    <a href="faq.html" class="nav-link" data-page="faq">FAQ</a>
+    <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+    <a href="community.html" class="nav-link" data-page="community">Community</a>
+    <a href="resources.html" class="nav-link" data-page="resources">Resources</a>
+    <a href="/nova.html" class="nav-link" id="nav-login-link" data-page="nova">Log in</a>
+    <a href="settings.html" class="nav-link" id="nav-settings-link" style="display:none;" data-page="settings">⚙ Settings</a>
+  </div>
+  <div class="nav-cta-wrap">
+    <a href="nova.html" class="nav-session">✦ Start session</a>
+    <a href="subscribe.html" class="nav-cta">Subscribe — £12.99/mo</a>
+  </div>
+  <button class="nav-menu-btn" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="how-it-works.html">The Journal Tapping Method</a>
+  <a href="using-nova.html">Using Nova</a>
+  <a href="nova.html">Start session</a>
+  <a href="login.html">Login</a>
+  <a href="peace.html">Personal Peace Procedure</a>
+  <a href="journal.html">My Journal</a>
+  <a href="blog.html">Blog</a>
+  <a href="community.html">Community</a>
+  <a href="resources.html">Resources</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contact.html">Contact</a>
+  <a href="settings.html" id="mobile-settings-link" style="display:none;">⚙ Settings</a>
+  <a href="subscribe.html" class="mobile-cta">Subscribe &mdash; &pound;12.99/month</a>
+</div>
+<div class="page-content">
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div style="font-family:'Playfair Display',serif;font-size:clamp(26px,3.6vw,42px);font-weight:700;color:var(--gold);line-height:1.15;margin:0 0 6px;">Root &amp; Bloom</div>
+        <div style="font-family:Nunito,sans-serif;font-size:14px;font-weight:600;color:rgba(255,255,255,0.55);letter-spacing:.02em;margin-bottom:30px;">Journal tapping for eating disorder recovery</div>
+        <h1 class="hero-title">
+          Find the roots.<br/>
+          <em>Release what’s underneath.</em>
+        </h1>
+        <p class="hero-sub">An eating disorder is rarely about food. Underneath there are words that stuck, painful memories, pressure and fear. Write about what’s there. Nova reads every word and builds a personal tapping script from exactly what you wrote, then keeps going until your SUDS reaches 0 or 1.</p>
+        <div class="hero-actions">
+          <a href="subscribe.html" class="btn btn-gold">Subscribe — £12.99/mo</a>
+          <a href="how-it-works.html" class="btn btn-outline">See how it works →</a>
+        </div>
+        <p class="hero-note">Cancel anytime · No contracts · Works alongside your GP and treatment team, never instead of them</p>
+      </div>
+      <div class="hero-phone-wrap">
+        <div class="hero-phone">
+          <div class="phone-status"><span>9:41</span><span>100%</span></div>
+          <div class="phone-screen">
+            <div class="phone-screen-header">
+              <div class="phone-screen-brand">The Journal Tapping Method</div>
+              <div class="phone-screen-slogan">Write It. Tap It. Release It.</div>
+            </div>
+            <div class="phone-msg" style="margin:12px 12px 8px;">
+              Hi! I'm Nova — your journal tapping guide. 🌿<br/>
+              Write about what's weighing on you. I'll build every phrase from your own words.
+            </div>
+            <div class="phone-tracks">
+              <div class="phone-track">
+                <div class="phone-track-head" style="background:var(--navy-deep);">
+                  <div>
+                    <div style="font-size:9px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Ages 14+</div>
+                    <div class="phone-track-title">My session</div>
+                    <div class="phone-track-sub">For you, if food and your body feel like a battle</div>
+                  </div>
+                  <span style="font-size:24px;">🌟</span>
+                </div>
+                <div class="phone-track-body">
+                  <div class="phone-btn phone-btn-gold">✦  Start my session</div>
+                </div>
+              </div>
+              <div class="phone-track">
+                <div class="phone-track-head" style="background:var(--sage);">
+                  <div>
+                    <div style="font-size:9px;color:rgba(255,255,255,0.7);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">For parents</div>
+                    <div class="phone-track-title">Parent session</div>
+                    <div class="phone-track-sub">Release your own fear, guilt and exhaustion</div>
+                  </div>
+                  <span style="font-size:24px;">🌿</span>
+                </div>
+                <div class="phone-track-body">
+                  <div class="phone-btn phone-btn-sage">🌿  Start parent session</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">Write It · Tap It · Release It</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Eating disorder recovery support</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Parent &amp; carer track</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Scripts built from your own words</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">SUDS tracking to 0 or 1</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Write It · Tap It · Release It</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Eating disorder recovery support</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Parent &amp; carer track</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Scripts built from your own words</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">SUDS tracking to 0 or 1</span>
+    <span class="ticker-item">✦</span>
+  </div>
+</div>
+
+<section class="how-section">
+  <div class="container">
+    <div class="how-header">
+      <div class="eyebrow">The method</div>
+      <h2 class="how-title">Four steps. Real results.</h2>
+      <p class="how-sub">The Journal Tapping Method combines journaling, tapping and SUDS tracking into one simple guided process. We don’t talk it out. We write it.</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-num">1</div>
+        <div class="how-step-title">Write your journal entry</div>
+        <div class="how-step-desc">Write about the food fear, the body thought or the memory: what happened, how you feel, and what you notice in your body. Every phrase in your script comes from exactly what you write.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">2</div>
+        <div class="how-step-title">Give a SUDS score</div>
+        <div class="how-step-desc">Rate the feeling from 0 (completely calm) to 10 (most intense). Nova tracks every shift across the session.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">3</div>
+        <div class="how-step-title">Tap through 2 rounds</div>
+        <div class="how-step-desc">Nova creates a 2-round tapping script. Tap each of 9 points 7–10 times while saying the phrase. Then check in.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">4</div>
+        <div class="how-step-title">Keep going until 0 or 1</div>
+        <div class="how-step-desc">If your SUDS is still above 1, Nova builds a brand new script and starts again. She never stops too early.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:52px;">
+      <a href="how-it-works.html" class="btn btn-navy">Learn the full method →</a>
+    </div>
+  </div>
+</section>
+
+<section class="tracks-section">
+  <div class="container">
+    <div class="tracks-header">
+      <div class="eyebrow">Two tracks</div>
+      <h2 class="how-title">One subscription for your whole family</h2>
+      <p class="how-sub">An eating disorder affects the whole family. Recovery is easier when the people around you are calmer too. Both tracks are included in your membership.</p>
+    </div>
+    <div class="tracks-grid">
+      <div class="track-card">
+        <div class="track-card-head" style="background:var(--navy-deep);">
+          <div>
+            <div class="track-card-eyebrow" style="color:var(--gold);">Ages 14+ and adults</div>
+            <div class="track-card-title">Young person sessions</div>
+            <div class="track-card-sub">Simple and warm. Nova speaks like a kind guide: never clinical, never judging, never talking about calories or weight.</div>
+          </div>
+          <div class="track-card-emoji">🌟</div>
+        </div>
+        <div class="track-card-body">
+          <div class="track-feature"><span class="track-feature-tick">✓</span><span class="track-feature-text">Scripts built from your exact words, not generic templates</span></div>
+          <div class="track-feature"><span class="track-feature-tick">✓</span><span class="track-feature-text">Your own private PIN, so your journal stays yours</span></div>
+          <div class="track-feature"><span class="track-feature-tick">✓</span><span class="track-feature-text">Eating disorder safe: no numbers, no food rules, no body talk</span></div>
+          <div class="track-feature"><span class="track-feature-tick">✓</span><span class="track-feature-text">Session history saved with SUDS journey and emotions worked through</span></div>
+          <div class="track-feature"><span class="track-feature-tick">✓</span><span class="track-feature-text">Crisis and medical safety checks, with Beat and emergency numbers if needed</span></div>
+          <div style="margin-top:20px;">
+            <a href="nova.html" class="btn btn-gold" style="width:100%;justify-content:center;">Start my sessions →</a>
+          </div>
+        </div>
+      </div>
+      <div class="track-card">
+        <div class="track-card-head" style="background:var(--sage);">
+          <div>
+            <div class="track-card-eyebrow" style="color:rgba(255,255,255,0.7);">For parents</div>
+            <div class="track-card-title">Parent sessions</div>
+            <div class="track-card-sub">Watching someone you love struggle with food is frightening and exhausting. Release your own fear, guilt and overwhelm. When you’re calmer, your whole home feels it.</div>
+          </div>
+          <div class="track-card-emoji">🌿</div>
+        </div>
+        <div class="track-card-body">
+          <div class="track-feature"><span class="track-feature-tick">✓</span><span class="track-feature-text">Adult language, built for what parents and carers go through</span></div>
+          <div class="track-feature"><span class="track-feature-tick">✓</span><span class="track-feature-text">Co-regulation framing: when you settle, your child’s nervous system feels it</span></div>
+          <div class="track-feature"><span class="track-feature-tick">✓</span><span class="track-feature-text">Scripts for mealtime stress, fear, guilt, helplessness and grief</span></div>
+          <div class="track-feature"><span class="track-feature-tick">✓</span><span class="track-feature-text">Your own journal and Personal Peace Procedure for the memories you carry</span></div>
+          <div class="track-feature"><span class="track-feature-tick">✓</span><span class="track-feature-text">Same SUDS tracking — watch your own numbers drop session by session</span></div>
+          <div style="margin-top:20px;">
+            <a href="nova.html" class="btn btn-sage" style="width:100%;justify-content:center;">Start parent sessions →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="method-section">
+  <div class="container">
+    <div class="method-inner">
+      <div>
+        <div class="method-label">The science</div>
+        <h2 class="method-title">Why tapping works — and why words matter</h2>
+        <p class="method-body">EFT (Emotional Freedom Technique) works by gently tapping on acupressure points while focusing on a distressing thought or feeling. This sends a calming signal directly to the amygdala — the brain's alarm system — while the emotion is being held in mind.</p>
+        <div class="method-quote">"When tapping while focusing on negative thoughts, we send a calming signal to the brain. This teaches the brain that even though these thoughts are uncomfortable, we are actually safe right now — and that releases the emotional charge."</div>
+        <a href="how-it-works.html#science" class="btn btn-outline">Read the full science →</a>
+      </div>
+      <div class="method-steps">
+        <div class="method-step">
+          <div class="method-step-num">1</div>
+          <div><div class="method-step-title">Calms the amygdala</div><div class="method-step-body">Tapping on acupressure points calms the amygdala — the fight/flight/freeze centre. This is why many people feel physically calmer within minutes.</div></div>
+        </div>
+        <div class="method-step">
+          <div class="method-step-num">2</div>
+          <div><div class="method-step-title">Lowers cortisol</div><div class="method-step-body">Research shows EFT tapping significantly reduces cortisol — the stress hormone that makes the body feel tense and jittery.</div></div>
+        </div>
+        <div class="method-step">
+          <div class="method-step-num">3</div>
+          <div><div class="method-step-title">Negatives first — always</div><div class="method-step-body">The first scripts acknowledge only the negative. The brain must feel heard before it can let go. Positivity introduced too early simply doesn't work.</div></div>
+        </div>
+        <div class="method-step">
+          <div class="method-step-num">4</div>
+          <div><div class="method-step-title">Your own words make it land</div><div class="method-step-body">Generic scripts don't resonate. Nova uses exactly what you wrote — so every phrase feels true, personal, and real to your nervous system.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testi-section">
+  <div class="container">
+    <div class="testi-header">
+      <div class="eyebrow">Safe by design</div>
+      <h2 class="how-title">Built for eating disorder recovery</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-text" style="font-style:normal">Nova never mentions calories, weights or sizes, and never praises eating less. Your words are mirrored, never judged.</div></div>
+      <div class="testi-card"><div class="testi-text" style="font-style:normal">If you mention fainting, chest pain or not eating for days, Nova stops the session and points you to medical help straight away.</div></div>
+      <div class="testi-card"><div class="testi-text" style="font-style:normal">Root &amp; Bloom works alongside your GP and treatment team. Meal plans and weight stay with them. The feelings underneath, we tap on.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="price-section">
+  <div class="container">
+    <div class="eyebrow" style="text-align:center;">Simple pricing</div>
+    <h2 class="how-title" style="text-align:center;margin-bottom:40px;">One family. One price. Unlimited sessions.</h2>
+    <div class="price-card">
+      <div class="eyebrow">Root &amp; Bloom</div>
+      <div class="price-amount">
+        <span class="price-big">£12.99</span>
+        <span class="price-period">/ month</span>
+      </div>
+      <div class="price-note">Cancel anytime · No contracts · Instant access</div>
+      <div class="price-includes">
+        <div class="price-include"><span class="price-tick">✓</span>Young person sessions, ages 14 and over</div>
+        <div class="price-include"><span class="price-tick">✓</span>Parent and carer sessions</div>
+        <div class="price-include"><span class="price-tick">✓</span>Unlimited sessions and tapping scripts</div>
+        <div class="price-include"><span class="price-tick">✓</span>Session history and SUDS progress tracking</div>
+        <div class="price-include"><span class="price-tick">✓</span>Personal Peace Procedure for working through old memories</div>
+        <div class="price-include"><span class="price-tick">✓</span>Private PIN for your own journal</div>
+      </div>
+      <a href="subscribe.html" class="btn btn-gold btn-lg" style="width:100%;justify-content:center;font-size:16px;">Start your membership today</a>
+      <div style="text-align:center;margin-top:14px;font-size:12.5px;color:rgba(255,255,255,0.3);">🔒 Secured by Stripe · Cancel anytime from your account</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-crisis">
+      Root &amp; Bloom is a self-help journal tapping guide. It is not therapy and does not replace medical or professional eating disorder support.
+      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.6);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.6);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.6);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.6);">Emergency 999</strong>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Root &amp; Bloom</div>
+        <div class="footer-slogan">Write It. Tap It. Release It.</div>
+        <div class="footer-desc">Journal tapping for eating disorder recovery, for young people and the parents beside them. Nova builds every tapping script from your own words.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <div class="footer-links">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="about.html" class="footer-link">About Michelle & Nova</a>
+          <a href="how-it-works.html" class="footer-link">The Journal Tapping Method</a>
+          <a href="faq.html" class="footer-link">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Membership</div>
+        <div class="footer-links">
+          <a href="subscribe.html" class="footer-link">Subscribe — £12.99/mo</a>
+          <a href="subscribe.html#features" class="footer-link">What's included</a>
+          <a href="faq.html#billing" class="footer-link">Billing & cancellation</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="contact.html" class="footer-link">Contact us</a>
+          <a href="faq.html" class="footer-link">Help & FAQ</a>
+          <a href="privacy.html" class="footer-link">Privacy policy</a>
+          <a href="terms.html" class="footer-link">Terms of use</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Root &amp; Bloom, by Michelle Walsh · The Journal Tapping Method. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleMenu(){
+  const m=document.getElementById('mobile-menu');
+  m.style.display=m.style.display==='block'?'none':'block';
+}
+const page=document.body.dataset.page;
+document.querySelectorAll('.nav-link').forEach(l=>{
+  if(l.dataset.page===page)l.classList.add('active');
+});
+// Show Settings link in nav if logged in
+if (localStorage.getItem('rb_token')) {
+  var _navS = document.getElementById('nav-settings-link');
+  if (_navS) _navS.style.display = 'block';
+  var _navL = document.getElementById('nav-login-link');
+  if (_navL) _navL.style.display = 'none';
+  var _mobS = document.getElementById('mobile-settings-link');
+  if (_mobS) _mobS.style.display = 'block';
+}
+</script>
+</div>
+</div>
+</body>
+</html>

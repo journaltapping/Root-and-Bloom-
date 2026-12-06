@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" data-page="journal">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>My Journal · Root &amp; Bloom</title>
+<meta name="keywords" content="eating disorder journal, recovery journal, body image journal, journal tapping, anorexia recovery support"/>
+<meta name="description" content="Save your journal dumps before tapping. Add SUDS scores, tag the feeling, and tap into Nova whenever you are ready to release."/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.journal-page { background:var(--navy-deep); min-height:100vh; padding-bottom:60px; }
+.j-header { background:var(--navy-deep); padding:36px 0 24px; border-bottom:1px solid rgba(255,255,255,0.07); }
+.j-header-inner { max-width:980px; margin:0 auto; padding:0 24px; }
+.j-eyebrow { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:8px; }
+.j-title { font-family:"Playfair Display",serif; font-size:clamp(28px,4vw,44px); color:white; margin-bottom:12px; line-height:1.2; }
+.j-sub { font-size:16px; color:rgba(255,255,255,0.5); line-height:1.8; max-width:600px; }
+
+.j-stats-bar { max-width:980px; margin:0 auto; padding:20px 24px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.j-stat { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:14px; text-align:center; }
+.j-stat-num { font-family:"Playfair Display",serif; font-size:30px; color:white; margin-bottom:4px; }
+.j-stat-lbl { font-size:11px; color:rgba(255,255,255,0.38); text-transform:uppercase; letter-spacing:.05em; }
+
+.j-demo-banner { max-width:980px; margin:0 auto; padding:0 24px 4px; }
+.j-demo-msg { background:rgba(189,160,112,0.12); border:1.5px solid rgba(189,160,112,0.35); border-radius:12px; padding:13px 18px; font-size:13.5px; color:rgba(255,255,255,0.65); line-height:1.7; text-align:center; }
+
+.j-grid { max-width:980px; margin:0 auto; padding:20px 24px; display:grid; grid-template-columns:380px 1fr; gap:22px; align-items:start; }
+
+.j-write-panel { background:white; border-radius:18px; overflow:hidden; position:sticky; top:20px; }
+.j-write-head { background:var(--navy); padding:18px 22px; }
+.j-write-head-title { font-family:"Playfair Display",serif; font-size:20px; color:white; margin-bottom:5px; }
+.j-write-head-sub { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.6; }
+.j-write-body { padding:18px 20px; }
+.j-field { margin-bottom:15px; }
+.j-field-label { display:block; font-size:11.5px; font-weight:700; color:var(--ink-soft); letter-spacing:.5px; text-transform:uppercase; margin-bottom:7px; }
+.j-field-note { font-size:10px; color:var(--ink-ghost); font-weight:400; text-transform:none; letter-spacing:0; margin-left:6px; }
+.j-input { width:100%; padding:12px 15px; border:1.5px solid var(--border); border-radius:10px; font-family:Nunito,sans-serif; font-size:14px; color:var(--ink); background:var(--paper); outline:none; box-sizing:border-box; }
+.j-input:focus { border-color:var(--gold); }
+.j-textarea { width:100%; padding:13px 15px; border:1.5px solid var(--border); border-radius:10px; font-family:Nunito,sans-serif; font-size:14px; color:var(--ink); background:var(--paper); outline:none; box-sizing:border-box; min-height:140px; resize:vertical; line-height:1.7; }
+.j-textarea:focus { border-color:var(--gold); }
+
+.j-mood-row { display:flex; flex-wrap:wrap; gap:5px; }
+.mood-btn { padding:5px 12px; border-radius:100px; border:1.5px solid var(--border); background:var(--paper); font-size:12px; color:var(--ink-mid); cursor:pointer; font-family:Nunito,sans-serif; transition:all .12s; }
+.mood-btn.sel { background:var(--navy); border-color:var(--navy); color:white; }
+
+.j-suds-row { display:flex; gap:4px; }
+.j-suds-btn { flex:1; padding:9px 2px; border-radius:8px; border:1.5px solid var(--border); background:var(--paper); font-family:Nunito,sans-serif; font-size:12.5px; font-weight:700; color:var(--ink-soft); cursor:pointer; text-align:center; transition:all .12s; }
+.j-suds-btn:hover { border-color:var(--gold); }
+.j-suds-btn.sel { background:var(--navy); border-color:var(--navy); color:white; }
+
+.j-add-btn { width:100%; background:var(--gold); color:white; border:none; border-radius:100px; padding:13px; font-family:Nunito,sans-serif; font-size:15px; font-weight:700; cursor:pointer; margin-top:8px; }
+.j-add-btn:hover { opacity:.88; }
+
+.j-list-toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:10px; }
+.j-list-heading { font-family:"Playfair Display",serif; font-size:24px; color:white; }
+.j-filter-row { display:flex; gap:6px; flex-wrap:wrap; }
+.j-filter-btn { padding:6px 14px; border-radius:100px; border:1.5px solid rgba(255,255,255,0.15); background:transparent; font-family:Nunito,sans-serif; font-size:12px; font-weight:700; color:rgba(255,255,255,0.45); cursor:pointer; }
+.j-filter-btn.active { background:var(--gold); border-color:var(--gold); color:white; }
+
+.j-card { background:white; border-radius:14px; margin-bottom:14px; padding:18px 20px; }
+.j-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.j-card-meta { font-size:11.5px; color:var(--ink-ghost); text-transform:uppercase; letter-spacing:.04em; margin-bottom:5px; }
+.j-card-title { font-family:"Playfair Display",serif; font-size:20px; color:var(--navy); line-height:1.3; }
+.j-card-suds { background:#c0702018; color:#c07020; border-radius:12px; padding:6px 12px; font-size:12px; font-weight:700; flex-shrink:0; }
+.j-card-mood { display:inline-block; background:var(--gold-pale); color:var(--gold); border-radius:100px; padding:3px 10px; font-size:11px; font-weight:700; margin-left:8px; }
+.j-card-text { font-size:14.5px; color:var(--ink-mid); line-height:1.78; margin-bottom:12px; white-space:pre-wrap; }
+.j-card-actions { display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid var(--border); }
+.j-tap-btn { background:var(--gold); color:white; border:none; border-radius:100px; padding:9px 18px; font-family:Nunito,sans-serif; font-size:13px; font-weight:700; cursor:pointer; }
+.j-tap-btn:hover { opacity:.88; }
+.j-delete-link { font-size:12px; color:var(--ink-ghost); cursor:pointer; background:none; border:none; font-family:Nunito,sans-serif; margin-left:auto; }
+.j-delete-link:hover { color:var(--danger); }
+.j-edit-link { font-size:12px; color:var(--gold); cursor:pointer; background:none; border:none; font-family:Nunito,sans-serif; font-weight:700; }
+.j-edit-link:hover { opacity:.7; }
+
+.j-empty { background:rgba(255,255,255,0.04); border:1.5px dashed rgba(255,255,255,0.1); border-radius:14px; padding:40px 24px; text-align:center; }
+.j-empty-title { font-family:"Playfair Display",serif; font-size:18px; color:rgba(255,255,255,0.5); margin-bottom:8px; }
+.j-empty-sub { font-size:13.5px; color:rgba(255,255,255,0.28); line-height:1.7; }
+
+/* ─── Profile switcher pill + PIN modal ────────────────────────── */
+.j-profile-bar { max-width:980px; margin:0 auto; padding:0 24px 4px; display:flex; align-items:center; gap:10px; }
+.j-profile-label { font-size:11.5px; color:rgba(255,255,255,0.45); font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
+.j-profile-pill { padding:6px 16px; border-radius:100px; border:1.5px solid rgba(255,255,255,0.15); background:transparent; font-family:Nunito,sans-serif; font-size:12.5px; font-weight:700; color:rgba(255,255,255,0.45); cursor:pointer; transition:all .12s; }
+.j-profile-pill:hover:not(.active) { color:rgba(255,255,255,0.7); border-color:rgba(255,255,255,0.3); }
+.j-profile-pill.active { background:var(--gold); border-color:var(--gold); color:white; cursor:default; }
+
+.j-pin-overlay { position:fixed; inset:0; background:rgba(10,20,40,0.7); display:flex; align-items:center; justify-content:center; z-index:9998; padding:20px; }
+.j-pin-overlay.hidden { display:none; }
+.j-pin-modal { background:white; border-radius:18px; padding:28px 26px; max-width:340px; width:100%; box-shadow:0 24px 64px rgba(0,0,0,0.4); text-align:center; }
+.j-pin-modal-icon { width:48px; height:48px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; color:white; font-size:22px; }
+.j-pin-modal-title { font-family:'Playfair Display',serif; font-size:20px; color:var(--navy); margin-bottom:6px; }
+.j-pin-modal-sub { font-size:13.5px; color:var(--ink-soft); line-height:1.6; margin-bottom:18px; }
+.j-pin-modal-input { width:100%; padding:13px; border:1.5px solid var(--border); border-radius:10px; font-size:20px; text-align:center; letter-spacing:8px; font-family:Nunito,sans-serif; outline:none; box-sizing:border-box; }
+.j-pin-modal-input:focus { border-color:var(--gold); }
+.j-pin-modal-err { font-size:13px; color:var(--danger); min-height:18px; margin:8px 0; }
+.j-pin-modal-actions { display:flex; gap:8px; margin-top:6px; }
+.j-pin-modal-btn { flex:1; padding:11px; border-radius:100px; font-family:Nunito,sans-serif; font-size:13.5px; font-weight:700; cursor:pointer; border:none; }
+.j-pin-modal-btn-primary { background:var(--gold); color:white; }
+.j-pin-modal-btn-cancel { background:transparent; color:var(--ink-soft); border:1.5px solid var(--border); }
+.j-pin-modal-btn:disabled { opacity:.5; cursor:not-allowed; }
+
+@media(max-width:760px) {
+  .j-grid { grid-template-columns:1fr; }
+  .j-write-panel { position:static; }
+  .j-stats-bar { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body data-page="journal">
+<header class="site-banner">
+  <div class="site-banner-brand">
+    <a href="index.html" class="site-banner-name">Root &amp; Bloom</a>
+    <div class="site-banner-sub">The Journal Tapping Method &middot; Write It &middot; Tap It &middot; Release It</div>
+  </div>
+  <div class="site-banner-tagline">Tapping for eating disorder recovery &middot; young people &amp; parents</div>
+  <div class="site-banner-actions">
+    <a href="nova.html" class="site-banner-btn">&#10022; Start session</a>
+    <a href="subscribe.html" class="site-banner-btn-gold">Subscribe &mdash; &pound;12.99/mo</a>
+  </div>
+</header>
+<div class="page-layout">
+<nav class="site-nav" id="site-nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-box">
+      <span class="nav-logo-mark">R&amp;B</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link" data-page="home">Home</a>
+    <a href="about.html" class="nav-link" data-page="about">About</a>
+    <a href="how-it-works.html" class="nav-link" data-page="how">The Journal Tapping Method</a>
+    <a href="using-nova.html" class="nav-link" data-page="using-nova">Using Nova</a>
+    <a href="peace.html" class="nav-link" data-page="peace">Personal Peace Procedure</a>
+    <a href="journal.html" class="nav-link" data-page="journal">My Journal</a>
+    <a href="blog.html" class="nav-link" data-page="blog">Blog</a>
+    <a href="faq.html" class="nav-link" data-page="faq">FAQ</a>
+    <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+    <a href="community.html" class="nav-link" data-page="community">Community</a>
+    <a href="resources.html" class="nav-link" data-page="resources">Resources</a>
+    <a href="/nova.html" class="nav-link" id="nav-login-link" data-page="nova">Log in</a>
+    <a href="settings.html" class="nav-link" id="nav-settings-link" style="display:none;" data-page="settings">⚙ Settings</a>
+  </div>
+  <div class="nav-cta-wrap">
+    <a href="nova.html" class="nav-session">✦ Start session</a>
+    <a href="subscribe.html" class="nav-cta">Subscribe — £12.99/mo</a>
+  </div>
+  <button class="nav-menu-btn" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="how-it-works.html">The Journal Tapping Method</a>
+  <a href="using-nova.html">Using Nova</a>
+  <a href="nova.html">Start session</a>
+  <a href="login.html">Login</a>
+  <a href="peace.html">Personal Peace Procedure</a>
+  <a href="journal.html">My Journal</a>
+  <a href="blog.html">Blog</a>
+  <a href="community.html">Community</a>
+  <a href="resources.html">Resources</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contact.html">Contact</a>
+  <a href="settings.html" id="mobile-settings-link" style="display:none;">⚙ Settings</a>
+  <a href="subscribe.html" class="mobile-cta">Subscribe &mdash; &pound;12.99/month</a>
+</div>
+<div class="page-content">
+
+<div class="journal-page">
+
+  <div class="j-header">
+    <div class="j-header-inner">
+      <div class="j-eyebrow">My Journal</div>
+      <h1 class="j-title">Write it. Save it. Tap it when you're ready.</h1>
+      <p class="j-sub">Capture what is happening right now — the feelings, the thoughts, the body sensations. Save it here and tap through it with Nova whenever you're ready.</p>
+    </div>
+  </div>
+
+  <div class="j-profile-bar" id="j-profile-bar" style="display:none;">
+    <span class="j-profile-label">Profile:</span>
+    <button class="j-profile-pill active" data-profile="adult" onclick="switchProfile('adult')">Parent</button>
+    <button class="j-profile-pill" data-profile="child" onclick="switchProfile('child')">Young person</button>
+  </div>
+
+  <div class="j-stats-bar">
+    <div class="j-stat"><div class="j-stat-num" id="js-total">0</div><div class="j-stat-lbl">Total entries</div></div>
+    <div class="j-stat"><div class="j-stat-num" id="js-week" style="color:var(--gold);">0</div><div class="j-stat-lbl">This week</div></div>
+    <div class="j-stat"><div class="j-stat-num" id="js-tapped" style="color:var(--sage);">0</div><div class="j-stat-lbl">Tapped through</div></div>
+    <div class="j-stat"><div class="j-stat-num" id="js-streak" style="color:var(--gold);">0</div><div class="j-stat-lbl">Day streak</div></div>
+  </div>
+
+  <div class="j-demo-banner">
+    <div class="j-demo-msg" id="demo-banner" style="display:none;">
+      <strong style="color:var(--gold);">Preview mode</strong> — these are example entries.
+      <a href="nova.html" style="color:var(--gold);font-weight:700;">Log in</a> or
+      <a href="subscribe.html" style="color:var(--gold);font-weight:700;">subscribe</a> to start your own private journal.
+    </div>
+  </div>
+
+  <div class="j-grid">
+
+    <div class="j-write-panel">
+      <div class="j-write-head">
+        <div class="j-write-head-title">New entry</div>
+        <div class="j-write-head-sub">Don't filter. Don't soften. Write exactly what is true for you right now.</div>
+      </div>
+      <div class="j-write-body">
+
+        <div class="j-field">
+          <label class="j-field-label" for="new-j-title">Title <span class="j-field-note">a few words</span></label>
+          <input class="j-input" id="new-j-title" type="text" placeholder="e.g. Dinner felt impossible tonight" maxlength="120"/>
+        </div>
+
+        <div class="j-field">
+          <label class="j-field-label">Mood / feeling <span class="j-field-note">tap one</span></label>
+          <div class="j-mood-row" id="mood-row">
+            <button class="mood-btn" onclick="pickMood(this,'angry')">Angry</button>
+            <button class="mood-btn" onclick="pickMood(this,'anxious')">Anxious</button>
+            <button class="mood-btn" onclick="pickMood(this,'sad')">Sad</button>
+            <button class="mood-btn" onclick="pickMood(this,'overwhelmed')">Overwhelmed</button>
+            <button class="mood-btn" onclick="pickMood(this,'frustrated')">Frustrated</button>
+            <button class="mood-btn" onclick="pickMood(this,'ashamed')">Ashamed</button>
+            <button class="mood-btn" onclick="pickMood(this,'disgusted')">Disgusted</button>
+            <button class="mood-btn" onclick="pickMood(this,'lonely')">Lonely</button>
+            <button class="mood-btn" onclick="pickMood(this,'scared')">Scared</button>
+            <button class="mood-btn" onclick="pickMood(this,'numb')">Numb</button>
+            <button class="mood-btn" onclick="pickMood(this,'embarrassed')">Embarrassed</button>
+            <button class="mood-btn" onclick="pickMood(this,'guilty')">Guilty</button>
+          </div>
+        </div>
+
+        <div class="j-field">
+          <label class="j-field-label" for="new-j-text">Journal dump <span class="j-field-note">all of it</span></label>
+          <textarea class="j-textarea" id="new-j-text" placeholder="Write whatever is here. What happened? What did you feel? Where in your body? What is the eating disorder telling you? Whose words can you hear? Don't soften it."></textarea>
+        </div>
+
+        <div class="j-field">
+          <label class="j-field-label">Starting SUDS <span class="j-field-note">how strong is it right now?</span></label>
+          <div class="j-suds-row">
+            <button class="j-suds-btn" onclick="pickSuds(this,0)">0</button>
+            <button class="j-suds-btn" onclick="pickSuds(this,1)">1</button>
+            <button class="j-suds-btn" onclick="pickSuds(this,2)">2</button>
+            <button class="j-suds-btn" onclick="pickSuds(this,3)">3</button>
+            <button class="j-suds-btn" onclick="pickSuds(this,4)">4</button>
+            <button class="j-suds-btn sel" onclick="pickSuds(this,5)">5</button>
+            <button class="j-suds-btn" onclick="pickSuds(this,6)">6</button>
+            <button class="j-suds-btn" onclick="pickSuds(this,7)">7</button>
+            <button class="j-suds-btn" onclick="pickSuds(this,8)">8</button>
+            <button class="j-suds-btn" onclick="pickSuds(this,9)">9</button>
+            <button class="j-suds-btn" onclick="pickSuds(this,10)">10</button>
+          </div>
+        </div>
+
+        <button class="j-add-btn" onclick="doSave()">Save entry +</button>
+
+      </div>
+    </div>
+
+    <div>
+      <div class="j-list-toolbar">
+        <div class="j-list-heading">Your entries</div>
+        <div class="j-filter-row">
+          <button class="j-filter-btn active" onclick="setFilter('all',this)">All</button>
+          <button class="j-filter-btn" onclick="setFilter('untapped',this)">Not yet tapped</button>
+          <button class="j-filter-btn" onclick="setFilter('tapped',this)">Tapped through</button>
+        </div>
+      </div>
+      <div id="entry-list"></div>
+    </div>
+
+  </div>
+
+  <div class="j-pin-overlay hidden" id="j-pin-overlay">
+    <div class="j-pin-modal">
+      <div class="j-pin-modal-icon">🔒</div>
+      <div class="j-pin-modal-title" id="j-pin-modal-title">Switch profile</div>
+      <div class="j-pin-modal-sub" id="j-pin-modal-sub">Enter the PIN to switch profiles.</div>
+      <input class="j-pin-modal-input" id="j-pin-modal-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off"/>
+      <div class="j-pin-modal-err" id="j-pin-modal-err"></div>
+      <div class="j-pin-modal-actions">
+        <button class="j-pin-modal-btn j-pin-modal-btn-cancel" onclick="closePinModal()">Cancel</button>
+        <button class="j-pin-modal-btn j-pin-modal-btn-primary" id="j-pin-modal-go" onclick="submitPin()">Switch</button>
+      </div>
+      <a href="settings.html" style="display:block;margin-top:14px;font-size:12.5px;color:var(--gold);text-decoration:none;font-weight:700;">Forgot your PIN? &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-crisis">
+      Root &amp; Bloom is a self-help journal tapping guide. It is not therapy and does not replace medical or professional eating disorder support.
+      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.6);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.6);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.6);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.6);">Emergency 999</strong>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Root &amp; Bloom</div>
+        <div class="footer-slogan">Write It. Tap It. Release It.</div>
+        <div class="footer-desc">Journal tapping for eating disorder recovery, for young people and the parents beside them. Nova builds every tapping script from your own words.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <div class="footer-links">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="about.html" class="footer-link">About Michelle &amp; Nova</a>
+          <a href="how-it-works.html" class="footer-link">The Journal Tapping Method</a>
+          <a href="blog.html" class="footer-link">Blog &amp; Resources</a>
+          <a href="faq.html" class="footer-link">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Membership</div>
+        <div class="footer-links">
+          <a href="subscribe.html" class="footer-link">Subscribe &mdash; &pound;12.99/mo</a>
+          <a href="subscribe.html#features" class="footer-link">What&apos;s included</a>
+          <a href="faq.html#billing" class="footer-link">Billing &amp; cancellation</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="contact.html" class="footer-link">Contact us</a>
+          <a href="faq.html" class="footer-link">Help &amp; FAQ</a>
+          <a href="privacy.html" class="footer-link">Privacy policy</a>
+          <a href="terms.html" class="footer-link">Terms of use</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 The Journal Tapping Method &middot; <a href="https://rootandbloom.thejournaltappingmethod.co.uk" style="color:rgba(255,255,255,0.25);text-decoration:none;">thejournaltappingmethod.com</a></div>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleMenu(){
+  var m=document.getElementById('mobile-menu');
+  m.style.display=m.style.display==='block'?'none':'block';
+}
+var page=document.body.dataset.page;
+document.querySelectorAll('.nav-link').forEach(function(l){
+  if(l.dataset.page===page)l.classList.add('active');
+});
+// Show Settings link in nav if logged in
+if (localStorage.getItem('rb_token')) {
+  var _navS = document.getElementById('nav-settings-link');
+  if (_navS) _navS.style.display = 'block';
+  var _navL = document.getElementById('nav-login-link');
+  if (_navL) _navL.style.display = 'none';
+  var _mobS = document.getElementById('mobile-settings-link');
+  if (_mobS) _mobS.style.display = 'block';
+}
+// Show Settings link in sidebar if logged in
+if (localStorage.getItem('rb_token')) {
+  var s = document.getElementById('nav-settings-link');
+  if (s) s.style.display = 'block';
+}
+</script>
+<script>
+var TOKEN = localStorage.getItem('rb_token');
+var ENTRIES = [];
+var FILTER = 'all';
+var SUDS = 5;
+var MOOD = '';
+var IS_DEMO = !TOKEN;
+var ACTIVE_PROFILE = 'adult';
+// Always default to Adult on every visit, then persist switches in this session
+localStorage.setItem('rb_active_profile', 'adult');
+
+if (!IS_DEMO) {
+  document.getElementById('j-profile-bar').style.display = 'flex';
+}
+
+if (IS_DEMO) {
+  document.getElementById('demo-banner').style.display = 'block';
+  loadDemo();
+} else {
+  loadFromServer();
+}
+
+window.addEventListener('storage', function(e) {
+  if (e.key === 'rb_active_profile' && !IS_DEMO) loadFromServer();
+});
+
+function loadDemo() {
+  var now = new Date();
+  ENTRIES = [
+    {
+      id:'d1',
+      title:'Dinner felt impossible tonight',
+      entry_text:'Everyone was watching my plate. My throat went tight and I felt sick before I even started. The voice kept saying I don\'t deserve it.',
+      mood:'scared',
+      initial_suds:8,
+      tapped:false,
+      created_at:new Date(now - 2*86400000).toISOString()
+    },
+    {
+      id:'d2',
+      title:'What she said at the sleepover',
+      entry_text:'I was 12. Her mum said I\'d be so pretty if I lost a bit. I laughed but I went home and stared in the mirror for ages. I still hear it.',
+      mood:'ashamed',
+      initial_suds:7,
+      tapped:true,
+      tapped_at:new Date(now - 5*86400000).toISOString(),
+      created_at:new Date(now - 7*86400000).toISOString()
+    },
+    {
+      id:'d3',
+      title:'Scrolling before bed',
+      entry_text:'Twenty minutes on my phone and every girl looked perfect. I felt huge and disgusting. I hate that a screen can do that to me.',
+      mood:'disgusted',
+      initial_suds:6,
+      tapped:false,
+      created_at:new Date(now - 1*86400000).toISOString()
+    }
+  ];
+  renderAll();
+}
+
+function loadFromServer() {
+  document.getElementById('entry-list').innerHTML = '<p style="color:rgba(255,255,255,0.3);padding:20px 0;">Loading...</p>';
+  fetch('/.netlify/functions/journal', {
+    headers: { 'Authorization': 'Bearer ' + TOKEN, 'X-Profile': ACTIVE_PROFILE }
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    ENTRIES = Array.isArray(data) ? data : [];
+    renderAll();
+  })
+  .catch(function() {
+    document.getElementById('entry-list').innerHTML = '<p style="color:rgba(255,255,255,0.4);padding:20px 0;">Could not load. Please refresh.</p>';
+  });
+}
+
+function doSave() {
+  if (IS_DEMO) {
+    alert('Log in or subscribe to save your journal entries.');
+    return;
+  }
+  var title = document.getElementById('new-j-title').value.trim();
+  var text = document.getElementById('new-j-text').value.trim();
+  if (!title || !text) {
+    alert('Please add a title and your journal entry.');
+    return;
+  }
+  fetch('/.netlify/functions/journal', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json', 'X-Profile': ACTIVE_PROFILE },
+    body: JSON.stringify({ title: title, entry_text: text, mood: MOOD, initial_suds: SUDS })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(item) {
+    ENTRIES.unshift(item);
+    renderAll();
+    document.getElementById('new-j-title').value = '';
+    document.getElementById('new-j-text').value = '';
+    SUDS = 5;
+    MOOD = '';
+    document.querySelectorAll('.j-suds-btn').forEach(function(b) {
+      b.classList.toggle('sel', b.textContent === '5');
+    });
+    document.querySelectorAll('.mood-btn').forEach(function(b) { b.classList.remove('sel'); });
+  })
+  .catch(function() { alert('Something went wrong. Please try again.'); });
+}
+
+function doTap(id) {
+  if (IS_DEMO) { alert('Log in to tap through this entry with Nova.'); return; }
+  var e = ENTRIES.find(function(x) { return x.id === id; });
+  if (!e) return;
+  sessionStorage.setItem('journal_prefill', e.entry_text);
+  sessionStorage.setItem('journal_entry_id', id);
+  // Pass the already-unlocked profile so Nova can go straight into the right
+  // session without asking for the track or the PIN again.
+  sessionStorage.setItem('journal_profile', ACTIVE_PROFILE);
+  window.location.href = 'nova.html?from=journal&profile=' + ACTIVE_PROFILE;
+}
+
+function doDelete(id) {
+  if (IS_DEMO) { alert('Log in to manage your entries.'); return; }
+  if (!confirm('Delete this entry permanently?')) return;
+  fetch('/.netlify/functions/journal', {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json', 'X-Profile': ACTIVE_PROFILE },
+    body: JSON.stringify({ id: id })
+  })
+  .then(function() {
+    ENTRIES = ENTRIES.filter(function(e) { return e.id !== id; });
+    renderAll();
+  });
+}
+
+function renderAll() {
+  updateStats();
+  renderList();
+}
+
+function renderList() {
+  var list = ENTRIES;
+  if (FILTER === 'untapped') list = list.filter(function(e) { return !e.tapped; });
+  if (FILTER === 'tapped') list = list.filter(function(e) { return e.tapped; });
+
+  var container = document.getElementById('entry-list');
+  if (list.length === 0) {
+    container.innerHTML = '<div class="j-empty"><div class="j-empty-title">Nothing here yet</div><div class="j-empty-sub">Save your first entry on the left to begin.</div></div>';
+    return;
+  }
+
+  var html = '';
+  list.forEach(function(e) {
+    var d = new Date(e.created_at);
+    var dStr = d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    var tStr = d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    html += '<div class="j-card" id="jcard-' + e.id + '">';
+    html += '<div class="j-card-head">';
+    html += '<div>';
+    html += '<div class="j-card-meta">' + dStr + ' · ' + tStr + (e.mood ? '<span class="j-card-mood">' + e.mood + '</span>' : '') + '</div>';
+    html += '<div class="j-card-title">' + e.title + '</div>';
+    html += '</div>';
+    html += '<div class="j-card-suds">SUDS ' + (e.initial_suds || 0) + '</div>';
+    html += '</div>';
+    html += '<div class="j-card-text">' + (e.entry_text || '').replace(/</g,'&lt;') + '</div>';
+    html += '<div class="j-card-actions">';
+    if (e.tapped) {
+      html += '<span class="complete-pill" style="background:var(--sage-pale);color:var(--sage);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:700;">Tapped ✓</span>';
+      html += '<button class="j-tap-btn" style="background:var(--sage);" onclick="doTap(\'' + e.id + '\')">Tap again →</button>';
+    } else {
+      html += '<button class="j-tap-btn" onclick="doTap(\'' + e.id + '\')">Tap with Nova →</button>';
+    }
+    html += '<button class="j-edit-link" onclick="editEntry(\'' + e.id + '\')">Edit</button>';
+    html += '<button class="j-delete-link" onclick="doDelete(\'' + e.id + '\')">Delete</button>';
+    html += '</div>';
+    html += '</div>';
+  });
+  container.innerHTML = html;
+}
+
+function updateStats() {
+  document.getElementById('js-total').textContent = ENTRIES.length;
+  var weekAgo = Date.now() - 7*86400000;
+  var wk = ENTRIES.filter(function(e) { return new Date(e.created_at).getTime() > weekAgo; }).length;
+  document.getElementById('js-week').textContent = wk;
+  document.getElementById('js-tapped').textContent = ENTRIES.filter(function(e) { return e.tapped; }).length;
+  // streak: consecutive days with entries
+  var days = {};
+  ENTRIES.forEach(function(e) {
+    var d = new Date(e.created_at);
+    days[d.toDateString()] = true;
+  });
+  var streak = 0;
+  for (var i=0; i<365; i++) {
+    var d = new Date(); d.setDate(d.getDate()-i);
+    if (days[d.toDateString()]) streak++;
+    else if (i>0) break;
+  }
+  document.getElementById('js-streak').textContent = streak;
+}
+
+function pickSuds(btn,val) {
+  SUDS = val;
+  document.querySelectorAll('.j-suds-btn').forEach(function(b) { b.classList.remove('sel'); });
+  btn.classList.add('sel');
+}
+
+function pickMood(btn,val) {
+  if (MOOD === val) {
+    MOOD = '';
+    btn.classList.remove('sel');
+    return;
+  }
+  MOOD = val;
+  document.querySelectorAll('.mood-btn').forEach(function(b) { b.classList.remove('sel'); });
+  btn.classList.add('sel');
+}
+
+function setFilter(f,btn) {
+  FILTER = f;
+  document.querySelectorAll('.j-filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderList();
+}
+
+// ─── Inline edit ───────────────────────────────────────────────
+var EDIT_MOOD = '';
+var EDIT_SUDS = 0;
+var MOODS = ['angry','anxious','sad','overwhelmed','frustrated','ashamed','disgusted','lonely','scared','numb','embarrassed','guilty'];
+
+function entrySuds(e) {
+  if (e.suds_before !== undefined && e.suds_before !== null) return e.suds_before;
+  if (e.initial_suds !== undefined && e.initial_suds !== null) return e.initial_suds;
+  return 0;
+}
+
+function editEntry(id) {
+  var e = ENTRIES.find(function(x) { return x.id === id; });
+  if (!e) return;
+  var card = document.getElementById('jcard-' + id);
+  if (!card) return;
+  EDIT_MOOD = e.mood || '';
+  EDIT_SUDS = entrySuds(e);
+  var moodBtns = MOODS.map(function(m) {
+    var sel = (e.mood === m) ? ' sel' : '';
+    return '<button class="mood-btn' + sel + '" onclick="pickEditMood(this,\'' + m + '\')">' + m.charAt(0).toUpperCase() + m.slice(1) + '</button>';
+  }).join('');
+  var sudsBtns = '';
+  for (var i = 0; i <= 10; i++) {
+    var ssel = (EDIT_SUDS === i) ? ' sel' : '';
+    sudsBtns += '<button class="j-suds-btn' + ssel + '" onclick="pickEditSuds(this,' + i + ')">' + i + '</button>';
+  }
+  var safeTitle = (e.title || '').replace(/"/g, '&quot;');
+  var safeText = (e.entry_text || '').replace(/</g, '&lt;');
+  card.innerHTML =
+    '<div class="j-field"><label class="j-field-label">Title</label>' +
+    '<input class="j-input" id="edit-title-' + id + '" type="text" value="' + safeTitle + '" maxlength="120"/></div>' +
+    '<div class="j-field"><label class="j-field-label">Mood</label><div class="j-mood-row">' + moodBtns + '</div></div>' +
+    '<div class="j-field"><label class="j-field-label">Entry</label>' +
+    '<textarea class="j-textarea" id="edit-text-' + id + '">' + safeText + '</textarea></div>' +
+    '<div class="j-field"><label class="j-field-label">SUDS</label><div class="j-suds-row">' + sudsBtns + '</div></div>' +
+    '<div class="j-card-actions">' +
+    '<button class="j-tap-btn" onclick="saveEdit(\'' + id + '\')">Save changes</button>' +
+    '<button class="j-delete-link" onclick="renderAll()">Cancel</button>' +
+    '</div>';
+}
+
+function pickEditMood(btn, val) {
+  if (EDIT_MOOD === val) { EDIT_MOOD = ''; btn.classList.remove('sel'); return; }
+  EDIT_MOOD = val;
+  btn.parentNode.querySelectorAll('.mood-btn').forEach(function(b){ b.classList.remove('sel'); });
+  btn.classList.add('sel');
+}
+
+function pickEditSuds(btn, val) {
+  EDIT_SUDS = val;
+  btn.parentNode.querySelectorAll('.j-suds-btn').forEach(function(b){ b.classList.remove('sel'); });
+  btn.classList.add('sel');
+}
+
+function saveEdit(id) {
+  var title = document.getElementById('edit-title-' + id).value.trim();
+  var text = document.getElementById('edit-text-' + id).value.trim();
+  if (!title || !text) { alert('Please keep a title and an entry.'); return; }
+  fetch('/.netlify/functions/journal', {
+    method: 'PUT',
+    headers: { 'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json', 'X-Profile': ACTIVE_PROFILE },
+    body: JSON.stringify({ id: id, title: title, entry_text: text, mood: EDIT_MOOD, suds_before: EDIT_SUDS })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function() {
+    var idx = ENTRIES.findIndex(function(x) { return x.id === id; });
+    if (idx !== -1) {
+      ENTRIES[idx].title = title;
+      ENTRIES[idx].entry_text = text;
+      ENTRIES[idx].mood = EDIT_MOOD;
+      ENTRIES[idx].suds_before = EDIT_SUDS;
+      ENTRIES[idx].initial_suds = EDIT_SUDS;
+    }
+    renderAll();
+  })
+  .catch(function() { alert('Could not save changes. Please try again.'); });
+}
+
+// ─── Profile switcher ──────────────────────────────────────────
+var _pendingProfile = null;
+
+function switchProfile(target) {
+  if (IS_DEMO) return;
+  if (target === ACTIVE_PROFILE) return;  // already on this profile
+  _pendingProfile = target;
+  var modal = document.getElementById('j-pin-overlay');
+  var title = document.getElementById('j-pin-modal-title');
+  var sub   = document.getElementById('j-pin-modal-sub');
+  var input = document.getElementById('j-pin-modal-input');
+  var err   = document.getElementById('j-pin-modal-err');
+  title.textContent = target === 'child' ? 'Switch to Young person profile' : 'Switch to Parent profile';
+  sub.textContent   = target === 'child'
+    ? 'Enter the Young person PIN to view the young person entries.'
+    : 'Enter the Parent PIN to return to your own entries.';
+  input.value = '';
+  err.textContent = '';
+  modal.classList.remove('hidden');
+  setTimeout(function(){ input.focus(); }, 50);
+}
+
+function closePinModal() {
+  document.getElementById('j-pin-overlay').classList.add('hidden');
+  _pendingProfile = null;
+}
+
+function submitPin() {
+  var input = document.getElementById('j-pin-modal-input');
+  var err   = document.getElementById('j-pin-modal-err');
+  var btn   = document.getElementById('j-pin-modal-go');
+  var pin   = (input.value || '').trim();
+  if (!/^\d{4}$/.test(pin)) {
+    err.textContent = 'PIN must be 4 digits.';
+    return;
+  }
+  err.textContent = '';
+  btn.disabled = true; btn.textContent = 'Checking…';
+  fetch('/.netlify/functions/profile-pin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TOKEN },
+    body: JSON.stringify({ profile: _pendingProfile, action: 'check', pin: pin })
+  })
+  .then(function(r) { return r.json().then(function(d){ return { ok: r.ok, data: d }; }); })
+  .then(function(res) {
+    btn.disabled = false; btn.textContent = 'Switch';
+    if (res.ok && res.data && res.data.ok) {
+      // PIN matched — switch profile, update pills, reload entries
+      ACTIVE_PROFILE = _pendingProfile;
+      localStorage.setItem('rb_active_profile', ACTIVE_PROFILE);
+      document.querySelectorAll('.j-profile-pill').forEach(function(p){
+        p.classList.toggle('active', p.dataset.profile === ACTIVE_PROFILE);
+      });
+      closePinModal();
+      loadFromServer();
+    } else {
+      err.textContent = 'That PIN doesn\'t match. Try again.';
+      input.value = ''; input.focus();
+    }
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Switch';
+    err.textContent = 'Network error. Try again.';
+  });
+}
+
+// Submit on Enter
+document.getElementById('j-pin-modal-input').addEventListener('keydown', function(e){
+  if (e.key === 'Enter') submitPin();
+});
+// Click outside modal to cancel
+document.getElementById('j-pin-overlay').addEventListener('click', function(e){
+  if (e.target.id === 'j-pin-overlay') closePinModal();
+});
+</script>
+</div><!-- end page-content -->
+</div><!-- end page-layout -->
+</body>
+</html>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /setup.html
+Disallow: /.netlify/
+
+Sitemap: https://www.thejournaltappingmethod.com/sitemap.xml

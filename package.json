@@ -1,0 +1,10 @@
+{
+  "name": "journal-tapping-method",
+  "version": "1.0.0",
+  "description": "The Journal Tapping Method — thejournaltappingmethod.com",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "nodemailer": "^6.9.8",
+    "stripe": "^14.0.0"
+  }
+}

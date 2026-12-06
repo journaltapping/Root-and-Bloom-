@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-page="settings">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Manage your account, set your Parent and Young person PINs, and view support resources for The Journal Tapping Method."/>
+<meta name="robots" content="noindex"/>
+<title>Settings — The Journal Tapping Method</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+body { background:var(--navy-deep); }
+.set-wrap { max-width:620px; margin:0 auto; padding:40px 18px 64px; }
+.set-title { font-family:'Playfair Display',serif; font-size:clamp(28px,4vw,40px); color:white; margin-bottom:6px; }
+.set-sub { font-size:14.5px; color:rgba(255,255,255,0.45); margin-bottom:28px; line-height:1.6; }
+.set-section-label { font-size:11.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin:26px 0 10px; }
+.set-card { background:white; border-radius:16px; overflow:hidden; margin-bottom:8px; }
+.set-row { padding:18px 20px; border-bottom:1px solid var(--border); }
+.set-row:last-child { border-bottom:none; }
+.set-row-flex { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.set-label-sm { font-size:11px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:5px; }
+.set-value { font-size:15px; color:var(--navy); font-weight:600; word-break:break-word; }
+.set-pin-title { font-family:'Playfair Display',serif; font-size:19px; color:var(--navy); display:flex; align-items:center; gap:9px; }
+.set-pin-desc { font-size:13px; color:var(--ink-soft); line-height:1.5; margin:6px 0 12px; }
+.set-pill { font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:100px; flex-shrink:0; }
+.set-pill-set { background:var(--sage-pale); color:var(--sage); }
+.set-pill-unset { background:var(--border); color:var(--ink-soft); }
+.set-btn { border:none; border-radius:100px; padding:10px 20px; font-family:Nunito,sans-serif; font-size:13.5px; font-weight:700; cursor:pointer; }
+.set-btn-gold { background:var(--gold); color:white; }
+.set-btn-gold:hover { opacity:.88; }
+.set-btn-outline { background:transparent; border:1.5px solid var(--border); color:var(--ink-soft); }
+.set-btn-logout { background:transparent; border:1.5px solid rgba(185,64,64,0.4); color:var(--danger); border-radius:100px; padding:9px 18px; font-family:Nunito,sans-serif; font-size:13.5px; font-weight:700; cursor:pointer; }
+.set-link-row { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border); text-decoration:none; color:var(--navy); font-size:15px; font-weight:600; }
+.set-link-row:last-child { border-bottom:none; }
+.set-link-row:hover { background:var(--paper); }
+.set-arrow { color:var(--ink-ghost); font-size:18px; }
+.crisis-box { background:#fdf3f3; border:1px solid rgba(185,64,64,0.2); border-radius:16px; padding:20px; margin-bottom:8px; }
+.crisis-head { color:var(--danger); font-weight:700; font-size:15px; margin-bottom:14px; }
+.crisis-item { background:white; border-radius:12px; padding:13px 15px; margin-bottom:10px; }
+.crisis-item:last-child { margin-bottom:0; }
+.crisis-name { color:var(--danger); font-weight:700; font-size:15px; }
+.crisis-detail { color:#8a5a5a; font-size:13.5px; margin-top:2px; }
+.set-danger-btn { width:100%; background:transparent; border:1.5px solid rgba(185,64,64,0.4); color:var(--danger); border-radius:100px; padding:14px; font-family:Nunito,sans-serif; font-size:15px; font-weight:700; cursor:pointer; margin-top:16px; }
+.set-danger-note { font-size:12px; color:rgba(255,255,255,0.35); line-height:1.6; margin-top:10px; text-align:center; }
+.set-loggedout { background:white; border-radius:16px; padding:32px 24px; text-align:center; }
+.set-loggedout-title { font-family:'Playfair Display',serif; font-size:20px; color:var(--navy); margin-bottom:8px; }
+.set-loggedout-sub { font-size:14px; color:var(--ink-soft); line-height:1.6; margin-bottom:18px; }
+.set-field { padding:18px 20px; border-bottom:1px solid var(--border); }
+.set-field:last-child { border-bottom:none; }
+.set-field-label { display:block; font-size:11px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
+.set-input { width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; font-size:15px; font-family:Nunito,sans-serif; color:var(--navy); outline:none; box-sizing:border-box; }
+.set-input:focus { border-color:var(--gold); }
+.set-save-wrap { padding:16px 20px; }
+.set-save-note { font-size:13px; font-weight:700; color:var(--sage); margin-top:10px; }
+.set-about { background:white; border-radius:16px; padding:20px; margin-bottom:8px; }
+.set-about-name { font-family:'Playfair Display',serif; font-size:18px; color:var(--navy); margin-bottom:4px; }
+.set-about-meta { font-size:13px; color:var(--ink-soft); margin-bottom:12px; }
+.set-about-body { font-size:13.5px; color:var(--ink-soft); line-height:1.6; }
+/* PIN modal */
+.pin-overlay { position:fixed; inset:0; background:rgba(10,20,40,0.75); display:flex; align-items:center; justify-content:center; z-index:9998; padding:20px; }
+.pin-overlay.hidden { display:none; }
+.pin-modal { background:white; border-radius:18px; padding:28px 26px; max-width:340px; width:100%; box-shadow:0 24px 64px rgba(0,0,0,0.4); text-align:center; }
+.pin-modal-icon { width:48px; height:48px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; color:white; font-size:22px; }
+.pin-modal-title { font-family:'Playfair Display',serif; font-size:20px; color:var(--navy); margin-bottom:6px; }
+.pin-modal-sub { font-size:13.5px; color:var(--ink-soft); line-height:1.6; margin-bottom:18px; }
+.pin-modal-input { width:100%; padding:13px; border:1.5px solid var(--border); border-radius:10px; font-size:20px; text-align:center; letter-spacing:8px; font-family:Nunito,sans-serif; outline:none; box-sizing:border-box; }
+.pin-modal-input:focus { border-color:var(--gold); }
+.pin-modal-err { font-size:13px; color:var(--danger); min-height:18px; margin:8px 0; }
+.pin-modal-actions { display:flex; gap:8px; margin-top:6px; }
+.pin-modal-btn { flex:1; padding:11px; border-radius:100px; font-family:Nunito,sans-serif; font-size:13.5px; font-weight:700; cursor:pointer; border:none; }
+.pin-modal-btn-primary { background:var(--gold); color:white; }
+.pin-modal-btn-cancel { background:transparent; color:var(--ink-soft); border:1.5px solid var(--border); }
+.pin-modal-btn:disabled { opacity:.5; cursor:not-allowed; }
+</style>
+</head>
+<body data-page="settings">
+<header class="site-banner">
+  <div class="site-banner-brand">
+    <a href="index.html" class="site-banner-name">Root &amp; Bloom</a>
+    <div class="site-banner-sub">The Journal Tapping Method &middot; Write It &middot; Tap It &middot; Release It</div>
+  </div>
+  <div class="site-banner-tagline">Tapping for eating disorder recovery &middot; young people &amp; parents</div>
+  <div class="site-banner-actions">
+    <a href="nova.html" class="site-banner-btn">&#10022; Start session</a>
+    <a href="subscribe.html" class="site-banner-btn-gold">Subscribe &mdash; &pound;12.99/mo</a>
+  </div>
+</header>
+<div class="page-layout">
+<nav class="site-nav" id="site-nav">
+  <a href="index.html" class="nav-brand"><div class="nav-logo-box"><span class="nav-logo-mark">R&amp;B</span></div></a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link" data-page="home">Home</a>
+    <a href="about.html" class="nav-link" data-page="about">About</a>
+    <a href="how-it-works.html" class="nav-link" data-page="how">The Journal Tapping Method</a>
+    <a href="using-nova.html" class="nav-link" data-page="using-nova">Using Nova</a>
+    <a href="peace.html" class="nav-link" data-page="peace">Personal Peace Procedure</a>
+    <a href="journal.html" class="nav-link" data-page="journal">My Journal</a>
+    <a href="blog.html" class="nav-link" data-page="blog">Blog</a>
+    <a href="faq.html" class="nav-link" data-page="faq">FAQ</a>
+    <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+    <a href="community.html" class="nav-link" data-page="community">Community</a>
+    <a href="resources.html" class="nav-link" data-page="resources">Resources</a>
+    <a href="/nova.html" class="nav-link" data-page="nova">Log in</a>
+    <a href="settings.html" class="nav-link" id="nav-settings-link" style="display:none;" data-page="settings">&#9881; Settings</a>
+  </div>
+  <div class="nav-cta-wrap">
+    <a href="nova.html" class="nav-session">&#10022; Start session</a>
+    <a href="subscribe.html" class="nav-cta">Subscribe &mdash; &pound;12.99/mo</a>
+  </div>
+  <button class="nav-menu-btn" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="how-it-works.html">The Journal Tapping Method</a>
+  <a href="using-nova.html">Using Nova</a>
+  <a href="nova.html">Start session</a>
+  <a href="peace.html">Personal Peace Procedure</a>
+  <a href="journal.html">My Journal</a>
+  <a href="blog.html">Blog</a>
+  <a href="community.html">Community</a>
+  <a href="resources.html">Resources</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contact.html">Contact</a>
+  <a href="settings.html" id="mobile-settings-link" style="display:none;">&#9881; Settings</a>
+  <a href="subscribe.html" class="mobile-cta">Subscribe &mdash; &pound;12.99/month</a>
+</div>
+<div class="page-content">
+
+<div class="set-wrap">
+  <h1 class="set-title">Settings</h1>
+  <p class="set-sub">Manage your account, your PINs, and support resources.</p>
+
+  <!-- LOGGED OUT state -->
+  <div id="logged-out" style="display:none;">
+    <div class="set-loggedout">
+      <div class="set-loggedout-title">You're not logged in</div>
+      <div class="set-loggedout-sub">Log in to manage your account and PINs.</div>
+      <a href="nova.html" class="set-btn set-btn-gold" style="text-decoration:none;">Log in &rarr;</a>
+    </div>
+  </div>
+
+  <!-- LOGGED IN state -->
+  <div id="logged-in" style="display:none;">
+
+    <div class="set-section-label">Account</div>
+    <div class="set-card">
+      <div class="set-row set-row-flex">
+        <div>
+          <div class="set-label-sm">Logged in as</div>
+          <div class="set-value" id="acct-email">—</div>
+        </div>
+        <button class="set-btn-logout" onclick="doLogout()">Log out</button>
+      </div>
+    </div>
+
+    <div class="set-section-label">PIN Protection</div>
+    <div class="set-card">
+      <div class="set-row">
+        <div class="set-row-flex" style="margin-bottom:0;">
+          <div class="set-pin-title">&#128100; Parent PIN</div>
+          <span class="set-pill set-pill-unset" id="adult-pin-pill">Not set</span>
+        </div>
+        <div class="set-pin-desc">Protects your journal &amp; Personal Peace entries.</div>
+        <button class="set-btn set-btn-gold" id="adult-pin-btn" onclick="openPinModal('adult')">Set PIN</button>
+      </div>
+      <div class="set-row">
+        <div class="set-row-flex" style="margin-bottom:0;">
+          <div class="set-pin-title">&#129490; Young person PIN</div>
+          <span class="set-pill set-pill-unset" id="child-pin-pill">Not set</span>
+        </div>
+        <div class="set-pin-desc">Required when starting a child session.</div>
+        <button class="set-btn set-btn-gold" id="child-pin-btn" onclick="openPinModal('child')">Set PIN</button>
+      </div>
+    </div>
+
+    <div class="set-section-label">Personal</div>
+    <div class="set-card">
+      <div class="set-field">
+        <label class="set-field-label" for="your-name">Your name</label>
+        <input class="set-input" id="your-name" type="text" placeholder="e.g. Michelle" autocomplete="off"/>
+        <div class="set-pin-desc" style="margin:8px 0 0;">Nova uses this to speak to you during adult sessions.</div>
+      </div>
+      <div class="set-field">
+        <label class="set-field-label" for="child-name">Child's name</label>
+        <input class="set-input" id="child-name" type="text" placeholder="e.g. Ellie" autocomplete="off"/>
+        <div class="set-pin-desc" style="margin:8px 0 0;">Nova uses this to speak to your child by name.</div>
+      </div>
+      <div class="set-save-wrap">
+        <button class="set-btn set-btn-gold" id="save-names-btn" onclick="saveNames()">Save names</button>
+        <div class="set-save-note" id="names-saved-note" style="display:none;">Saved &#10003;</div>
+      </div>
+    </div>
+
+    <div class="set-section-label">Support</div>
+    <div class="set-card">
+      <a class="set-link-row" href="privacy.html">Privacy policy <span class="set-arrow">&rsaquo;</span></a>
+      <a class="set-link-row" href="terms.html">Terms of use <span class="set-arrow">&rsaquo;</span></a>
+      <a class="set-link-row" href="contact.html">Contact us <span class="set-arrow">&rsaquo;</span></a>
+    </div>
+
+    <div class="set-section-label">Crisis resources</div>
+    <div class="crisis-box">
+      <div class="crisis-head">If you or your child are in crisis</div>
+      <div class="crisis-item"><span class="crisis-name">&#128154; Childline</span><div class="crisis-detail">0800 1111 &mdash; free, 24/7 for under 19s</div></div>
+      <div class="crisis-item"><span class="crisis-name">&#128222; Samaritans</span><div class="crisis-detail">116 123 &mdash; free, 24/7</div></div>
+      <div class="crisis-item"><span class="crisis-name">&#128172; Shout</span><div class="crisis-detail">Text SHOUT to 85258</div></div>
+      <div class="crisis-item"><span class="crisis-name">&#128156; YoungMinds</span><div class="crisis-detail">youngminds.org.uk &mdash; parent helpline available</div></div>
+    </div>
+
+    <div class="set-section-label">Session history</div>
+    <div class="set-card">
+      <div class="set-row">
+        <div class="set-pin-title">&#128467;&#65039; Session history</div>
+        <div class="set-pin-desc">Clears the tapping sessions saved in this browser. Your journal entries and Personal Peace list are not affected.</div>
+        <button class="set-btn set-btn-outline" onclick="clearHistory()">Clear session history</button>
+        <div class="set-save-note" id="history-cleared-note" style="display:none;">Cleared &#10003;</div>
+      </div>
+    </div>
+
+    <div class="set-section-label">About Nova</div>
+    <div class="set-about">
+      <div class="set-about-name">Nova &mdash; your Journal Tapping guide</div>
+      <div class="set-about-meta">NeuroSomatics Framework &middot; Version 1.0</div>
+      <div class="set-about-body">
+        Nova gently guides you and your child through The Journal Tapping Method &mdash; writing out what's bothering you, then tapping through it round by round until it feels calmer.
+        Nova is a self-help tapping guide, not a therapist, and does not provide medical or mental-health treatment. If you or your child are in crisis, please use the resources above.
+      </div>
+    </div>
+
+    <button class="set-danger-btn" onclick="confirmDelete()">Delete my account</button>
+    <div class="set-danger-note">Deleting your account permanently removes all your data, including journal entries and Personal Peace list. This cannot be undone.</div>
+
+  </div>
+</div>
+
+<!-- PIN set/change modal -->
+<div class="pin-overlay hidden" id="pin-overlay">
+  <div class="pin-modal">
+    <div class="pin-modal-icon">&#128274;</div>
+    <div class="pin-modal-title" id="pin-modal-title">Set PIN</div>
+    <div class="pin-modal-sub" id="pin-modal-sub">Choose a 4-digit PIN.</div>
+    <input class="pin-modal-input" id="pin-modal-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off"/>
+    <div class="pin-modal-err" id="pin-modal-err"></div>
+    <div class="pin-modal-actions">
+      <button class="pin-modal-btn pin-modal-btn-cancel" onclick="closePinModal()">Cancel</button>
+      <button class="pin-modal-btn pin-modal-btn-primary" id="pin-modal-go" onclick="submitPin()">Save PIN</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-crisis">
+      Root &amp; Bloom is a self-help journal tapping guide. It is not therapy and does not replace medical or professional eating disorder support.
+      If you are in crisis or worried about someone: <strong style="color:rgba(255,255,255,0.6);">Beat 0808 801 0677</strong> (eating disorder helpline) &middot; <strong style="color:rgba(255,255,255,0.6);">Samaritans 116 123</strong> (free, 24/7) &middot; <strong style="color:rgba(255,255,255,0.6);">Shout</strong> &mdash; text SHOUT to 85258 &middot; <strong style="color:rgba(255,255,255,0.6);">Emergency 999</strong>
+    </div>
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.08);margin-top:20px;padding-top:20px;">
+      <div class="footer-copy">&copy; 2026 The Journal Tapping Method.</div>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  var m = document.getElementById('mobile-menu');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+
+var TOKEN = localStorage.getItem('rb_token');
+
+if (!TOKEN) {
+  document.getElementById('logged-out').style.display = 'block';
+} else {
+  document.getElementById('logged-in').style.display = 'block';
+  document.getElementById('nav-settings-link').style.display = 'block';
+  document.getElementById('mobile-settings-link').style.display = 'block';
+  document.getElementById('acct-email').textContent = localStorage.getItem('rb_email') || '—';
+  loadPinStatus();
+  loadNames();
+}
+
+// ─── Personal names (stored in this browser, like the app) ───
+function loadNames() {
+  try {
+    document.getElementById('your-name').value  = localStorage.getItem('rb_user_name')  || '';
+    document.getElementById('child-name').value = localStorage.getItem('rb_child_name') || '';
+  } catch (e) {}
+}
+function saveNames() {
+  var yn = (document.getElementById('your-name').value || '').trim();
+  var cn = (document.getElementById('child-name').value || '').trim();
+  try {
+    localStorage.setItem('rb_user_name', yn);
+    localStorage.setItem('rb_child_name', cn);
+  } catch (e) {}
+  var note = document.getElementById('names-saved-note');
+  note.style.display = 'block';
+  setTimeout(function(){ note.style.display = 'none'; }, 2200);
+}
+
+// ─── Clear session history (browser-stored tapping sessions) ───
+function clearHistory() {
+  if (!confirm('Clear the tapping sessions saved in this browser? Your journal entries and Personal Peace list will not be affected.')) return;
+  try {
+    localStorage.removeItem('rb_history');
+    localStorage.removeItem('nova_history');
+  } catch (e) {}
+  var note = document.getElementById('history-cleared-note');
+  note.style.display = 'block';
+  setTimeout(function(){ note.style.display = 'none'; }, 2200);
+}
+
+function loadPinStatus() {
+  fetch('/.netlify/functions/profile-pin', { headers: { 'Authorization': 'Bearer ' + TOKEN } })
+  .then(function(r){ return r.json(); })
+  .then(function(s){
+    setPinPill('adult', s.adultPinSet);
+    setPinPill('child', s.childPinSet);
+  })
+  .catch(function(){ /* leave as 'Not set' */ });
+}
+
+function setPinPill(profile, isSet) {
+  var pill = document.getElementById(profile + '-pin-pill');
+  var btn  = document.getElementById(profile + '-pin-btn');
+  if (isSet) {
+    pill.textContent = 'Set';
+    pill.className = 'set-pill set-pill-set';
+    btn.textContent = 'Change PIN';
+  } else {
+    pill.textContent = 'Not set';
+    pill.className = 'set-pill set-pill-unset';
+    btn.textContent = 'Set PIN';
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem('rb_token');
+  localStorage.removeItem('rb_name');
+  localStorage.removeItem('rb_email');
+  localStorage.removeItem('rb_admin');
+  window.location.href = 'index.html';
+}
+
+// ─── PIN set/change ───
+var _pinProfile = null;
+function openPinModal(profile) {
+  _pinProfile = profile;
+  var title = document.getElementById('pin-modal-title');
+  var sub   = document.getElementById('pin-modal-sub');
+  var input = document.getElementById('pin-modal-input');
+  var err   = document.getElementById('pin-modal-err');
+  title.textContent = profile === 'child' ? 'Set Young person PIN' : 'Set Parent PIN';
+  sub.textContent = profile === 'child'
+    ? 'Choose a 4-digit PIN for child sessions.'
+    : 'Choose a 4-digit PIN to protect your journal.';
+  input.value = ''; err.textContent = '';
+  document.getElementById('pin-overlay').classList.remove('hidden');
+  setTimeout(function(){ input.focus(); }, 50);
+}
+function closePinModal() {
+  document.getElementById('pin-overlay').classList.add('hidden');
+  _pinProfile = null;
+}
+function submitPin() {
+  var input = document.getElementById('pin-modal-input');
+  var err   = document.getElementById('pin-modal-err');
+  var btn   = document.getElementById('pin-modal-go');
+  var pin   = (input.value || '').trim();
+  if (!/^\d{4}$/.test(pin)) { err.textContent = 'PIN must be 4 digits.'; return; }
+  err.textContent = ''; btn.disabled = true; btn.textContent = 'Saving…';
+  fetch('/.netlify/functions/profile-pin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TOKEN },
+    body: JSON.stringify({ profile: _pinProfile, action: 'set', pin: pin })
+  })
+  .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, data: d }; }); })
+  .then(function(res){
+    btn.disabled = false; btn.textContent = 'Save PIN';
+    if (res.ok && res.data && res.data.ok) {
+      setPinPill(_pinProfile, true);
+      closePinModal();
+    } else {
+      err.textContent = (res.data && res.data.error) || 'Could not save PIN. Try again.';
+    }
+  })
+  .catch(function(){ btn.disabled = false; btn.textContent = 'Save PIN'; err.textContent = 'Network error. Try again.'; });
+}
+document.getElementById('pin-modal-input').addEventListener('keydown', function(e){ if (e.key === 'Enter') submitPin(); });
+document.getElementById('pin-overlay').addEventListener('click', function(e){ if (e.target.id === 'pin-overlay') closePinModal(); });
+
+// ─── Delete account ───
+function confirmDelete() {
+  if (!confirm('Permanently delete your account and ALL your data (journal entries, Personal Peace list, PINs)? This cannot be undone.')) return;
+  if (!confirm('Are you absolutely sure? This is final.')) return;
+  fetch('/.netlify/functions/delete-account', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TOKEN }
+  })
+  .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, data: d }; }); })
+  .then(function(res){
+    if (res.ok && res.data && res.data.ok) {
+      localStorage.removeItem('rb_token');
+      localStorage.removeItem('rb_name');
+      localStorage.removeItem('rb_email');
+      localStorage.removeItem('rb_admin');
+      alert('Your account has been deleted.');
+      window.location.href = 'index.html';
+    } else {
+      alert((res.data && res.data.error) || 'Could not delete account. Please try again.');
+    }
+  })
+  .catch(function(){ alert('Network error. Please try again.'); });
+}
+</script>
+
+</div><!-- end page-content -->
+</div><!-- end page-layout -->
+</body>
+</html>
